@@ -132,14 +132,14 @@ body.adm .hero,body.adm #nav,body.adm #mini{display:none!important}
 .hero::after{background:linear-gradient(to right,rgba(23,23,26,0) 25%,rgba(23,23,26,.75) 72%,var(--bg) 100%)}
 .hero img{left:50%;top:50%;transform:translate(-50%,-50%);width:min(74%,480px)}
 main{margin-left:42%;max-width:none;padding:32px 36px 130px}
-#nav{left:42%}
+#nav{left:0;right:0;width:100%}
 #mini{display:none!important}
 body.adm main{margin:0 auto;max-width:1000px}
 body.guild-wide .hero{position:relative;left:auto;top:auto;bottom:auto;width:100%;height:clamp(115px,16vw,185px);max-width:none;margin:0;border-radius:0;background-position:center 34%;background-size:cover}
 body.guild-wide .hero::after{background:linear-gradient(to bottom,rgba(23,23,26,.05) 0%,rgba(23,23,26,.14) 48%,var(--bg) 100%)}
 body.guild-wide .hero img{left:50%;top:37%;transform:translate(-50%,-50%);width:min(34%,250px)}
 body.guild-wide main{width:100%;margin:0;padding:10px 20px 130px;max-width:none}
-body.guild-wide #nav{left:0}
+body.guild-wide #nav{left:0;right:0;width:100%}
 }
 @media(prefers-reduced-motion:no-preference){
 @keyframes tabSlideNext{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
@@ -199,7 +199,7 @@ function previous(m,s){const q=s||S.seasons[0],e=q&&q.d[m.n];return e&&e.p!=null
 
 let seg=null,segKey='',navDir=0,lastRenderedMode='me';
 function syncNav(){
-  const tabs=[['me',T('Cá nhân','Personal')],['all','Guild'],['rules',T('Luật & DMG','Rules & DMG')],['notice',T('Thông báo','Announcements')]];
+  const tabs=[['me',T('Cá nhân','Personal')],['all','Guild'],['rules',T('Luật & DMG','Rules & DMG')],['notice',T('Thông báo','Noti')]];
   const key=tabs.map(x=>x[0]).join()+lang;
   if(!seg||segKey!==key){nav.textContent='';seg=rubber(nav,tabs,mode,v=>{navDir=Math.sign(['me','all','rules','notice'].indexOf(v)-['me','all','rules','notice'].indexOf(mode));mode=v;msg='';render()});segKey=key}
   else seg.sync(mode);
@@ -561,13 +561,13 @@ function loadLiveTab(gid){
   function done(err,value){if(doneFlag)return;doneFlag=true;clearTimeout(timer);script.remove();delete window[cb];err?reject(err):resolve(value)}
   window[cb]=x=>{try{done(null,gvizGrid(x))}catch(e){done(e)}};
   script.onerror=()=>done(Error('load'));
-  script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?gid='+gid+'&headers=0&range=A1:M120&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
+  script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?gid='+gid+'&headers=0&range=A1:Q120&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
   document.head.append(script);
  })
 }
 function liveBoss(v){
  const x=String(v||'').toLowerCase().replace(/[^a-z]/g,'');
- if(x.includes('rvd'))return'rvd';if(x.includes('aod'))return'aod';if(x.includes('mgotev')||x==='mg')return'mg';if(x==='la')return'la';return''
+ if(x.includes('rvd'))return'rvd';if(x.includes('aod'))return'aod';if(x.includes('mgotev')||x==='mg'||x.includes('got ev'))return'mg';if(x==='la'||x.endsWith('la'))return'la';return''
 }
 function liveNumber(v){
  if(v==null||String(v).trim()===''||/^[\s\-–—]+$/.test(String(v)))return null;
@@ -577,12 +577,16 @@ function liveNumber(v){
 function liveText(v){const x=String(v==null?'':v).trim();return /^[-–—]+$/.test(x)?'':x}
 function parseLiveTabs(grids){
  const raw=grids.map((grid,i)=>{
-  const header=grid[3]||[],bossCols=[];
-  for(let col=8;col<=10;col++){const code=liveBoss(header[col]);if(code)bossCols.push([col,code])}
+  const headerRow=Math.max(0,grid.slice(0,12).findIndex(r=>r.some(c=>/ingame|facebook|discord/i.test(String(c||''))));
+  const header=grid[headerRow]||[],bossCols=[];
+  header.forEach((value,col)=>{const code=liveBoss(value);if(code)bossCols.push([col,code])});
+  if(!bossCols.length){for(let col=8;col<=10;col++){const code=liveBoss((grid[3]||[])[col]);if(code)bossCols.push([col,code])}}
+  const findCol=(re,fallback)=>{const i=header.findIndex(v=>re.test(String(v||'')));return i>=0?i:fallback};
+  const cols={name:findCol(/ingame|game\s*name/i,1),fb:findCol(/facebook/i,2),dc:findCol(/discord/i,3),previous:findCol(/previous|trước/i,4),current:findCol(/current|hiện\s*tại/i,5),rank:findCol(/rank|ali/i,6),tickets:findCol(/ticket|vé/i,7),note:findCol(/note|ghi\s*chú/i,12)};
   const players=[];
-  for(let row=4;row<grid.length;row++){
-   const r=grid[row]||[],name=liveText(r[1]);if(!name)continue;
-   const p={name,fb:liveText(r[2]),dc:liveText(r[3]),previous:liveNumber(r[4]),current:liveNumber(r[5]),rank:liveText(r[6]),tickets:liveNumber(r[7]),note:liveText(r[12]),dmg:{}};
+  for(let row=headerRow+1;row<grid.length;row++){
+   const r=grid[row]||[],name=liveText(r[cols.name]);if(!name)continue;
+   const p={name,fb:liveText(r[cols.fb]),dc:liveText(r[cols.dc]),previous:liveNumber(r[cols.previous]),current:liveNumber(r[cols.current]),rank:liveText(r[cols.rank]),tickets:liveNumber(r[cols.tickets]),note:liveText(r[cols.note]),dmg:{}};
    bossCols.forEach(([col,code])=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
@@ -612,6 +616,16 @@ async function refreshFromSheet(){
    grids.push(...batch);
   }
   const next=parseLiveTabs(grids);if(!next.members.length)throw Error('No rows');
+  const oldSeasons=new Map(S.seasons.map(s=>[seasonName(s),s]));
+  next.seasons.forEach(s=>{
+   const old=oldSeasons.get(seasonName(s));if(!old)return;
+   if(!s.active.length&&old.active&&old.active.length)s.active=old.active.slice();
+   Object.entries(old.d||{}).forEach(([name,prior])=>{
+    const person=next.members.find(m=>nm(m.n)===nm(name));if(!person)return;
+    const current=s.d[person.n]||(s.d[person.n]={});
+    ['rvd','aod','mg','la'].forEach(k=>{if(current[k]==null&&prior[k]!=null)current[k]=prior[k]});
+   });
+  });
   const oldPersonal=si>=0&&S.seasons[si]?seasonName(S.seasons[si]):'',oldGroup=ai>=0&&S.seasons[ai]?seasonName(S.seasons[ai]):'',oldName=sel;
   S.members=next.members;S.seasons=next.seasons.sort(newestSeasonFirst);
   si=oldPersonal?S.seasons.findIndex(x=>seasonName(x)===oldPersonal):-1;
@@ -624,6 +638,7 @@ async function refreshFromSheet(){
 }
 if(syncButton)syncButton.onclick=refreshFromSheet;
 render();
+refreshFromSheet();
 (async()=>{try{const u=await window.claude.use('user');if(u&&await u.isOwner()){owner=true;render()}}catch(e){}})();
 </script>
 </body>
