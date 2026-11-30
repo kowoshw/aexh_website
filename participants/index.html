@@ -577,7 +577,7 @@ function liveNumber(v){
 function liveText(v){const x=String(v==null?'':v).trim();return /^[-–—]+$/.test(x)?'':x}
 function parseLiveTabs(grids){
  const raw=grids.map((grid,i)=>{
-  const headerRow=Math.max(0,grid.slice(0,12).findIndex(r=>r.some(c=>/ingame|facebook|discord/i.test(String(c||''))));
+  const headerRow=Math.max(0,grid.slice(0,12).findIndex(r=>r.some(c=>/ingame|facebook|discord/i.test(String(c||'')))));
   const header=grid[headerRow]||[],bossCols=[];
   header.forEach((value,col)=>{const code=liveBoss(value);if(code)bossCols.push([col,code])});
   if(!bossCols.length){for(let col=8;col<=10;col++){const code=liveBoss((grid[3]||[])[col]);if(code)bossCols.push([col,code])}}
