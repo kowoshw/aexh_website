@@ -641,7 +641,7 @@ function liveTabPlan(){
  const tabs=LIVE_TABS.map(([label,gid])=>({label,gid,optional:false}));
  const names=[...tabs.map(t=>t.label),...S.seasons.map(seasonName)];
  const maxSeason=Math.max(0,...names.map(value=>{const m=String(value).match(/(\d+)\s*-\s*\d+/);return m?Number(m[1]):0}));
- for(let part=1;part<=4;part++)tabs.push({label:(maxSeason+1)+'-'+part,gid:null,optional:true});
+ for(let season=maxSeason+1;season<=maxSeason+3;season++)for(let part=1;part<=4;part++)tabs.push({label:season+'-'+part,gid:null,optional:true});
  return tabs;
 }
 let syncMode='loading',lastSync=0,lastSyncAttempt=0,syncBusy=false,notifySync=()=>{},setRefreshButton=()=>{};
