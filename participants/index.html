@@ -682,10 +682,9 @@ function liveText(v){const x=String(v==null?'':v).trim();return /^[-–—]+$/.t
 function parseLiveTabs(grids){
  const raw=grids.map(entry=>{const grid=entry.grid,tab=entry.tab;
   const headerRow=Math.max(0,grid.slice(0,12).findIndex(r=>r.some(c=>/ingame|facebook|discord/i.test(String(c||'')))));
-  const header=grid[headerRow]||[],bossCols=[];
-  header.forEach((value,col)=>{const code=liveBoss(value);if(code)bossCols.push([col,code])});
-  if(!bossCols.length){for(let col=8;col<=10;col++){const code=liveBoss((grid[3]||[])[col]);if(code)bossCols.push([col,code])}}
-  const findCol=(re,fallback)=>{const i=header.findIndex(v=>re.test(String(v||'')));return i>=0?i:fallback};
+  const header=grid[headerRow]||[],headerRows=grid.slice(headerRow,Math.min(grid.length,headerRow+4)),bossCols=[];
+  headerRows.forEach(row=>row.forEach((value,col)=>{const code=liveBoss(value);if(code&&col>=7&&!bossCols.some(x=>x[0]===col))bossCols.push([col,code])}));
+  const findCol=(re,fallback)=>{for(const row of headerRows){const i=row.findIndex(v=>re.test(String(v||'')));if(i>=0)return i}return fallback};
   const cols={name:findCol(/ingame|game\s*name/i,1),fb:findCol(/facebook/i,2),dc:findCol(/discord/i,3),previous:findCol(/previous|trước/i,4),current:findCol(/current|hiện\s*tại/i,5),rank:findCol(/rank|ali/i,6),tickets:findCol(/ticket|vé/i,7),note:findCol(/note|ghi\s*chú/i,12),total:findCol(/total|tổng/i,-1)};
   const players=[];
   for(let row=headerRow+1;row<grid.length;row++){
@@ -694,7 +693,7 @@ function parseLiveTabs(grids){
    bossCols.forEach(([col,code])=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')))||!players.some(p=>Object.keys(p.dmg).length);
+  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')));
   return{label:title||'Season '+tab.label,players,requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
