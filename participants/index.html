@@ -637,7 +637,14 @@ function applyLanguage(){document.documentElement.lang=lang;language.value=lang;
 language.value=lang;language.onchange=()=>{lang=language.value;try{localStorage.setItem('aexh-lang',lang)}catch(_){}applyLanguage()};
 const LIVE_ID='1SKppZnOJLNz6mX41aNjCCNym1y4Niu79kLoQXJIukWg';
 const LIVE_TABS=[['32-1','719016320'],['32-2','721814696'],['32-3','671391883'],['32-4','188145963'],['33-1','1378585536'],['33-2','1241265512'],['33-3','666462622'],['33-4','1052626324'],['34-1','210902308'],['34-2','1260571509'],['34-3','634166261'],['34-4','1253560562'],['35-1','70910359'],['35-2','1658841185'],['35-3','353467794'],['35-4','1146652822'],['37-1','49414500'],['37-2','1434757567'],['37-3','860831197'],['37-4','1907919613']];
-let syncMode='loading',lastSync=0,syncBusy=false,notifySync=()=>{},setRefreshButton=()=>{};
+function liveTabPlan(){
+ const tabs=LIVE_TABS.map(([label,gid])=>({label,gid,optional:false}));
+ const names=[...tabs.map(t=>t.label),...S.seasons.map(seasonName)];
+ const maxSeason=Math.max(0,...names.map(value=>{const m=String(value).match(/(\d+)\s*-\s*\d+/);return m?Number(m[1]):0}));
+ for(let part=1;part<=4;part++)tabs.push({label:(maxSeason+1)+'-'+part,gid:null,optional:true});
+ return tabs;
+}
+let syncMode='loading',lastSync=0,lastSyncAttempt=0,syncBusy=false,notifySync=()=>{},setRefreshButton=()=>{};
 const syncStatus=document.getElementById('sync-status'),syncButton=document.getElementById('sync-now');
 function updateSyncStatus(){
   if(!syncStatus)return;
@@ -649,14 +656,14 @@ function gvizGrid(x){
   if(x.status&&x.status!=='ok')throw Error(x.errors&&x.errors[0]&&x.errors[0].detailed_message||'Sheet unavailable');
   return x.table.rows.map(r=>x.table.cols.map((_,i)=>r.c[i]?(r.c[i].v??r.c[i].f??''):''));
 }
-function loadLiveTab(gid){
+function loadLiveTab(tab){
  return new Promise((resolve,reject)=>{
   const cb='livecb'+Math.random().toString(36).slice(2).replace(/\W/g,''),script=document.createElement('script');
   let doneFlag=false;const timer=setTimeout(()=>done(Error('timeout')),18000);
   function done(err,value){if(doneFlag)return;doneFlag=true;clearTimeout(timer);script.remove();delete window[cb];err?reject(err):resolve(value)}
-  window[cb]=x=>{try{done(null,gvizGrid(x))}catch(e){done(e)}};
+  window[cb]=x=>{if(tab.optional&&x.status&&x.status!=='ok'){done(null,null);return}try{done(null,gvizGrid(x))}catch(e){done(e)}};
   script.onerror=()=>done(Error('load'));
-  script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?gid='+gid+'&headers=0&range=A1:Q120&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
+  script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?'+(tab.gid?'gid='+tab.gid:'sheet='+encodeURIComponent(tab.label))+'&headers=0&range=A1:Q120&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
   document.head.append(script);
  })
 }
@@ -671,7 +678,7 @@ function liveNumber(v){
 }
 function liveText(v){const x=String(v==null?'':v).trim();return /^[-–—]+$/.test(x)?'':x}
 function parseLiveTabs(grids){
- const raw=grids.map((grid,i)=>{
+ const raw=grids.map(entry=>{const grid=entry.grid,tab=entry.tab;
   const headerRow=Math.max(0,grid.slice(0,12).findIndex(r=>r.some(c=>/ingame|facebook|discord/i.test(String(c||'')))));
   const header=grid[headerRow]||[],bossCols=[];
   header.forEach((value,col)=>{const code=liveBoss(value);if(code)bossCols.push([col,code])});
@@ -685,7 +692,7 @@ function parseLiveTabs(grids){
    bossCols.forEach(([col,code])=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  return{label:liveText(grid[0]&&grid[0][0])||'Season '+LIVE_TABS[i][0],players};
+  return{label:liveText(grid[0]&&grid[0][0])||'Season '+tab.label,players};
  });
  const byKey=new Map();
  raw.slice().reverse().forEach(s=>s.players.forEach(p=>{
@@ -702,13 +709,14 @@ function parseLiveTabs(grids){
  });
  return{members,seasons};
 }
-async function refreshFromSheet(){
+async function refreshFromSheet(silent=false){
  if(syncBusy)return;syncBusy=true;syncMode='loading';setRefreshButton('busy');updateSyncStatus();
  try{
-  const grids=[];
-  for(let i=0;i<LIVE_TABS.length;i+=5){
-   const batch=await Promise.all(LIVE_TABS.slice(i,i+5).map(x=>loadLiveTab(x[1])));
-   grids.push(...batch);
+  lastSyncAttempt=Date.now();
+  const tabs=liveTabPlan(),grids=[];
+  for(let i=0;i<tabs.length;i+=5){
+   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>({tab,grid:await loadLiveTab(tab)})));
+   grids.push(...batch.filter(x=>x.grid));
   }
   const next=parseLiveTabs(grids);if(!next.members.length)throw Error('No rows');
   const oldSeasons=new Map(S.seasons.map(s=>[seasonName(s),s]));
@@ -729,7 +737,7 @@ async function refreshFromSheet(){
   sel=si>=0&&S.seasons[si].d[oldName]?oldName:'';
   syncMode='live';lastSync=Date.now();render();
  }catch(e){syncMode='error'}
- finally{syncBusy=false;updateSyncStatus();if(syncMode==='live'){setRefreshButton('ok');notifySync(T('Đồng bộ dữ liệu từ Sheet hoàn tất','Google Sheet sync complete'))}else{setRefreshButton('idle')}}
+ finally{syncBusy=false;updateSyncStatus();if(syncMode==='live'){setRefreshButton('ok');if(!silent)notifySync(T('Đồng bộ dữ liệu từ Sheet hoàn tất','Google Sheet sync complete'))}else{setRefreshButton('idle')}}
 }
 /* Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 */
 (function initLanguagePicker(){
@@ -768,6 +776,8 @@ async function refreshFromSheet(){
 if(syncButton)syncButton.onclick=refreshFromSheet;
 render();
 refreshFromSheet();
+setInterval(()=>{if(!document.hidden&&Date.now()-lastSyncAttempt>=300000)refreshFromSheet(true)},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSyncAttempt>=300000)refreshFromSheet(true)});
 (async()=>{try{const u=await window.claude.use('user');if(u&&await u.isOwner()){owner=true;render()}}catch(e){}})();
 </script>
 </body>
