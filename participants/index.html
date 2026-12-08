@@ -525,12 +525,12 @@ function all(){
   if(!selected){app.append(h('p','mu',T('Chọn để hiện danh sách thành viên.','Choose to show the member list.')));return}
   const s=selected,seasonMembers=Object.keys(s.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean);
   const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),heads=['#','Ingame','Facebook','Discord'];if(hasRank)heads.push(T('Rank Alliance*','Alliance Rank*'));heads.push(T('Trước đó','Previous'),T('Hiện tại','Current'));
-  s.active.forEach(k=>heads.push(M[k]));if(s.active.length===2)heads.push(T('Tổng','Total'));heads.push(T('Vé','Tickets'));
+  s.active.forEach(k=>heads.push(M[k]));heads.push(T('Tổng','Total'));heads.push(T('Vé','Tickets'));
   const rows=seasonMembers.map((m,i)=>{
     const w=warn(m,s),p=previous(m,s),k=Math.min(Math.max(w,0),4),r=evalS(s,m.n),c=[{t:i+1,c:'c'},m.n,cl(m.fb),cl(m.dc)];if(hasRank){const ri=rankInfo(s.d[m.n].rank);if(ri){const rc=h('div','rank-cell'),im=h('img','rank-icon');im.src=RANK_IMG[ri.code];im.alt=ri.name;rc.append(im,h('span','',ri.name));c.push({n:rc})}else c.push('–')}c.push({t:p,c:'c'},{t:w,c:'c b'+(k?' w'+k:'')});
     const cell=x=>x?{t:x.v,c:'c '+(x.g==='red'?'cr':x.g==='yel'?'cy':'')}:{t:'–',c:'c'};
     s.active.forEach(k=>c.push(cell(r&&r.rows.find(x=>x.k===k))));
-    if(s.active.length===2)c.push(cell(r&&r.rows.find(x=>x.l===T('Tổng','Total'))));
+    c.push(cell(r&&r.rows.find(x=>x.l===T('Tổng','Total')||x.l===T('Tổng DMG','Total DMG'))));
     c.push(cell(r&&r.rows.find(x=>x.l===T('Vé','Tickets'))));
     return{c,hl:w>=1};
   });
