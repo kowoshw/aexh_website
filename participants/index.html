@@ -286,7 +286,7 @@ function evalS(s,n){
   const e=s.d[n];if(!e)return null;
   const rows=[];let viol=false,sum=0,complete=true;
   s.active.forEach(m=>{if(e[m]==null||e[m]===''){complete=false;return}const v=Number(e[m])||0;sum+=v;const g=grade(v,S.req[m]||[0,0]);rows.push({k:m,l:T('DMG TB ','Average DMG ')+M[m],v:f1(v),r:f1((S.req[m]||[0,0])[0])+' – '+f1((S.req[m]||[0,0])[1]),g})});
-  if(s.active.length===2){const c=S.tot.find(x=>x.m.length===2&&x.m.every(m=>s.active.includes(m)));if(c&&(e.total!=null||complete)){const value=e.total!=null?e.total:sum,g=grade(value,[c.f,c.t]);if(g==='red')viol=true;rows.push({l:T('Tổng','Total'),v:f1(value),r:f1(c.f)+' – '+f1(c.t),g})}}else if(e.total!=null){rows.push({l:T('Tổng DMG','Total DMG'),v:f1(e.total)})}
+  if(s.active.length===2){const c=S.tot.find(x=>x.m.length===2&&x.m.every(m=>s.active.includes(m))),value=e.total!=null?e.total:(complete?sum:null);if(value!=null){const g=c?grade(value,[c.f,c.t]):'';if(c&&g==='red')viol=true;rows.push({l:T('Tổng','Total'),v:f1(value),r:c?f1(c.f)+' – '+f1(c.t):'',g})}}else if(e.total!=null){rows.push({l:T('Tổng DMG','Total DMG'),v:f1(e.total)})}
   if(e.t!=null){const g=e.t<S.tickets?'red':'ok';if(g==='red')viol=true;rows.push({l:T('Vé','Tickets'),v:String(e.t),r:T('đủ ','target ')+S.tickets,g})}const rk=rankInfo(e.rank);if(rk){const rankLow=!['challenger','grandmaster','elite'].includes(rk.code);if(rankLow)viol=true;rows.push({l:T('Rank Alliance*','Alliance Rank*'),v:rk.name,r: T('Tối thiểu Elite','Minimum Elite'),g:rankLow?'red':'ok',rankCode:rk.code})}
   return{rows,viol};
 }
@@ -694,7 +694,7 @@ function parseLiveTabs(grids){
    bossCols.forEach(([col,code])=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')));
+  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')))||!players.some(p=>Object.keys(p.dmg).length);
   return{label:title||'Season '+tab.label,players,requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
