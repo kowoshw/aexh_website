@@ -682,7 +682,7 @@ function liveText(v){const x=String(v==null?'':v).trim();return /^[-–—]+$/.t
 function parseLiveTabs(grids){
  const raw=grids.map(entry=>{const grid=entry.grid,tab=entry.tab;
   const headerRow=Math.max(0,grid.slice(0,12).findIndex(r=>r.some(c=>/ingame|facebook|discord/i.test(String(c||'')))));
-  const header=grid[headerRow]||[],headerRows=grid.slice(headerRow,Math.min(grid.length,headerRow+4)),bossCols=[];
+  const header=grid[headerRow]||[],headerRows=grid.slice(0,Math.min(grid.length,12)),bossCols=[];
   headerRows.forEach(row=>row.forEach((value,col)=>{const code=liveBoss(value);if(code&&col>=7&&!bossCols.some(x=>x[0]===col))bossCols.push([col,code])}));
   const findCol=(re,fallback)=>{for(const row of headerRows){const i=row.findIndex(v=>re.test(String(v||'')));if(i>=0)return i}return fallback};
   const cols={name:findCol(/ingame|game\s*name/i,1),fb:findCol(/facebook/i,2),dc:findCol(/discord/i,3),previous:findCol(/previous|trước/i,4),current:findCol(/current|hiện\s*tại/i,5),rank:findCol(/rank|ali/i,6),tickets:findCol(/ticket|vé/i,7),note:findCol(/note|ghi\s*chú/i,12),total:findCol(/total|tổng/i,-1)};
