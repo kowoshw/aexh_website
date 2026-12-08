@@ -702,7 +702,7 @@ function parseLiveTabs(grids){
    players.push(p);
   }
   const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')))||tab.label==='37-3'||tab.label==='37-4';
-  return{label:title||'Season '+tab.label,players,requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
+  return{label:title||'Season '+tab.label,players,active:[...new Set([...bossMap.values()])],requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
  raw.slice().reverse().forEach(s=>s.players.forEach(p=>{
@@ -714,7 +714,7 @@ function parseLiveTabs(grids){
  const seasons=raw.map(s=>{
   const d={};
    s.players.forEach(p=>{const m=byKey.get(nm(p.name)),e={};if(p.previous!=null)e.p=p.previous;if(p.current!=null)e.w=p.current;const rank=rankInfo(p.rank);if(rank)e.rank=p.rank;if(p.tickets!=null)e.t=p.tickets;if(p.total!=null)e.total=p.total;if(p.note)e.note=p.note;Object.keys(p.dmg).forEach(k=>e[k]=p.dmg[k]);d[m.n]=e});
-  const active=['rvd','aod','mg','la'].filter(k=>s.players.some(p=>p.dmg[k]!=null));
+  const active=['rvd','aod','mg','la'].filter(k=>s.active.includes(k));
   return{label:s.label,date:'',active,d,unavailable:s.unavailable};
  });
  return{members,seasons};
