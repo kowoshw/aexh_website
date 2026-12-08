@@ -694,8 +694,9 @@ function parseLiveTabs(grids){
    bossCols.forEach(([col,code])=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  return{label:liveText(grid[0]&&grid[0][0])||'Season '+tab.label,players};
- });
+  const title=liveText(grid[0]&&grid[0][0]);
+  return{label:title||'Season '+tab.label,players,requested:tab.label,optional:!!tab.optional,hasTitle:!!title};
+ }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
  raw.slice().reverse().forEach(s=>s.players.forEach(p=>{
   const key=nm(p.name);
