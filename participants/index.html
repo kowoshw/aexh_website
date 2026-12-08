@@ -633,7 +633,7 @@ async function save(){
 }
 
 const language=document.getElementById('language'),languageLabel=document.getElementById('language-label');
-function applyLanguage(){document.documentElement.lang=lang;language.value=lang;languageLabel.textContent=T('Ngôn ngữ / Language','Language');GL.red=T('Không đạt (+1 cảnh cáo)','Below target (+1 warning)');GL.yel=T('Cần nâng DMG','DMG needs improvement');GL.ok=T('Đạt','Met');render();updateSyncStatus()}
+function applyLanguage(){document.documentElement.lang=lang;language.value=lang;languageLabel.textContent=T('Ngôn ngữ / Language','Language');if(syncButton){const refreshLabel=syncButton.querySelector('.u438-l');if(refreshLabel)refreshLabel.textContent=T('Làm mới','Refresh');syncButton.setAttribute('aria-label',T('Làm mới','Refresh'));syncButton.title=T('Làm mới','Refresh')}GL.red=T('Không đạt (+1 cảnh cáo)','Below target (+1 warning)');GL.yel=T('Cần nâng DMG','DMG needs improvement');GL.ok=T('Đạt','Met');render();updateSyncStatus()}
 language.value=lang;language.onchange=()=>{lang=language.value;try{localStorage.setItem('aexh-lang',lang)}catch(_){}applyLanguage()};
 const LIVE_ID='1SKppZnOJLNz6mX41aNjCCNym1y4Niu79kLoQXJIukWg';
 const LIVE_TABS=[['32-1','719016320'],['32-2','721814696'],['32-3','671391883'],['32-4','188145963'],['33-1','1378585536'],['33-2','1241265512'],['33-3','666462622'],['33-4','1052626324'],['34-1','210902308'],['34-2','1260571509'],['34-3','634166261'],['34-4','1253560562'],['35-1','70910359'],['35-2','1658841185'],['35-3','353467794'],['35-4','1146652822'],['37-1','49414500'],['37-2','1434757567'],['37-3','860831197'],['37-4','1907919613']];
