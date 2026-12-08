@@ -652,7 +652,7 @@ function updateSyncStatus(){
   if(!syncStatus)return;
   if(syncMode==='loading')syncStatus.textContent=T('Đang đồng bộ Sheet…','Syncing Sheet…');
   else if(syncMode==='error')syncStatus.textContent=T('Không kết nối được — đang hiện dữ liệu đã lưu','Connection failed — showing saved data');
-  else{const tm=new Date(lastSync).toLocaleTimeString(lang==='en'?'en-US':'vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});syncStatus.textContent=T('Đã đồng bộ lúc ','Synced at ')+tm}
+  else{const tm=new Date(lastSync).toLocaleTimeString(lang==='en'?'en-US':'vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});syncStatus.textContent=(syncMode==='partial'?T('Đồng bộ một phần lúc ','Partially synced at '):T('Đã đồng bộ lúc ','Synced at '))+tm+(syncMode==='partial'?T(' · giữ dữ liệu cũ cho tab lỗi',' · kept saved data for failed tabs'):'')}
 }
 function gvizGrid(x){
   if(x.status&&x.status!=='ok')throw Error(x.errors&&x.errors[0]&&x.errors[0].detailed_message||'Sheet unavailable');
@@ -662,7 +662,7 @@ function loadLiveTab(tab){
  return new Promise((resolve,reject)=>{
   const cb='livecb'+Math.random().toString(36).slice(2).replace(/\W/g,''),script=document.createElement('script');
   let doneFlag=false;const timer=setTimeout(()=>done(Error('timeout')),18000);
-  function done(err,value){if(doneFlag)return;doneFlag=true;clearTimeout(timer);script.remove();delete window[cb];err?reject(err):resolve(value)}
+  function done(err,value){if(doneFlag)return;doneFlag=true;clearTimeout(timer);script.remove();delete window[cb];if(err&&tab.optional)resolve(null);else err?reject(err):resolve(value)}
   window[cb]=x=>{if(tab.optional&&x.status&&x.status!=='ok'){done(null,null);return}try{done(null,gvizGrid(x))}catch(e){done(e)}};
   script.onerror=()=>done(Error('load'));
   script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?'+(tab.gid?'gid='+tab.gid:'sheet='+encodeURIComponent(tab.label))+'&headers=0&range=A1:Q120&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
@@ -671,7 +671,7 @@ function loadLiveTab(tab){
 }
 function liveBoss(v){
  const x=String(v||'').toLowerCase().replace(/[^a-z]/g,'');
- if(x.includes('rvd'))return'rvd';if(x.includes('aod'))return'aod';if(x.includes('mgotev')||x==='mg'||x.includes('got ev'))return'mg';if(x==='la'||x.endsWith('la'))return'la';return''
+ if(x==='rvd')return'rvd';if(x==='aod')return'aod';if(x==='mgotev'||x==='mg'||x==='gotev')return'mg';if(x==='la')return'la';return''
 }
 function liveNumber(v){
  if(v==null||String(v).trim()===''||/^[\s\-–—]+$/.test(String(v)))return null;
@@ -685,15 +685,23 @@ function parseLiveTabs(grids){
   const header=grid[headerRow]||[],headerRows=grid.slice(0,Math.min(grid.length,12)),bossCols=[];
   headerRows.forEach(row=>row.forEach((value,col)=>{const code=liveBoss(value);if(code&&col>=7&&!bossCols.some(x=>x[0]===col))bossCols.push([col,code])}));
   const findCol=(re,fallback)=>{for(const row of headerRows){const i=row.findIndex(v=>re.test(String(v||'')));if(i>=0)return i}return fallback};
-  const cols={name:findCol(/ingame|game\s*name/i,1),fb:findCol(/facebook/i,2),dc:findCol(/discord/i,3),previous:findCol(/previous|trước/i,4),current:findCol(/current|hiện\s*tại/i,5),rank:findCol(/rank|ali/i,6),tickets:findCol(/ticket|vé/i,7),note:findCol(/note|ghi\s*chú/i,12),total:findCol(/total|tổng/i,-1)};
+  const cols={name:findCol(/ingame|game\s*name/i,1),fb:findCol(/facebook/i,2),dc:findCol(/discord/i,3),previous:findCol(/previous|trước/i,4),current:findCol(/current|hiện\s*tại/i,5),rank:findCol(/rank|ali/i,6),tickets:findCol(/ticket|vé/i,7),note:findCol(/note|ghi\s*chú/i,12),total:findCol(/total|tổng/i,11)};
+  const prior=S.seasons.find(s=>seasonName(s)===tab.label),knownActive=prior&&prior.active&&prior.active.length?prior.active.slice():(tab.label==='37-2'?['mg','aod','la']:[]);
+  const bossMap=new Map(),labelByCol=new Map(bossCols);
+  if(knownActive.length){
+   bossCols.forEach(([col,code])=>{if(knownActive.includes(code))bossMap.set(col,code)});
+   const missingBosses=knownActive.filter(code=>![...bossMap.values()].includes(code));
+   const emptyLabels=[8,9,10].filter(col=>!labelByCol.has(col));
+   missingBosses.forEach((code,i)=>{if(emptyLabels[i]!=null)bossMap.set(emptyLabels[i],code)});
+  }else bossCols.forEach(([col,code])=>bossMap.set(col,code));
   const players=[];
   for(let row=headerRow+1;row<grid.length;row++){
    const r=grid[row]||[],name=liveText(r[cols.name]);if(!name)continue;
    const p={name,fb:liveText(r[cols.fb]),dc:liveText(r[cols.dc]),previous:liveNumber(r[cols.previous]),current:liveNumber(r[cols.current]),rank:liveText(r[cols.rank]),tickets:liveNumber(r[cols.tickets]),note:liveText(r[cols.note]),total:cols.total>=0?liveNumber(r[cols.total]):null,dmg:{}};
-   bossCols.forEach(([col,code])=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
+   bossMap.forEach((code,col)=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')))||tab.label==='37-4';
+  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')))||tab.label==='37-3'||tab.label==='37-4';
   return{label:title||'Season '+tab.label,players,requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
@@ -713,14 +721,18 @@ function parseLiveTabs(grids){
 }
 async function refreshFromSheet(silent=false){
  if(syncBusy)return;syncBusy=true;syncMode='loading';setRefreshButton('busy');updateSyncStatus();
+ const failedTabs=[];
  try{
   lastSyncAttempt=Date.now();
   const tabs=liveTabPlan(),grids=[];
   for(let i=0;i<tabs.length;i+=5){
-   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>({tab,grid:await loadLiveTab(tab)})));
-   grids.push(...batch.filter(x=>x.grid));
+   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{return{tab,grid:await loadLiveTab(tab)}}catch(e){failedTabs.push(tab.label);return null}}));
+   grids.push(...batch.filter(x=>x&&x.grid));
   }
   const next=parseLiveTabs(grids);if(!next.members.length)throw Error('No rows');
+  const oldMembers=new Map(S.members.map(m=>[nm(m.n),m]));
+  next.members.forEach(m=>{const old=oldMembers.get(nm(m.n));if(old){if(!m.fb)m.fb=old.fb;if(!m.dc)m.dc=old.dc}});
+  oldMembers.forEach((m,key)=>{if(!next.members.some(x=>nm(x.n)===key))next.members.push(m)});
   const oldSeasons=new Map(S.seasons.map(s=>[seasonName(s),s]));
   next.seasons.forEach(s=>{
    const old=oldSeasons.get(seasonName(s));if(!old)return;
@@ -731,15 +743,17 @@ async function refreshFromSheet(silent=false){
     ['rvd','aod','mg','la'].forEach(k=>{if(current[k]==null&&prior[k]!=null)current[k]=prior[k]});
    });
   });
+  const nextSeasonNames=new Set(next.seasons.map(seasonName));
+  S.seasons.forEach(old=>{if(!nextSeasonNames.has(seasonName(old)))next.seasons.push(old)});
   const oldPersonal=si>=0&&S.seasons[si]?seasonName(S.seasons[si]):'',oldGroup=ai>=0&&S.seasons[ai]?seasonName(S.seasons[ai]):'',oldName=sel;
   S.members=next.members;S.seasons=next.seasons.sort(newestSeasonFirst);
   si=oldPersonal?S.seasons.findIndex(x=>seasonName(x)===oldPersonal):-1;
   ai=oldGroup?S.seasons.findIndex(x=>seasonName(x)===oldGroup):-1;
   if(si<0&&ai>=0)si=ai;if(ai<0&&si>=0)ai=si;
   sel=si>=0&&S.seasons[si].d[oldName]?oldName:'';
-  syncMode='live';lastSync=Date.now();render();
+  syncMode=failedTabs.length?'partial':'live';lastSync=Date.now();render();
  }catch(e){syncMode='error'}
- finally{syncBusy=false;updateSyncStatus();if(syncMode==='live'){setRefreshButton('ok');if(!silent)notifySync(T('Đồng bộ dữ liệu từ Sheet hoàn tất','Google Sheet sync complete'))}else{setRefreshButton('idle')}}
+ finally{syncBusy=false;updateSyncStatus();if(syncMode==='live'||syncMode==='partial'){setRefreshButton('ok');if(!silent)notifySync(syncMode==='partial'?T('Đồng bộ một phần; dữ liệu đã lưu được giữ lại cho tab lỗi','Partial sync; saved data was kept for failed tabs'):T('Đồng bộ dữ liệu từ Sheet hoàn tất','Google Sheet sync complete'))}else{setRefreshButton('idle')}}
 }
 /* Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 */
 (function initLanguagePicker(){
