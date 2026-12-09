@@ -546,7 +546,7 @@ function all(){
   pk=[seasonPick];app.append(seasonPick.el);
   if(!selected){app.append(h('p','mu',T('Chọn để hiện danh sách thành viên.','Choose to show the member list.')));return}
   const s=selected,seasonMembers=Object.keys(s.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean);
-  const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),noteEntries=seasonMembers.map(m=>({name:m.n,note:String(s.d[m.n]&&s.d[m.n].note||'').trim()})).filter(x=>x.note),heads=['#','Ingame','Facebook','Discord'];if(hasRank)heads.push(T('Rank Alliance*','Alliance Rank*'));heads.push(T('Trước đó','Previous'),T('Hiện tại','Current'));
+  const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),hasNotes=seasonMembers.some(m=>String(s.d[m.n]&&s.d[m.n].note||'').trim()),heads=['#','Ingame','Facebook','Discord'];if(hasRank)heads.push(T('Rank Alliance*','Alliance Rank*'));if(hasNotes)heads.push(T('Ghi chú','Note'));heads.push(T('Trước đó','Previous'),T('Hiện tại','Current'));
   s.active.forEach(k=>heads.push(M[k]));heads.push(T('Tổng','Total'));heads.push(T('Vé','Tickets'));
   const rows=seasonMembers.map((m,i)=>{
     const w=warn(m,s),p=previous(m,s),k=Math.min(Math.max(w,0),4),r=evalS(s,m.n),c=[{t:i+1,c:'c'},m.n,cl(m.fb),cl(m.dc)];if(hasRank){const ri=rankInfo(s.d[m.n].rank);if(ri){const rc=h('div','rank-cell'),im=h('img','rank-icon');im.src=RANK_IMG[ri.code];im.alt=ri.name;rc.append(im,h('span','',ri.name));c.push({n:rc})}else c.push('–')}c.push({t:p,c:'c'},{t:w,c:'c b'+(k?' w'+k:'')});
@@ -556,9 +556,9 @@ function all(){
     c.push(cell(r&&r.rows.find(x=>x.l===T('Vé','Tickets'))));
     return{c,hl:w>=1};
   });
+  if(hasNotes)rows.forEach((row,i)=>row.c.splice(4+(hasRank?1:0),0,{t:String(s.d[seasonMembers[i].n]&&s.d[seasonMembers[i].n].note||'').trim()||'–'}));
   const d=h('div','card');d.append(h('b','',seasonName(s)+(s.date?' · '+s.date:'')),tbl(heads,rows));
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
-  if(noteEntries.length){const notes=h('div','card season-notes');notes.append(h('b','',T('Ghi chú mùa này','Season notes')));noteEntries.forEach(x=>{const row=h('div','row'),name=h('b','',x.name),note=h('div','grow',x.note);row.append(name,note);notes.append(row)});app.append(notes)}
   app.append(d);
 }function notice(){
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
