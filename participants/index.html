@@ -46,6 +46,13 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 .b{font-weight:600}
 .big{text-align:center;padding:16px;border-radius:12px;color:#1d1d1b;background:#fff;border:1px solid var(--bd)}
 .big b{font-weight:900;display:block;font-size:48px;line-height:1.1}
+.warning-section{padding:0;border:0;background:none;color:var(--tx)}
+.warning-section-title{display:block;margin:0 0 8px;text-align:center;font-size:18px}
+.warning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.warning-box{min-width:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.warning-box>span{font-size:14px;font-weight:700}
+.warning-box>b{font-size:42px}
+.warning-box.previous{background:var(--card);color:var(--tx)}
 .w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3);color:#fff}.w4{background:#000;color:#fff}
 .scroll{overflow-x:auto}
 td,th{padding:3px 4px;text-align:left}th{color:var(--mu);font-weight:500;font-size:13px}
@@ -176,9 +183,9 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 .tile[data-boss]{position:relative;min-height:0;overflow:visible;padding:0 10px 10px;border-width:2px;border-radius:12px;background:var(--card)}
 .tile[data-boss] .pic{position:relative;height:112px;margin:-5px -10px 7px;border:0;border-radius:10px 10px 0 0;overflow:visible}
 .tile[data-boss] .pic img{position:relative;z-index:1;max-width:102%;max-height:126px;object-fit:contain;transform:translateY(-4px) scale(1.02);filter:drop-shadow(0 4px 5px rgba(0,0,0,.42))}
-.tile[data-boss] .boss-name{position:relative;display:block;margin:2px 0 3px;padding:0;background:none;color:var(--tx);text-align:center;text-shadow:none;font-size:16px}
+.tile[data-boss] .boss-name{position:relative;display:block;margin:2px 0 3px;padding:0;background:none;color:var(--tx);text-align:center;text-shadow:none;font-size:19px}
 .tile[data-boss] .v{position:relative;z-index:2;margin:3px 0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--tx)!important;font-size:clamp(16px,2.5vw,23px);line-height:1.15;text-shadow:none;white-space:nowrap}
-.tile[data-boss] .mu,.tile[data-boss] .st{position:relative;z-index:1;text-align:center}
+.tile[data-boss] .mu,.tile[data-boss] .st{position:relative;z-index:1;text-align:center}.tile[data-boss] .mu{font-size:12px}
 .tile[data-boss="mg"]{border-color:#d6bb46;background:linear-gradient(160deg,rgba(246,213,68,.18),rgba(115,89,176,.3))}
 .tile[data-boss="mg"] .pic{background:linear-gradient(180deg,#f4dc59 0%,#d4b94f 48%,#6953a0 100%)}
 .tile[data-boss="aod"]{border-color:#b5a9d7;background:linear-gradient(160deg,rgba(229,225,202,.15),rgba(128,106,180,.3))}
@@ -191,7 +198,7 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 .season-notes .row{align-items:flex-start}
 .season-notes .row b{flex:none;min-width:140px}
 .season-notes .row .grow{overflow-wrap:anywhere}
-@media(max-width:520px){.tile[data-boss]{padding:0 7px 8px}.tile[data-boss] .pic{height:92px;margin:-4px -7px 6px}.tile[data-boss] .pic img{max-height:104px;transform:translateY(-3px) scale(1.02)}.tile[data-boss] .v{font-size:16px;gap:4px}.tile[data-boss] .boss-name{font-size:14px}}
+@media(max-width:520px){.tile[data-boss]{padding:0 7px 8px}.tile[data-boss] .pic{height:92px;margin:-4px -7px 6px}.tile[data-boss] .pic img{max-height:104px;transform:translateY(-3px) scale(1.02)}.tile[data-boss] .v{font-size:16px;gap:4px}.tile[data-boss] .boss-name{font-size:17px}.tile[data-boss] .mu{font-size:11px}}
 </style>
 <!-- Lucian UX/UI Prompt #438 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#438 -->
 <!-- Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 -->
@@ -527,9 +534,12 @@ function me(){
       d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));
     }
     d.style.setProperty('--i',0);out.append(d);
-    const w=warn(m,selectedSeason),prev=previous(m,selectedSeason),k=Math.min(Math.max(w,0),4),c=h('div','big personal-reveal '+(k?'w'+k:''));
-    c.append(h('span','',T('Cảnh cáo hiện tại','Current warnings')),h('b','',w),h('span','',w>=S.kick?T('Đủ '+S.kick+' cảnh cáo – bị kick','Reached '+S.kick+' warnings — kicked'):T('Trước đó: ','Previous: ')+prev));
-    c.style.setProperty('--i',1);out.append(c);
+    const w=warn(m,selectedSeason),prev=previous(m,selectedSeason),k=Math.min(Math.max(w,0),4),warnings=h('section','warning-section personal-reveal'),warningGrid=h('div','warning-grid');
+    warnings.append(h('b','warning-section-title',T('Cảnh cáo','Warnings')));
+    const previousBox=h('div','big warning-box previous'),currentBox=h('div','big warning-box'+(k?' w'+k:''));
+    previousBox.append(h('span','',T('Trước đó','Previous')),h('b','',prev));
+    currentBox.append(h('span','',T('Hiện tại','Current')),h('b','',w));
+    warningGrid.append(previousBox,currentBox);warnings.append(warningGrid);warnings.style.setProperty('--i',1);out.append(warnings);
     const ident=[m.fb&&'Facebook: '+m.fb,m.dc&&'Discord: '+m.dc].filter(Boolean).join(' · ');
     if(ident){const info=h('p','mu personal-reveal',ident);info.style.setProperty('--i',2);out.append(info)}
     const seasonNote=selectedSeason.d[m.n]&&selectedSeason.d[m.n].note;
