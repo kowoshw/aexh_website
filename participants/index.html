@@ -677,14 +677,14 @@ function gvizGrid(x){
   if(x.status&&x.status!=='ok')throw Error(x.errors&&x.errors[0]&&x.errors[0].detailed_message||'Sheet unavailable');
   return x.table.rows.map(r=>x.table.cols.map((_,i)=>r.c[i]?(r.c[i].v??r.c[i].f??''):''));
 }
-function loadLiveTab(tab){
+function loadLiveTab(tab,range='A1:Q120'){
  return new Promise((resolve,reject)=>{
   const cb='livecb'+Math.random().toString(36).slice(2).replace(/\W/g,''),script=document.createElement('script');
   let doneFlag=false;const timer=setTimeout(()=>done(Error('timeout')),18000);
   function done(err,value){if(doneFlag)return;doneFlag=true;clearTimeout(timer);script.remove();delete window[cb];if(err&&tab.optional)resolve(null);else err?reject(err):resolve(value)}
   window[cb]=x=>{if(tab.optional&&x.status&&x.status!=='ok'){done(null,null);return}try{done(null,gvizGrid(x))}catch(e){done(e)}};
   script.onerror=()=>done(Error('load'));
-  script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?'+(tab.gid?'gid='+tab.gid:'sheet='+encodeURIComponent(tab.label))+'&headers=0&range=A1:Q120&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
+  script.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?'+(tab.gid?'gid='+tab.gid:'sheet='+encodeURIComponent(tab.label))+'&headers=0&range='+encodeURIComponent(range)+'&tqx=out:json;responseHandler:'+cb+'&cacheBust='+Date.now();
   document.head.append(script);
  })
 }
@@ -705,7 +705,7 @@ function parseLiveTabs(grids){
   headerRows.forEach(row=>row.forEach((value,col)=>{const code=liveBoss(value);if(code&&col>=7&&!bossCols.some(x=>x[0]===col))bossCols.push([col,code])}));
   const findCol=(re,fallback)=>{for(const row of headerRows){const i=row.findIndex(v=>re.test(String(v||'')));if(i>=0)return i}return fallback};
   const cols={name:findCol(/ingame|game\s*name/i,1),fb:findCol(/facebook/i,2),dc:findCol(/discord/i,3),previous:findCol(/previous|trước/i,4),current:findCol(/current|hiện\s*tại/i,5),rank:findCol(/rank|ali/i,6),tickets:findCol(/ticket|vé/i,7),note:findCol(/note|ghi\s*chú/i,12),total:findCol(/total|tổng/i,11)};
-  const prior=S.seasons.find(s=>seasonName(s)===tab.label),knownActive=prior&&prior.active&&prior.active.length?prior.active.slice():(tab.label==='37-2'?['mg','aod','la']:[]);
+  const prior=S.seasons.find(s=>seasonName(s)===tab.label),knownActive=prior&&prior.active&&prior.active.length?prior.active.slice():(tab.label==='37-2'?['mg','aod','la']:tab.label==='37-3'?['aod','la']:[]);
   const bossMap=new Map(),labelByCol=new Map(bossCols);
   if(knownActive.length){
    bossCols.forEach(([col,code])=>{if(knownActive.includes(code))bossMap.set(col,code)});
@@ -720,7 +720,7 @@ function parseLiveTabs(grids){
    bossMap.forEach((code,col)=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  const title=liveText(grid[0]&&grid[0][0]),e1Marker=String(grid[0]&&grid[0][4]||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' '),unavailable=e1Marker.includes('chua the xem');
+  const title=liveText(grid[0]&&grid[0][0]),e1Marker=String(entry.e1||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' '),unavailable=e1Marker.includes('chua the xem');
   return{label:title||'Season '+tab.label,players,active:[...new Set([...bossMap.values()])],requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
@@ -745,7 +745,7 @@ async function refreshFromSheet(silent=false){
   lastSyncAttempt=Date.now();
   const tabs=liveTabPlan(),grids=[];
   for(let i=0;i<tabs.length;i+=5){
-   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{return{tab,grid:await loadLiveTab(tab)}}catch(e){failedTabs.push(tab.label);return null}}));
+   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{const [grid,marker]=await Promise.all([loadLiveTab(tab),loadLiveTab(tab,'E1')]);return{tab,grid,e1:marker&&marker[0]&&marker[0][0]||''}}catch(e){failedTabs.push(tab.label);return null}}));
    grids.push(...batch.filter(x=>x&&x.grid));
   }
   const next=parseLiveTabs(grids);if(!next.members.length)throw Error('No rows');
