@@ -167,17 +167,23 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 }.personal-selectors{position:relative;z-index:20}.personal-selectors .selector-slot{position:relative}.u430.is-open{z-index:100}.u430.is-open .u430-pop{z-index:101}.rank-icon{width:30px;height:30px;object-fit:contain;flex:none}.rank-row{gap:8px}.rank-cell{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}</style>
 <!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
 <style>
-.tile[data-boss="mg"]{border-color:#d6bb46;background:linear-gradient(160deg,rgba(246,213,68,.2),rgba(115,89,176,.25))}
+.tile[data-boss]{position:relative;min-height:224px;overflow:hidden;padding:142px 10px 9px;border-width:2px;background:var(--card)}
+.tile[data-boss] .pic{position:absolute;inset:0 0 auto;height:140px;margin:0;border:0;border-radius:10px 10px 0 0;overflow:hidden}
+.tile[data-boss] .pic::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(20,18,36,.86))}
+.tile[data-boss] .pic img{max-width:92%;max-height:132px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.42))}
+.tile[data-boss] .boss-name{position:absolute;top:8px;left:8px;z-index:2;padding:2px 8px;border-radius:7px;background:rgba(30,24,55,.68);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tile[data-boss] .v{position:absolute;z-index:2;top:105px;left:5px;right:5px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff!important;font-size:clamp(16px,2.5vw,23px);line-height:1.15;text-shadow:0 2px 4px #171126,0 0 2px #171126;white-space:nowrap}
+.tile[data-boss] .dmg-sword{font-family:system-ui,sans-serif;color:#ffd34f;font-size:.92em;line-height:1;text-shadow:0 1px 3px #552c05}
+.tile[data-boss] .mu,.tile[data-boss] .st{position:relative;z-index:1}
+.tile[data-boss="mg"]{border-color:#d6bb46;background:linear-gradient(160deg,rgba(246,213,68,.18),rgba(115,89,176,.3))}
 .tile[data-boss="mg"] .pic{background:linear-gradient(180deg,#f4dc59 0%,#d4b94f 48%,#6953a0 100%)}
-.tile[data-boss="aod"]{border-color:#b5a9d7;background:linear-gradient(160deg,rgba(229,225,202,.18),rgba(128,106,180,.24))}
+.tile[data-boss="aod"]{border-color:#b5a9d7;background:linear-gradient(160deg,rgba(229,225,202,.15),rgba(128,106,180,.3))}
 .tile[data-boss="aod"] .pic{background:linear-gradient(180deg,#edead4 0%,#b7aec8 52%,#65548d 100%)}
-.tile[data-boss="la"]{border-color:#47bfea;background:linear-gradient(160deg,rgba(49,190,238,.22),rgba(45,81,164,.25))}
+.tile[data-boss="la"]{border-color:#47bfea;background:linear-gradient(160deg,rgba(49,190,238,.18),rgba(45,81,164,.3))}
 .tile[data-boss="la"] .pic{background:linear-gradient(180deg,#36c8f0 0%,#329bd7 50%,#304c96 100%)}
-.tile[data-boss="rvd"]{border-color:var(--bd);background:color-mix(in srgb,var(--card) 90%,var(--bg))}
+.tile[data-boss="rvd"]{border-color:var(--bd);background:var(--card)}
 .tile[data-boss="rvd"] .pic{background:linear-gradient(160deg,#a8a8ad,#777980)}
-.tile[data-boss] .pic{height:124px;border:1px solid rgba(255,255,255,.18)}
-.tile[data-boss] .pic img{max-height:112px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.32))}
-@media(max-width:520px){.tile[data-boss] .pic{height:104px}.tile[data-boss] .pic img{max-height:94px}}
+@media(max-width:520px){.tile[data-boss]{min-height:202px;padding:112px 7px 8px}.tile[data-boss] .pic{height:110px}.tile[data-boss] .pic img{max-height:103px}.tile[data-boss] .v{top:78px;font-size:16px;gap:4px}.tile[data-boss] .boss-name{top:6px;left:6px;font-size:13px}}
 </style>
 <!-- Lucian UX/UI Prompt #438 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#438 -->
 <!-- Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 -->
@@ -506,7 +512,7 @@ function me(){
     if(!r||!r.rows.length)d.append(h('div','mu',T('Chưa có dữ liệu mùa này.','No data for this season.')));
     else{
       const gr=h('div','grid');
-      r.rows.filter(x=>x.k).forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);tile.append(pic,h('div','b',M[x.k]),h('div','v '+x.g,x.v),h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
+      r.rows.filter(x=>x.k).forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);value.prepend(h('span','dmg-sword','⚔'));tile.append(pic,name,value,h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
       d.append(gr);
       r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon');im.src=RANK_IMG[x.rankCode];im.alt=x.v;q.append(a,im,h('div','b',x.v));d.append(q);return}const q=h('div','row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
       d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm: +1 cảnh cáo','Violation: +1 warning'):T('Không vi phạm','No violations')));
