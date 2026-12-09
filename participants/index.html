@@ -167,28 +167,17 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 }.personal-selectors{position:relative;z-index:20}.personal-selectors .selector-slot{position:relative}.u430.is-open{z-index:100}.u430.is-open .u430-pop{z-index:101}.rank-icon{width:30px;height:30px;object-fit:contain;flex:none}.rank-row{gap:8px}.rank-cell{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}</style>
 <!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
 <style>
-.dmg-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.dmg-box{position:relative;overflow:hidden;padding:0;background:var(--card);border-color:var(--bd)}
-.dmg-title{position:relative;z-index:1;padding:10px 12px 0}
-.dmg-art{height:132px;margin:9px 10px 0;border:1px solid rgba(255,255,255,.18);border-radius:9px;display:grid;place-items:center;overflow:hidden}
-.dmg-art img{width:min(88%,150px);height:120px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.32))}
-.dmg-box[data-boss="mg"]{border-color:#d6bb46;background:linear-gradient(180deg,rgba(246,213,68,.18),rgba(115,89,176,.18))}
-.dmg-box[data-boss="mg"] .dmg-art{background:linear-gradient(180deg,#f4dc59 0%,#d4b94f 46%,#6953a0 100%)}
-.dmg-box[data-boss="aod"]{border-color:#b5a9d7;background:linear-gradient(180deg,rgba(229,225,202,.14),rgba(128,106,180,.18))}
-.dmg-box[data-boss="aod"] .dmg-art{background:linear-gradient(180deg,#edead4 0%,#b7aec8 52%,#65548d 100%)}
-.dmg-box[data-boss="la"]{border-color:#47bfea;background:linear-gradient(180deg,rgba(49,190,238,.2),rgba(45,81,164,.18))}
-.dmg-box[data-boss="la"] .dmg-art{background:linear-gradient(180deg,#36c8f0 0%,#329bd7 50%,#304c96 100%)}
-.dmg-box[data-boss="rvd"] .dmg-art{background:color-mix(in srgb,var(--bg) 75%,var(--card))}
-.dmg-values{padding:10px;margin:0;gap:8px}
-.dmg-value{background:rgba(17,17,25,.42);border:1px solid rgba(255,255,255,.1)}
-.dmg-box[data-boss="mg"] .dmg-value b{color:#ffed89}
-.dmg-box[data-boss="aod"] .dmg-value b{color:#e0d5ff}
-.dmg-box[data-boss="la"] .dmg-value b{color:#9ceaff}
-.dmg-box[data-boss="rvd"] .dmg-value b{color:var(--tx)}
-.dmg-box.dmg-combined{padding:12px;background:color-mix(in srgb,var(--card) 82%,var(--bg));border-color:var(--bd)}
-.dmg-box.dmg-combined .dmg-title{padding:0}
-.dmg-box.dmg-combined .dmg-values{padding:0;margin-top:10px}
-@media(max-width:520px){.dmg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dmg-art{height:106px;margin:7px 7px 0}.dmg-art img{height:96px;width:96%}.dmg-title{padding:8px 9px 0}.dmg-values{padding:8px;gap:6px}.dmg-value{padding:6px 3px}.dmg-value b{font-size:15px}}
+.tile[data-boss="mg"]{border-color:#d6bb46;background:linear-gradient(160deg,rgba(246,213,68,.2),rgba(115,89,176,.25))}
+.tile[data-boss="mg"] .pic{background:linear-gradient(180deg,#f4dc59 0%,#d4b94f 48%,#6953a0 100%)}
+.tile[data-boss="aod"]{border-color:#b5a9d7;background:linear-gradient(160deg,rgba(229,225,202,.18),rgba(128,106,180,.24))}
+.tile[data-boss="aod"] .pic{background:linear-gradient(180deg,#edead4 0%,#b7aec8 52%,#65548d 100%)}
+.tile[data-boss="la"]{border-color:#47bfea;background:linear-gradient(160deg,rgba(49,190,238,.22),rgba(45,81,164,.25))}
+.tile[data-boss="la"] .pic{background:linear-gradient(180deg,#36c8f0 0%,#329bd7 50%,#304c96 100%)}
+.tile[data-boss="rvd"]{border-color:var(--bd);background:color-mix(in srgb,var(--card) 90%,var(--bg))}
+.tile[data-boss="rvd"] .pic{background:linear-gradient(160deg,#a8a8ad,#777980)}
+.tile[data-boss] .pic{height:124px;border:1px solid rgba(255,255,255,.18)}
+.tile[data-boss] .pic img{max-height:112px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.32))}
+@media(max-width:520px){.tile[data-boss] .pic{height:104px}.tile[data-boss] .pic img{max-height:94px}}
 </style>
 <!-- Lucian UX/UI Prompt #438 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#438 -->
 <!-- Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 -->
@@ -517,7 +506,7 @@ function me(){
     if(!r||!r.rows.length)d.append(h('div','mu',T('Chưa có dữ liệu mùa này.','No data for this season.')));
     else{
       const gr=h('div','grid');
-      r.rows.filter(x=>x.k).forEach(x=>{const tile=h('div','tile'),pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);tile.append(pic,h('div','b',M[x.k]),h('div','v '+x.g,x.v),h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
+      r.rows.filter(x=>x.k).forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);tile.append(pic,h('div','b',M[x.k]),h('div','v '+x.g,x.v),h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
       d.append(gr);
       r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon');im.src=RANK_IMG[x.rankCode];im.alt=x.v;q.append(a,im,h('div','b',x.v));d.append(q);return}const q=h('div','row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
       d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm: +1 cảnh cáo','Violation: +1 warning'):T('Không vi phạm','No violations')));
@@ -577,9 +566,9 @@ function all(){
   app.append(c);
   c=h('div','card');c.append(h('b','',T('DMG cần đạt (trung bình)','Required average DMG')));
   const grid=h('div','dmg-grid');
-  const addDmgBox=(key,label,icon,from,to,combined=false)=>{const box=h('div','dmg-box'+(combined?' dmg-combined':'')),title=h('div','dmg-title');box.dataset.boss=key;if(icon){const art=h('div','dmg-art'),im=h('img','');im.src=icon;im.alt='';art.append(im);box.append(art)}title.append(h('span','',label));const values=h('div','dmg-values');[[T('Từ','From'),from],[T('Tới','To'),to]].forEach(([name,value])=>{const v=h('div','dmg-value');v.append(h('small','',name),h('b','',value+'b'));values.append(v)});box.append(title,values);grid.append(box)};
-  Object.keys(M).forEach(k=>addDmgBox(k,M[k],IMG[k],S.req[k][0],S.req[k][1]));
-  S.tot.forEach(x=>addDmgBox('total',T('Tổng ','Total ')+x.m.map(k=>M[k]).join('+'),null,x.f,x.t,true));
+  const addDmgBox=(label,icon,from,to)=>{const box=h('div','dmg-box'),title=h('div','dmg-title');if(icon){const im=h('img','mini');im.src=icon;im.alt='';title.append(im)}title.append(h('span','',label));const values=h('div','dmg-values');[[T('Từ','From'),from],[T('Tới','To'),to]].forEach(([name,value])=>{const v=h('div','dmg-value');v.append(h('small','',name),h('b','',value+'b'));values.append(v)});box.append(title,values);grid.append(box)};
+  Object.keys(M).forEach(k=>addDmgBox(M[k],IMG[k],S.req[k][0],S.req[k][1]));
+  S.tot.forEach(x=>addDmgBox(T('Tổng ','Total ')+x.m.map(k=>M[k]).join('+'),null,x.f,x.t));
   c.append(grid,h('div','mu',T('Dưới mức "Từ": đỏ, vi phạm. Từ "Từ" đến "Tới": vàng, cần nâng DMG. Từ "Tới" trở lên: đạt.','Below "From": red, violation. From "From" to "To": yellow, improve DMG. At or above "To": met.')));
   app.append(c);
   c=h('div','card');c.append(h('b','',T('Màu cảnh cáo','Warning colors')));
