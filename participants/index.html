@@ -517,10 +517,10 @@ function latestSeasonWithData(){
 function appendLatestSeasonHeading(){
   const s=latestSeasonWithData();if(!s)return;
   const box=h('div','latest-season-heading');box.append(h('div','latest-season-title',T('Mùa có dữ liệu mới nhất: ','Latest season with data: ')+seasonName(s)));
-  app.append(box);
+  if(s.date)box.append(h('div','latest-season-date',T('Ngày tổng kết: ','Summary date: ')+s.date));app.append(box);
 }
-function appendLatestSummaryDate(){
-  const s=latestSeasonWithData();if(!s||!s.date)return;
+function appendSeasonSummaryDate(s){
+  if(!s||!s.date)return;
   app.append(h('div','latest-season-date latest-season-footer',T('Ngày tổng kết mùa '+seasonName(s)+': '+s.date,'Season '+seasonName(s)+' summary date: '+s.date)));
 }
 function me(){
@@ -537,7 +537,7 @@ function me(){
   const selectors=h('div','personal-selectors'+(selectedSeason?' has-season':'')+(seasonMotion?' season-reflow':''));
   const nameSlot=h('div','selector-slot selector-name'),seasonSlot=h('div','selector-slot selector-season');
   seasonSlot.append(seasonPick.el);
-  if(!selectedSeason){selectors.append(seasonSlot);app.append(selectors,h('p','mu',T('Chọn trước để hiện tên ingame.','Choose first to show ingame names.')));appendLatestSummaryDate();return}
+  if(!selectedSeason){selectors.append(seasonSlot);app.append(selectors,h('p','mu',T('Chọn trước để hiện tên ingame.','Choose first to show ingame names.')));return}
   const members=Object.keys(selectedSeason.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean),out=h('div');
   const memberPick=picker(members,sel,n=>{sel=n;fill()});memberPick.el.style.viewTransitionName='name-picker';
   pk.push(memberPick);nameSlot.append(memberPick.el);selectors.append(nameSlot,seasonSlot);app.append(selectors,out);
@@ -566,7 +566,7 @@ function me(){
     const seasonNote=selectedSeason.d[m.n]&&selectedSeason.d[m.n].note;
     if(seasonNote){const note=h('div','card personal-reveal'),title=h('b','',T('Ghi chú','Note'));note.append(title,h('div','',seasonNote));note.style.setProperty('--i',3);out.append(note)}
   }
-  fill();appendLatestSummaryDate();
+  fill();appendSeasonSummaryDate(selectedSeason);
 }
 function tbl(heads,rows){
   const sc=h('div','scroll'),t=h('table','t'),hd=h('tr');
@@ -598,7 +598,7 @@ function all(){
   const seasonChoices=S.seasons.map(x=>({n:seasonName(x),disabled:seasonUnavailable(x)})),selected=ai>=0&&S.seasons[ai]&&!seasonUnavailable(S.seasons[ai])?S.seasons[ai]:null;
   const seasonPick=picker(seasonChoices,selected?seasonName(selected):'',name=>{const i=S.seasons.findIndex(x=>seasonName(x)===name);if(i>=0){ai=i;si=i;sel='';render()}},{type:'season'});
   pk=[seasonPick];app.append(seasonPick.el);
-  if(!selected){app.append(h('p','mu',T('Chọn để hiện danh sách thành viên.','Choose to show the member list.')));appendLatestSummaryDate();return}
+  if(!selected){app.append(h('p','mu',T('Chọn để hiện danh sách thành viên.','Choose to show the member list.')));return}
   const s=selected,seasonMembers=Object.keys(s.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean);
   const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),hasNotes=seasonMembers.some(m=>String(s.d[m.n]&&s.d[m.n].note||'').trim());
   const rows=seasonMembers.map((m,i)=>{
@@ -613,7 +613,7 @@ function all(){
   });
   const d=h('div','card');d.append(h('b','',seasonName(s)),guildTbl(rows,s.active,hasRank,hasNotes));
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
-  app.append(d);appendLatestSummaryDate();
+  app.append(d);appendSeasonSummaryDate(s);
 }function notice(){
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
   date.dateTime='2026-09-01';head.append(title,date);c.append(head);
