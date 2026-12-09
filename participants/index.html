@@ -167,14 +167,12 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 }.personal-selectors{position:relative;z-index:20}.personal-selectors .selector-slot{position:relative}.u430.is-open{z-index:100}.u430.is-open .u430-pop{z-index:101}.rank-icon{width:30px;height:30px;object-fit:contain;flex:none}.rank-row{gap:8px}.rank-cell{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}</style>
 <!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
 <style>
-.tile[data-boss]{position:relative;min-height:224px;overflow:hidden;padding:142px 10px 9px;border-width:2px;background:var(--card)}
-.tile[data-boss] .pic{position:absolute;inset:0 0 auto;height:140px;margin:0;border:0;border-radius:10px 10px 0 0;overflow:hidden}
-.tile[data-boss] .pic::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(20,18,36,.86))}
-.tile[data-boss] .pic img{max-width:92%;max-height:132px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.42))}
-.tile[data-boss] .boss-name{position:absolute;top:8px;left:8px;z-index:2;padding:2px 8px;border-radius:7px;background:rgba(30,24,55,.68);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.tile[data-boss] .v{position:absolute;z-index:2;top:105px;left:5px;right:5px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff!important;font-size:clamp(16px,2.5vw,23px);line-height:1.15;text-shadow:0 2px 4px #171126,0 0 2px #171126;white-space:nowrap}
-.tile[data-boss] .dmg-sword{font-family:system-ui,sans-serif;color:#ffd34f;font-size:.92em;line-height:1;text-shadow:0 1px 3px #552c05}
-.tile[data-boss] .mu,.tile[data-boss] .st{position:relative;z-index:1}
+.tile[data-boss]{position:relative;min-height:0;overflow:visible;padding:0 10px 10px;border-width:2px;background:var(--card)}
+.tile[data-boss] .pic{position:relative;height:140px;margin:-9px -4px 5px;border:0;border-radius:10px 10px 0 0;overflow:visible}
+.tile[data-boss] .pic img{position:relative;z-index:1;max-width:102%;max-height:150px;object-fit:contain;transform:translateY(-8px) scale(1.05);filter:drop-shadow(0 4px 5px rgba(0,0,0,.42))}
+.tile[data-boss] .boss-name{position:relative;display:block;margin:2px 0 3px;padding:0;background:none;color:var(--tx);text-align:center;text-shadow:none;font-size:16px}
+.tile[data-boss] .v{position:relative;z-index:2;margin:3px 0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--tx)!important;font-size:clamp(16px,2.5vw,23px);line-height:1.15;text-shadow:none;white-space:nowrap}
+.tile[data-boss] .mu,.tile[data-boss] .st{position:relative;z-index:1;text-align:center}
 .tile[data-boss="mg"]{border-color:#d6bb46;background:linear-gradient(160deg,rgba(246,213,68,.18),rgba(115,89,176,.3))}
 .tile[data-boss="mg"] .pic{background:linear-gradient(180deg,#f4dc59 0%,#d4b94f 48%,#6953a0 100%)}
 .tile[data-boss="aod"]{border-color:#b5a9d7;background:linear-gradient(160deg,rgba(229,225,202,.15),rgba(128,106,180,.3))}
@@ -183,7 +181,11 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 .tile[data-boss="la"] .pic{background:linear-gradient(180deg,#36c8f0 0%,#329bd7 50%,#304c96 100%)}
 .tile[data-boss="rvd"]{border-color:var(--bd);background:var(--card)}
 .tile[data-boss="rvd"] .pic{background:linear-gradient(160deg,#a8a8ad,#777980)}
-@media(max-width:520px){.tile[data-boss]{min-height:202px;padding:112px 7px 8px}.tile[data-boss] .pic{height:110px}.tile[data-boss] .pic img{max-height:103px}.tile[data-boss] .v{top:78px;font-size:16px;gap:4px}.tile[data-boss] .boss-name{top:6px;left:6px;font-size:13px}}
+.average-dmg-heading{display:block;margin:4px 0 10px;text-align:center;font-size:16px}
+.season-notes .row{align-items:flex-start}
+.season-notes .row b{flex:none;min-width:140px}
+.season-notes .row .grow{overflow-wrap:anywhere}
+@media(max-width:520px){.tile[data-boss]{padding:0 7px 8px}.tile[data-boss] .pic{height:110px;margin-top:-7px}.tile[data-boss] .pic img{max-height:120px;transform:translateY(-6px) scale(1.05)}.tile[data-boss] .v{font-size:16px;gap:4px}.tile[data-boss] .boss-name{font-size:14px}}
 </style>
 <!-- Lucian UX/UI Prompt #438 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#438 -->
 <!-- Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 -->
@@ -511,8 +513,9 @@ function me(){
     t.append(h('b','grow',seasonName(selectedSeason)));if(selectedSeason.date)t.append(h('span','mu',T('Tổng kết ','Summary ')+selectedSeason.date));d.append(t);
     if(!r||!r.rows.length)d.append(h('div','mu',T('Chưa có dữ liệu mùa này.','No data for this season.')));
     else{
-      const gr=h('div','grid');
-      r.rows.filter(x=>x.k).forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);value.prepend(h('span','dmg-sword','⚔'));tile.append(pic,name,value,h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
+      const bossRows=r.rows.filter(x=>x.k),gr=h('div','grid');
+      d.append(h('b','average-dmg-heading',T('DMG trung bình','Average DMG')));
+      bossRows.forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);tile.append(pic,name,value,h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
       d.append(gr);
       r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon'),rank=h('div','b',x.v),st=h('div','b '+x.g,GL[x.g]);im.src=RANK_IMG[x.rankCode];im.alt=x.v;st.style.cssText='min-width:84px;text-align:right;font-size:14px';q.append(a,im,rank,st);d.append(q);return}const q=h('div','row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
       d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));
@@ -543,19 +546,20 @@ function all(){
   pk=[seasonPick];app.append(seasonPick.el);
   if(!selected){app.append(h('p','mu',T('Chọn để hiện danh sách thành viên.','Choose to show the member list.')));return}
   const s=selected,seasonMembers=Object.keys(s.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean);
-  const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),hasNotes=seasonMembers.some(m=>String(s.d[m.n]&&s.d[m.n].note||'').trim()),heads=['#','Ingame','Facebook','Discord'];if(hasRank)heads.push(T('Rank Alliance*','Alliance Rank*'));heads.push(T('Trước đó','Previous'),T('Hiện tại','Current'));
-  s.active.forEach(k=>heads.push(M[k]));heads.push(T('Tổng','Total'));heads.push(T('Vé','Tickets'));if(hasNotes)heads.push(T('Ghi chú','Note'));
+  const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),noteEntries=seasonMembers.map(m=>({name:m.n,note:String(s.d[m.n]&&s.d[m.n].note||'').trim()})).filter(x=>x.note),heads=['#','Ingame','Facebook','Discord'];if(hasRank)heads.push(T('Rank Alliance*','Alliance Rank*'));heads.push(T('Trước đó','Previous'),T('Hiện tại','Current'));
+  s.active.forEach(k=>heads.push(M[k]));heads.push(T('Tổng','Total'));heads.push(T('Vé','Tickets'));
   const rows=seasonMembers.map((m,i)=>{
     const w=warn(m,s),p=previous(m,s),k=Math.min(Math.max(w,0),4),r=evalS(s,m.n),c=[{t:i+1,c:'c'},m.n,cl(m.fb),cl(m.dc)];if(hasRank){const ri=rankInfo(s.d[m.n].rank);if(ri){const rc=h('div','rank-cell'),im=h('img','rank-icon');im.src=RANK_IMG[ri.code];im.alt=ri.name;rc.append(im,h('span','',ri.name));c.push({n:rc})}else c.push('–')}c.push({t:p,c:'c'},{t:w,c:'c b'+(k?' w'+k:'')});
     const cell=x=>x?{t:x.v,c:'c '+(x.g==='red'?'cr':x.g==='yel'?'cy':'')}:{t:'–',c:'c'};
     s.active.forEach(k=>c.push(cell(r&&r.rows.find(x=>x.k===k))));
     c.push(cell(r&&r.rows.find(x=>x.l===T('Tổng','Total')||x.l===T('Tổng DMG','Total DMG'))));
-    c.push(cell(r&&r.rows.find(x=>x.l===T('Vé','Tickets'))));if(hasNotes){const note=String(s.d[m.n]&&s.d[m.n].note||'').trim();c.push({t:note||'–',c:note?'note-cell':'c'})}
+    c.push(cell(r&&r.rows.find(x=>x.l===T('Vé','Tickets'))));
     return{c,hl:w>=1};
   });
   const d=h('div','card');d.append(h('b','',seasonName(s)+(s.date?' · '+s.date:'')),tbl(heads,rows));
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
   app.append(d);
+  if(noteEntries.length){const notes=h('div','card season-notes');notes.append(h('b','',T('Ghi chú mùa này','Season notes')));noteEntries.forEach(x=>{const row=h('div','row'),name=h('b','',x.name),note=h('div','grow',x.note);row.append(name,note);notes.append(row)});app.append(notes)}
 }function notice(){
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
   date.dateTime='2026-09-01';head.append(title,date);c.append(head);
