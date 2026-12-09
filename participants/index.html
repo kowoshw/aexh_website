@@ -552,11 +552,11 @@ function guildTbl(rows,active,hasRank,hasNotes){
   th(top,T('Hoạt động','Activity'),1,(hasRank?1:0)+1+active.length+1+(hasNotes?1:0));
   th(mid,T('Trước đó','Previous'),2);th(mid,T('Hiện tại','Current'),2);
   if(hasRank)th(mid,T('Rank Alli*','Alliance Rank*'),2);
-  th(mid,T('Vé (Tickets)','Tickets'),2);
-  th(mid,T('DMG trung bình (Average DMG)','Average DMG'),1,active.length+1);
-  if(hasNotes)th(mid,T('Ghi chú (Note)','Note'),2);
+  th(mid,T('Vé','Tickets'),2);
+  th(mid,T('DMG trung bình','Average DMG'),1,active.length+1);
+  if(hasNotes)th(mid,T('Ghi chú','Note'),2);
   ['Ingame','Facebook','Discord'].forEach(x=>th(low,x));
-  active.forEach(k=>th(low,M[k]));th(low,T('Tổng (Total)','Total'));
+  active.forEach(k=>th(low,M[k]));th(low,T('Tổng','Total'));
   thead.append(top,mid,low);t.append(thead);
   rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.n)td.append(x.n);tr.append(td)});t.append(tr)});
   sc.append(t);return sc;
