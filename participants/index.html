@@ -57,6 +57,9 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 .warning-box.previous.w2{background:var(--w2);color:#1d1d1b}
 .warning-box.previous.w3{background:var(--w3);color:#fff}
 .warning-box.previous.w4{background:#000;color:#fff}
+.latest-season-heading{margin:0 0 12px;padding:12px 16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 24%,var(--card)),var(--card));text-align:center}
+.latest-season-title{font-size:clamp(20px,3vw,27px);font-weight:850;line-height:1.25}
+.latest-season-date{margin-top:4px;color:var(--mu);font-size:13px;font-weight:600}
 .w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3);color:#fff}.w4{background:#000;color:#fff}
 .scroll{overflow-x:auto}
 td,th{padding:3px 4px;text-align:left}th{color:var(--mu);font-weight:500;font-size:13px}
@@ -507,8 +510,17 @@ function render(){
   (adm?admin:({me,all,rules,notice})[mode]||me)();
   if(moving){lastRenderedMode=mode;requestAnimationFrame(()=>{window.scrollTo(0,keepY);setTimeout(()=>app.classList.remove('tab-slide-next','tab-slide-prev'),430)})}
 }
+function latestSeasonWithData(){
+  return S.seasons.filter(s=>!seasonUnavailable(s)&&Object.keys(s.d||{}).length&&s.dateValue).sort((a,b)=>(b.dateValue||0)-(a.dateValue||0)||newestSeasonFirst(a,b))[0]||null;
+}
+function appendLatestSeasonHeading(){
+  const s=latestSeasonWithData();if(!s)return;
+  const box=h('div','latest-season-heading');box.append(h('div','latest-season-title',T('Mùa có dữ liệu mới nhất: ','Latest season with data: ')+seasonName(s)));
+  if(s.date)box.append(h('div','latest-season-date',T('Ngày tổng kết: ','Summary date: ')+s.date));app.append(box);
+}
 function me(){
   if(!S.seasons.length){app.append(h('p','mu',T('Chưa có dữ liệu mùa.','No season data.')));return}
+  appendLatestSeasonHeading();
   const seasonChoices=S.seasons.map(x=>({n:seasonName(x),disabled:seasonUnavailable(x)})),selectedSeason=si>=0&&S.seasons[si]&&!seasonUnavailable(S.seasons[si])?S.seasons[si]:null;
   const seasonPick=picker(seasonChoices,selectedSeason?seasonName(selectedSeason):'',name=>{
     const i=S.seasons.findIndex(x=>seasonName(x)===name);if(i<0)return;si=i;ai=i;sel='';
@@ -577,6 +589,7 @@ function guildTbl(rows,active,hasRank,hasNotes){
 }
 function all(){
   if(!S.seasons.length){app.append(h('p','mu',T('Chưa có dữ liệu.','No data available.')));return}
+  appendLatestSeasonHeading();
   const seasonChoices=S.seasons.map(x=>({n:seasonName(x),disabled:seasonUnavailable(x)})),selected=ai>=0&&S.seasons[ai]&&!seasonUnavailable(S.seasons[ai])?S.seasons[ai]:null;
   const seasonPick=picker(seasonChoices,selected?seasonName(selected):'',name=>{const i=S.seasons.findIndex(x=>seasonName(x)===name);if(i>=0){ai=i;si=i;sel='';render()}},{type:'season'});
   pk=[seasonPick];app.append(seasonPick.el);
@@ -731,7 +744,9 @@ async function loadLiveSheetMeta(tab){
   const rows=csvGrid(await response.text()),heads=rows.slice(0,12),findCol=(re,fallback)=>{for(const r of heads){const i=r.findIndex(v=>re.test(String(v||'')));if(i>=0)return i}return fallback};
   const headerRow=Math.max(0,heads.findIndex(r=>r.some(v=>/ingame|facebook|discord/i.test(String(v||''))))),nameCol=findCol(/ingame|game\s*name/i,1),noteCol=findCol(/note|ghi\s*chú/i,12),notes=new Map();
   for(let i=headerRow+1;i<rows.length;i++){const name=liveText(rows[i][nameCol]),note=liveText(rows[i][noteCol]);if(name)notes.set(nm(name),note)}
-  return{e1:rows[0]&&rows[0][4]||'',notes};
+  const summary=rows.flat().map(liveText).find(v=>/tổng kết vào|summary as of/i.test(v))||'',dateMatch=summary.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/),date=dateMatch?dateMatch[0]:'';
+  let dateValue=0;if(dateMatch){let year=Number(dateMatch[3]);if(year<100)year+=2000;dateValue=Date.UTC(year,Number(dateMatch[2])-1,Number(dateMatch[1]))}
+  return{e1:rows[0]&&rows[0][4]||'',notes,date,dateValue};
  }catch(_){return null}
 }
 function loadLiveTab(tab,range='A1:Q120'){
@@ -779,7 +794,7 @@ function parseLiveTabs(grids){
    players.push(p);
   }
   const title=liveText(grid[0]&&grid[0][0]),e1Marker=String(entry.e1||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' '),unavailable=e1Marker.includes('chua the xem');
-  return{label:title||'Season '+tab.label,players,active:[...new Set([...bossMap.values()])],requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
+  return{label:title||'Season '+tab.label,players,active:[...new Set([...bossMap.values()])],requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable,date:entry.date||'',dateValue:entry.dateValue||0};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
  raw.slice().reverse().forEach(s=>s.players.forEach(p=>{
@@ -792,7 +807,7 @@ function parseLiveTabs(grids){
   const d={};
    s.players.forEach(p=>{const m=byKey.get(nm(p.name)),e={};if(p.previous!=null)e.p=p.previous;if(p.current!=null)e.w=p.current;const rank=rankInfo(p.rank);if(rank)e.rank=p.rank;if(p.tickets!=null)e.t=p.tickets;if(p.total!=null)e.total=p.total;if(p.note)e.note=p.note;Object.keys(p.dmg).forEach(k=>e[k]=p.dmg[k]);d[m.n]=e});
   const active=['rvd','aod','mg','la'].filter(k=>s.active.includes(k));
-  return{label:s.label,date:'',active,d,unavailable:s.unavailable};
+  return{label:s.label,date:s.date||'',dateValue:s.dateValue||0,active,d,unavailable:s.unavailable};
  });
  return{members,seasons};
 }
@@ -803,7 +818,7 @@ async function refreshFromSheet(silent=false){
   lastSyncAttempt=Date.now();
   const tabs=liveTabPlan(),grids=[];
   for(let i=0;i<tabs.length;i+=5){
-   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{const [grid,meta]=await Promise.all([loadLiveTab(tab),loadLiveSheetMeta(tab)]),marker=meta?null:await loadLiveTab(tab,'E1');return{tab,grid,e1:meta?meta.e1:marker&&marker[0]&&marker[0][0]||'',notes:meta&&meta.notes}}catch(e){failedTabs.push(tab.label);return null}}));
+   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{const [grid,meta]=await Promise.all([loadLiveTab(tab),loadLiveSheetMeta(tab)]),marker=meta?null:await loadLiveTab(tab,'E1');return{tab,grid,e1:meta?meta.e1:marker&&marker[0]&&marker[0][0]||'',notes:meta&&meta.notes,date:meta&&meta.date,dateValue:meta&&meta.dateValue}}catch(e){failedTabs.push(tab.label);return null}}));
    grids.push(...batch.filter(x=>x&&x.grid));
   }
   const next=parseLiveTabs(grids);if(!next.members.length)throw Error('No rows');
@@ -813,6 +828,7 @@ async function refreshFromSheet(silent=false){
   const oldSeasons=new Map(S.seasons.map(s=>[seasonName(s),s]));
   next.seasons.forEach(s=>{
    const old=oldSeasons.get(seasonName(s));if(!old)return;
+   if(!s.date&&old.date)s.date=old.date;if(!s.dateValue&&old.dateValue)s.dateValue=old.dateValue;
    if(!s.active.length&&old.active&&old.active.length)s.active=old.active.slice();
    Object.entries(old.d||{}).forEach(([name,prior])=>{
     const person=next.members.find(m=>nm(m.n)===nm(name));if(!person)return;
