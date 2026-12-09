@@ -701,7 +701,7 @@ function parseLiveTabs(grids){
    bossMap.forEach((code,col)=>{const v=liveNumber(r[col]);if(v!=null)p.dmg[code]=v});
    players.push(p);
   }
-  const title=liveText(grid[0]&&grid[0][0]),unavailable=grid.some(row=>row.some(c=>nm(String(c||'')).replace(/\s+/g,' ').includes('chua the xem')))||tab.label==='37-3'||tab.label==='37-4';
+  const title=liveText(grid[0]&&grid[0][0]),e1Marker=String(grid[0]&&grid[0][4]||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' '),unavailable=e1Marker.includes('chua the xem')||tab.label==='37-3'||tab.label==='37-4';
   return{label:title||'Season '+tab.label,players,active:[...new Set([...bossMap.values()])],requested:tab.label,optional:!!tab.optional,hasTitle:!!title,unavailable};
  }).filter(s=>!s.optional||(s.hasTitle&&seasonName(s)===s.requested));
  const byKey=new Map();
