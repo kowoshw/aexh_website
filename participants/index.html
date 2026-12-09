@@ -524,7 +524,7 @@ function me(){
     const ident=[m.fb&&'Facebook: '+m.fb,m.dc&&'Discord: '+m.dc].filter(Boolean).join(' · ');
     if(ident){const info=h('p','mu personal-reveal',ident);info.style.setProperty('--i',2);out.append(info)}
     const seasonNote=selectedSeason.d[m.n]&&selectedSeason.d[m.n].note;
-    if(seasonNote){const note=h('p','mu personal-reveal',T('Ghi chú: ','Note: ')+seasonNote);note.style.setProperty('--i',3);out.append(note)}
+    if(seasonNote){const note=h('div','card personal-reveal'),title=h('b','',T('Ghi chú','Note'));note.append(title,h('div','mu',seasonNote));note.style.setProperty('--i',3);out.append(note)}
   }
   fill();
 }
