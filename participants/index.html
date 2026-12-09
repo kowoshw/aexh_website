@@ -298,7 +298,7 @@ const app=document.getElementById('app'),nav=document.getElementById('nav');
 function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const f1=n=>Number(n||0).toLocaleString(lang==='en'?'en-US':'vi-VN',{maximumFractionDigits:1})+'b';
 const grade=(v,r)=>v<r[0]?'red':v<r[1]?'yel':'ok';
-const GL={red:T('Không đạt','Not met'),yel:T('Cần nâng DMG','DMG needs improvement'),ok:T('Đạt','Met')};
+const GL={red:T('Không đủ','Insufficient'),yel:T('Cần nâng DMG','DMG needs improvement'),ok:T('Đạt','Met')};
 function num(v,fn){const i=h('input');i.type='number';i.step='any';i.inputMode='decimal';i.value=v==null?'':v;i.oninput=()=>fn(i.value===''?0:Number(i.value));return i}
 
 function evalS(s,n){
@@ -514,7 +514,7 @@ function me(){
       const gr=h('div','grid');
       r.rows.filter(x=>x.k).forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);value.prepend(h('span','dmg-sword','⚔'));tile.append(pic,name,value,h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
       d.append(gr);
-      r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon');im.src=RANK_IMG[x.rankCode];im.alt=x.v;q.append(a,im,h('div','b',x.v));d.append(q);return}const q=h('div','row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
+      r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon'),rank=h('div','b',x.v),st=h('div','b '+x.g,GL[x.g]);im.src=RANK_IMG[x.rankCode];im.alt=x.v;st.style.cssText='min-width:84px;text-align:right;font-size:14px';q.append(a,im,rank,st);d.append(q);return}const q=h('div','row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
       d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));
     }
     d.style.setProperty('--i',0);out.append(d);
@@ -654,7 +654,7 @@ async function save(){
 }
 
 const language=document.getElementById('language'),languageLabel=document.getElementById('language-label');
-function applyLanguage(){document.documentElement.lang=lang;language.value=lang;languageLabel.textContent=T('Ngôn ngữ / Language','Language');if(syncButton){const refreshLabel=syncButton.querySelector('.u438-l');if(refreshLabel)refreshLabel.textContent=T('Làm mới','Refresh');syncButton.setAttribute('aria-label',T('Làm mới','Refresh'));syncButton.title=T('Làm mới','Refresh')}GL.red=T('Không đạt','Not met');GL.yel=T('Cần nâng DMG','DMG needs improvement');GL.ok=T('Đạt','Met');render();updateSyncStatus()}
+function applyLanguage(){document.documentElement.lang=lang;language.value=lang;languageLabel.textContent=T('Ngôn ngữ / Language','Language');if(syncButton){const refreshLabel=syncButton.querySelector('.u438-l');if(refreshLabel)refreshLabel.textContent=T('Làm mới','Refresh');syncButton.setAttribute('aria-label',T('Làm mới','Refresh'));syncButton.title=T('Làm mới','Refresh')}GL.red=T('Không đủ','Insufficient');GL.yel=T('Cần nâng DMG','DMG needs improvement');GL.ok=T('Đạt','Met');render();updateSyncStatus()}
 language.value=lang;language.onchange=()=>{lang=language.value;try{localStorage.setItem('aexh-lang',lang)}catch(_){}applyLanguage()};
 const LIVE_ID='1SKppZnOJLNz6mX41aNjCCNym1y4Niu79kLoQXJIukWg';
 const LIVE_TABS=[['32-1','719016320'],['32-2','721814696'],['32-3','671391883'],['32-4','188145963'],['33-1','1378585536'],['33-2','1241265512'],['33-3','666462622'],['33-4','1052626324'],['34-1','210902308'],['34-2','1260571509'],['34-3','634166261'],['34-4','1253560562'],['35-1','70910359'],['35-2','1658841185'],['35-3','353467794'],['35-4','1146652822'],['37-1','49414500'],['37-2','1434757567'],['37-3','860831197'],['37-4','1907919613']];
