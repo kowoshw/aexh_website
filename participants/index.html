@@ -53,6 +53,10 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 .warning-box>span{font-size:14px;font-weight:700}
 .warning-box>b{font-size:42px}
 .warning-box.previous{background:var(--card);color:var(--tx)}
+.warning-box.previous.w1{background:var(--w1);color:#1d1d1b}
+.warning-box.previous.w2{background:var(--w2);color:#1d1d1b}
+.warning-box.previous.w3{background:var(--w3);color:#fff}
+.warning-box.previous.w4{background:#000;color:#fff}
 .w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3);color:#fff}.w4{background:#000;color:#fff}
 .scroll{overflow-x:auto}
 td,th{padding:3px 4px;text-align:left}th{color:var(--mu);font-weight:500;font-size:13px}
@@ -534,9 +538,9 @@ function me(){
       d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));
     }
     d.style.setProperty('--i',0);out.append(d);
-    const w=warn(m,selectedSeason),prev=previous(m,selectedSeason),k=Math.min(Math.max(w,0),4),warnings=h('section','warning-section personal-reveal'),warningGrid=h('div','warning-grid');
+    const w=warn(m,selectedSeason),prev=previous(m,selectedSeason),k=Math.min(Math.max(w,0),4),pk=Math.min(Math.max(prev,0),4),warnings=h('section','warning-section personal-reveal'),warningGrid=h('div','warning-grid');
     warnings.append(h('b','warning-section-title',T('Cảnh cáo','Warnings')));
-    const previousBox=h('div','big warning-box previous'),currentBox=h('div','big warning-box'+(k?' w'+k:''));
+    const previousBox=h('div','big warning-box previous'+(pk?' w'+pk:'')),currentBox=h('div','big warning-box'+(k?' w'+k:''));
     previousBox.append(h('span','',T('Trước đó','Previous')),h('b','',prev));
     currentBox.append(h('span','',T('Hiện tại','Current')),h('b','',w));
     warningGrid.append(previousBox,currentBox);warnings.append(warningGrid);warnings.style.setProperty('--i',1);out.append(warnings);
