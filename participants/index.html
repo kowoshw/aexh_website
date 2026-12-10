@@ -384,7 +384,7 @@ body:not(.adm) .rubber-segment{background:rgba(34,34,38,.5)!important;-webkit-ba
 body:not(.adm) .rubber-segment__thumb{background:#e9afe4!important;box-shadow:none!important}
 body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!important;box-shadow:none!important}
 .leader-box{position:relative;isolation:isolate;overflow:hidden;min-height:60px;padding:0;background:transparent!important;border:0!important;box-shadow:none!important}
-.leader-box::before{content:"";position:absolute;z-index:0;left:7%;right:0;top:0;bottom:0;background:linear-gradient(110deg,#b443dc,#f05c70);clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%)}
+.leader-box::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;bottom:0;background:linear-gradient(110deg,#b443dc,#f05c70)}
 .leader-box>span{position:relative;z-index:1;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 3px rgba(45,20,48,.45)}
 @media(min-width:900px){
 body:not(.adm):not(.guild-wide) .hero{position:fixed;left:0;right:auto;top:0;bottom:0;width:42%;height:auto;max-width:none;margin:0;border-radius:0;background-position:25% center;background-size:cover;overflow:hidden}
@@ -1001,9 +1001,9 @@ async function refreshFromSheet(silent=false){
  function setState(state){clearTimeout(doneTimer);clearTimeout(growTimer);if(state==='busy'){measure();button.dataset.s='busy';button.disabled=true;button.setAttribute('aria-busy','true');button.setAttribute('aria-label',T('Đang đồng bộ','Syncing'));button.title=button.getAttribute('aria-label');button.style.setProperty('--w','48px');return}if(state==='ok'){button.dataset.s='ok';button.setAttribute('aria-busy','false');button.setAttribute('aria-label',T('Đồng bộ hoàn tất','Sync complete'));button.title=button.getAttribute('aria-label');doneTimer=setTimeout(()=>{button.classList.add('is-grow');button.dataset.s='idle';button.removeAttribute('aria-busy');button.setAttribute('aria-label',T('Làm mới','Refresh'));button.title=button.getAttribute('aria-label');button.style.setProperty('--w',(full||108)+'px');button.disabled=false;growTimer=setTimeout(()=>button.classList.remove('is-grow'),rm?0:700)},rm?600:1000);return}button.dataset.s='idle';button.removeAttribute('aria-busy');button.setAttribute('aria-label',T('Làm mới','Refresh'));button.title=button.getAttribute('aria-label');button.style.setProperty('--w',(full||108)+'px');button.disabled=false}
  button.addEventListener('pointerdown',e=>{if(e.button===0&&button.dataset.s==='idle')button.classList.add('is-down')});['pointerup','pointerleave','pointercancel'].forEach(name=>button.addEventListener(name,()=>button.classList.remove('is-down')));button.addEventListener('click',()=>{button.classList.remove('is-down','is-grow')});measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);setRefreshButton=setState;
 })();
-if(syncButton)syncButton.onclick=refreshFromSheet;
+if(syncButton)syncButton.onclick=()=>refreshFromSheet(false);
 render();
-refreshFromSheet();
+refreshFromSheet(true);
 setInterval(()=>{if(!document.hidden&&Date.now()-lastSyncAttempt>=300000)refreshFromSheet(true)},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSyncAttempt>=300000)refreshFromSheet(true)});
 (async()=>{try{const u=await window.claude.use('user');if(u&&await u.isOwner()){owner=true;render()}}catch(e){}})();
