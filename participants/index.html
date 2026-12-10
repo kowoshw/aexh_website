@@ -390,10 +390,12 @@ body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!i
 .leader-box>span{position:relative;z-index:1;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 3px rgba(45,20,48,.45)}
 body:not(.adm) .sync-status{display:none!important}
 body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-.guild-table{overflow:visible}
+.personal-selectors .u430-tr{background:rgba(48,46,58,.76)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.guild-table{overflow:visible;border-collapse:separate;border-spacing:0}
 .guild-table thead tr:first-child th:first-child{position:sticky!important;left:0!important;z-index:9;min-width:36px;width:36px;text-align:center}
-.guild-table tbody td.stt{position:sticky!important;left:0!important;z-index:8;min-width:36px;width:36px;text-align:center;background-color:var(--card)}
+.guild-table tbody td.stt{position:sticky!important;left:0!important;z-index:8;min-width:36px;width:36px;max-width:36px;text-align:center;background-color:var(--card);transform:translateZ(0)}
 .guild-table td.s{position:sticky!important;left:36px!important;z-index:7}
+.guild-table col.stt-col{width:36px}
 .guild-table thead tr:last-child th:first-child{position:sticky;left:36px;z-index:6;background:linear-gradient(180deg,#454354,#33313f)}
 .guild-season-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:90;padding:0;background:transparent}
 .guild-season-sticky .u430-tr{background:rgba(48,46,58,.76)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -707,7 +709,7 @@ function tbl(heads,rows){
 function guildTbl(rows,active,hasRank,hasNotes){
   const sc=h('div','scroll'),t=h('table','t guild-table'),thead=document.createElement('thead'),top=h('tr'),mid=h('tr'),low=h('tr');
   const th=(row,label,rs=1,cs=1)=>{const x=h('th','',label);if(rs>1)x.rowSpan=rs;if(cs>1)x.colSpan=cs;row.append(x);return x};
-  th(top,'STT',3);th(top,'Name',2,3);th(top,T('Tình trạng cảnh cáo','Warning Status'),1,2);
+  th(top,T('STT','No.'),3);th(top,'Name',2,3);th(top,T('Tình trạng cảnh cáo','Warning Status'),1,2);
   th(top,T('Hoạt động','Activity'),1,(hasRank?1:0)+1+active.length+1+(hasNotes?1:0));
   th(mid,T('Trước đó','Previous'),2);th(mid,T('Hiện tại','Current'),2);
   if(hasRank)th(mid,T('Rank Alli*','Alliance Rank*'),2);
@@ -716,7 +718,7 @@ function guildTbl(rows,active,hasRank,hasNotes){
   if(hasNotes)th(mid,T('Ghi chú','Note'),2);
   ['Ingame','Facebook','Discord'].forEach(x=>th(low,x));
   active.forEach(k=>th(low,M[k]));th(low,T('Tổng','Total'));
-  thead.append(top,mid,low);t.append(thead);
+  const colgroup=document.createElement('colgroup'),sttCol=document.createElement('col');sttCol.className='stt-col';colgroup.append(sttCol);t.append(colgroup);thead.append(top,mid,low);t.append(thead);
   rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===0?'stt ':'')+(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});t.append(tr)});
   sc.append(t);return sc;
 }
@@ -739,7 +741,7 @@ function all(){
     if(hasNotes)c.push(String(s.d[m.n]&&s.d[m.n].note||'').trim());
     return{c,hl:w>=1};
   });
-  const d=h('div','card');d.append(h('b','',seasonName(s)),guildTbl(rows,s.active,hasRank,hasNotes));
+  const d=h('div','card');d.append(guildTbl(rows,s.active,hasRank,hasNotes));
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
   app.append(d);appendSeasonSummaryDate(s);
 }function notice(){
