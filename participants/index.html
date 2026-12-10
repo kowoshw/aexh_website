@@ -387,7 +387,7 @@ body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!i
 .leader-box::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;bottom:0;background:linear-gradient(110deg,#b443dc,#f05c70)}
 .leader-box>span{position:relative;z-index:1;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 3px rgba(45,20,48,.45)}
 body:not(.adm) .sync-status{display:none!important}
-body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:6px 0;background:rgba(23,23,26,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .guild-table{overflow:visible}
 .guild-table td.s{position:sticky;left:0;z-index:4}
 .guild-table thead tr:last-child th:first-child{position:sticky;left:0;z-index:5;background:linear-gradient(180deg,#454354,#33313f)}
@@ -959,7 +959,7 @@ async function refreshFromSheet(silent=false){
    if(!s.active.length&&old.active&&old.active.length)s.active=old.active.slice();
    Object.entries(old.d||{}).forEach(([name,prior])=>{
     const person=next.members.find(m=>nm(m.n)===nm(name));if(!person)return;
-    const current=s.d[person.n]||(s.d[person.n]={});
+    const current=s.d[person.n];if(!current)return;
     ['rvd','aod','mg','la'].forEach(k=>{if(current[k]==null&&prior[k]!=null)current[k]=prior[k]});
    });
   });
