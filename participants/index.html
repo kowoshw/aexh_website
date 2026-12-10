@@ -389,8 +389,10 @@ body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!i
 body:not(.adm) .sync-status{display:none!important}
 body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .guild-table{overflow:visible}
-.guild-table td.s{position:sticky;left:0;z-index:4}
-.guild-table thead tr:last-child th:first-child{position:sticky;left:0;z-index:5;background:linear-gradient(180deg,#454354,#33313f)}
+.guild-table thead tr:first-child th:first-child,.guild-table tbody td:first-child{position:sticky;left:0;z-index:5;min-width:36px;width:36px;text-align:center}
+.guild-table td.s{position:sticky;left:36px;z-index:4}
+.guild-table thead tr:last-child th:first-child{position:sticky;left:36px;z-index:6;background:linear-gradient(180deg,#454354,#33313f)}
+.guild-season-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:90;padding:6px 0;background:rgba(23,23,26,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .leader-cell{text-align:center}
 .leader-tag{display:inline-block;padding:4px 18px;border-radius:6px;background:linear-gradient(110deg,#b443dc,#f05c70);color:white;font-weight:900;white-space:nowrap;text-shadow:0 1px 3px rgba(45,20,48,.45)}
 @media(min-width:900px){
@@ -701,7 +703,7 @@ function tbl(heads,rows){
 function guildTbl(rows,active,hasRank,hasNotes){
   const sc=h('div','scroll'),t=h('table','t guild-table'),thead=document.createElement('thead'),top=h('tr'),mid=h('tr'),low=h('tr');
   const th=(row,label,rs=1,cs=1)=>{const x=h('th','',label);if(rs>1)x.rowSpan=rs;if(cs>1)x.colSpan=cs;row.append(x);return x};
-  th(top,'Name',2,3);th(top,T('Tình trạng cảnh cáo','Warning Status'),1,2);
+  th(top,'STT',3);th(top,'Name',2,3);th(top,T('Tình trạng cảnh cáo','Warning Status'),1,2);
   th(top,T('Hoạt động','Activity'),1,(hasRank?1:0)+1+active.length+1+(hasNotes?1:0));
   th(mid,T('Trước đó','Previous'),2);th(mid,T('Hiện tại','Current'),2);
   if(hasRank)th(mid,T('Rank Alli*','Alliance Rank*'),2);
@@ -711,20 +713,20 @@ function guildTbl(rows,active,hasRank,hasNotes){
   ['Ingame','Facebook','Discord'].forEach(x=>th(low,x));
   active.forEach(k=>th(low,M[k]));th(low,T('Tổng','Total'));
   thead.append(top,mid,low);t.append(thead);
-  rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===0?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});t.append(tr)});
+  rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});t.append(tr)});
   sc.append(t);return sc;
 }
 function all(){
   if(!S.seasons.length){app.append(h('p','mu',T('Chưa có dữ liệu.','No data available.')));return}
   appendLatestSeasonHeading();
   const seasonChoices=S.seasons.map(x=>({n:seasonName(x),disabled:seasonUnavailable(x)})),selected=ai>=0&&S.seasons[ai]&&!seasonUnavailable(S.seasons[ai])?S.seasons[ai]:null;
-  const seasonPick=picker(seasonChoices,selected?seasonName(selected):'',name=>{const i=S.seasons.findIndex(x=>seasonName(x)===name);if(i>=0){ai=i;si=i;sel='';render()}},{type:'season'});
-  pk=[seasonPick];app.append(seasonPick.el);
+  const seasonPick=picker(seasonChoices,selected?seasonName(selected):'',name=>{const i=S.seasons.findIndex(x=>seasonName(x)===name);if(i>=0){ai=i;si=i;sel='';render()}},{type:'season'}),seasonSticky=h('div','guild-season-sticky');
+  seasonSticky.append(seasonPick.el);pk=[seasonPick];app.append(seasonSticky);
   if(!selected){app.append(h('p','mu',T('Chọn để hiện danh sách thành viên.','Choose to show the member list.')));return}
   const s=selected,seasonMembers=Object.keys(s.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean);
   const hasRank=seasonMembers.some(m=>rankInfo(s.d[m.n].rank)),hasNotes=seasonMembers.some(m=>String(s.d[m.n]&&s.d[m.n].note||'').trim());
   const rows=seasonMembers.map((m,i)=>{
-    const w=warn(m,s),p=previous(m,s),k=Math.min(Math.max(w,0),4),r=evalS(s,m.n),c=[m.n,cl(m.fb),cl(m.dc)];if(warningsBlank(m,s)){const tag=h('span','leader-tag','Leader');c.push({n:tag,c:'leader-cell',cs:2})}else c.push({t:p,c:'c'},{t:w,c:'c b'+(k?' w'+k:'' )});
+    const w=warn(m,s),p=previous(m,s),k=Math.min(Math.max(w,0),4),r=evalS(s,m.n),c=[{t:i+1,c:'c'},m.n,cl(m.fb),cl(m.dc)];if(warningsBlank(m,s)){const tag=h('span','leader-tag','Leader');c.push({n:tag,c:'leader-cell',cs:2})}else c.push({t:p,c:'c'},{t:w,c:'c b'+(k?' w'+k:'' )});
     if(hasRank){const ri=rankInfo(s.d[m.n].rank);if(ri){const rc=h('div','rank-cell'),im=h('img','rank-icon');im.src=RANK_IMG[ri.code];im.alt=ri.name;rc.append(im,h('span','',ri.name));c.push({n:rc})}else c.push('–')}
     const cell=x=>x?{t:x.v,c:'c '+(x.g==='red'?'cr':x.g==='yel'?'cy':'')}:{t:'–',c:'c'};
     c.push(cell(r&&r.rows.find(x=>x.l===T('Vé','Tickets'))));
