@@ -375,16 +375,17 @@ button.p{background:linear-gradient(180deg,#8898ee,#6675ca);border-color:#9ba7ff
 .sync-status{color:#b9b5c7}
 </style>
 <style id="full-width-hero">
-body:not(.adm) .hero{position:relative;inset:auto;width:100%;height:clamp(150px,25vw,230px);max-width:none;margin:0;border-radius:0;background-position:center 34%;background-size:cover;overflow:hidden}
-body:not(.adm) .hero::after{background:linear-gradient(to bottom,rgba(23,23,26,0) 18%,rgba(23,23,26,.24) 52%,rgba(23,23,26,.72) 78%,var(--bg) 100%)}
-body:not(.adm) .hero img{left:50%;top:38%;transform:translate(-50%,-50%);width:min(58%,300px)}
-body:not(.adm) main{width:100%;max-width:1240px;margin:0 auto;padding:10px 20px 130px}
+body:not(.adm) .hero::after{background:linear-gradient(to bottom,transparent 18%,color-mix(in srgb,var(--bg) 24%,transparent) 52%,color-mix(in srgb,var(--bg) 76%,transparent) 78%,var(--bg) 100%)}
+body:not(.adm) .hero img{width:min(58%,300px)}
 body:not(.adm) .rubber-segment{box-shadow:none!important}
 body:not(.adm) .rubber-segment__thumb{box-shadow:none!important}
 @media(min-width:900px){
-body:not(.adm) .hero{height:clamp(175px,21vw,250px)}
-body:not(.adm) .hero img{width:min(25vw,280px)}
-body:not(.adm) main{padding-top:10px}
+body:not(.adm){background:var(--bg)!important}
+body:not(.adm)::before{display:none!important}
+body:not(.adm):not(.guild-wide) .hero{position:fixed;left:0;right:auto;top:0;bottom:0;width:42%;height:auto;max-width:none;margin:0;border-radius:0;background-position:25% center;background-size:cover;overflow:hidden}
+body:not(.adm):not(.guild-wide) .hero::after{background:linear-gradient(to right,transparent 30%,color-mix(in srgb,var(--bg) 25%,transparent) 63%,color-mix(in srgb,var(--bg) 76%,transparent) 84%,var(--bg) 100%)}
+body:not(.adm):not(.guild-wide) .hero img{left:50%;top:50%;transform:translate(-50%,-50%);width:min(34vw,340px)}
+body:not(.adm):not(.guild-wide) main{width:auto;max-width:none;margin:0 0 0 42%;padding:32px 36px 130px}
 }
 </style>
 </head>
