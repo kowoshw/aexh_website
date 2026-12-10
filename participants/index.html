@@ -390,9 +390,23 @@ body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!i
 .leader-box>span{position:relative;z-index:1;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 3px rgba(45,20,48,.45)}
 body:not(.adm) .sync-status{display:none!important}
 body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-body:not(.adm) .personal-selectors .u430-tr,body:not(.adm) .guild-season-sticky .u430-tr{position:relative;isolation:auto;overflow:visible;background:rgba(38,36,46,.48)!important;-webkit-backdrop-filter:blur(48px) saturate(1.5)!important;backdrop-filter:blur(48px) saturate(1.5)!important;transform:none!important;filter:none!important;opacity:1!important}
-body:not(.adm) .personal-selectors .u430-tr::before,body:not(.adm) .guild-season-sticky .u430-tr::before{display:none}
-body:not(.adm) .personal-selectors .u430-tr>*,body:not(.adm) .guild-season-sticky .u430-tr>*{position:relative;z-index:1}
+/* Rebuilt selector controls: opaque glass keeps artwork behind the buttons from bleeding through the labels. */
+body:not(.adm) .personal-selectors .u430-tr,body:not(.adm) .guild-season-sticky .u430-tr{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:11px;
+  width:100%;height:56px;padding:0 14px 0 16px;
+  border:1px solid rgba(183,164,255,.38)!important;border-radius:14px;
+  background:rgba(38,36,47,.94)!important;color:#f4f0ff!important;text-align:left;
+  opacity:1!important;filter:none!important;transform:none!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.18)!important;backdrop-filter:blur(18px) saturate(1.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 7px 20px rgba(0,0,0,.22)!important;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important
+}
+body:not(.adm) .personal-selectors .u430-tr::before,body:not(.adm) .guild-season-sticky .u430-tr::before{content:none!important;display:none!important}
+body:not(.adm) .personal-selectors .u430-tr:hover,body:not(.adm) .guild-season-sticky .u430-tr:hover{background:rgba(45,42,57,.96)!important;border-color:rgba(195,179,255,.58)!important}
+body:not(.adm) .personal-selectors .u430-tr:focus-visible,body:not(.adm) .guild-season-sticky .u430-tr:focus-visible,body:not(.adm) .personal-selectors .u430.is-open .u430-tr,body:not(.adm) .guild-season-sticky .u430.is-open .u430-tr{outline:none;border-color:#b7a4ff!important;box-shadow:0 0 0 2px rgba(183,164,255,.2),inset 0 1px 0 rgba(255,255,255,.08),0 7px 20px rgba(0,0,0,.22)!important}
+body:not(.adm) .personal-selectors .u430-tr .u430-who,body:not(.adm) .guild-season-sticky .u430-tr .u430-who{min-width:0;flex:1 1 auto}
+body:not(.adm) .personal-selectors .u430-tr .u430-tx,body:not(.adm) .guild-season-sticky .u430-tr .u430-tx{min-width:0}
+body:not(.adm) .personal-selectors .u430-tr>svg,body:not(.adm) .guild-season-sticky .u430-tr>svg{flex:0 0 16px}
 .guild-table{overflow:visible;border-collapse:separate;border-spacing:0}
 .guild-table thead tr:first-child th:first-child{position:static!important;left:auto!important;z-index:auto;min-width:36px;width:36px;text-align:center}
 .guild-table tbody td.stt{position:static!important;left:auto!important;z-index:auto;min-width:36px;width:36px;max-width:36px;text-align:center;background-color:var(--card);transform:none}
