@@ -638,7 +638,7 @@ function picker(list,cur,onPick,opt={}){
     live.textContent=T('Đã chọn: ','Selected: ')+list[k].n;clearTimeout(closeT);
     closeT=setTimeout(()=>{if(!root.isConnected)return;setOpen(false,focus);trigger(true);onPick(list[k].n)},RM?0:380);
   }
-  tr.addEventListener('click',()=>setOpen(!isOpen(),true));tr.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setOpen(true,true)}});
+  tr.addEventListener('click',()=>setOpen(!isOpen(),false));tr.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setOpen(true,false)}});
   input.addEventListener('input',()=>render(false));
   input.addEventListener('keydown',e=>{const os=lb.querySelectorAll('.u430-o'),n=os.length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(n){let next=act;for(let tries=0;tries<n;tries++){next=(next+(e.key==='ArrowDown'?1:-1)+n)%n;if(os[next].getAttribute('aria-disabled')!=='true'){act=next;break}}paint()}}else if(e.key==='Enter'){e.preventDefault();const o=os[act];if(o&&o.getAttribute('aria-disabled')!=='true')choose(+o.dataset.k,true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setOpen(false,true)}});
   q('.u430-pop').addEventListener('mousedown',e=>{if(e.target!==input)e.preventDefault()});
@@ -646,14 +646,8 @@ function picker(list,cur,onPick,opt={}){
   lb.addEventListener('click',e=>{const o=e.target.closest('.u430-o');if(o&&o.getAttribute('aria-disabled')!=='true')choose(+o.dataset.k,false)});
   root.addEventListener('focusout',e=>{if(isOpen()&&e.relatedTarget&&!root.contains(e.relatedTarget))setOpen(false)});
   trigger(false);render(false);
-  return{el:root,isOpen,close:()=>setOpen(false),open(ch){setOpen(true,true);if(ch){input.value=ch;render(false)}}};
+  return{el:root,isOpen,close:()=>setOpen(false),open(ch){setOpen(true,false);if(ch){input.value=ch;render(false)}}};
 }document.addEventListener('pointerdown',e=>{(Array.isArray(pk)?pk:[pk]).filter(Boolean).forEach(p=>{if(p.isOpen()&&!p.el.contains(e.target))p.close()})});
-document.addEventListener('keydown',e=>{
-  const pickers=Array.isArray(pk)?pk:[pk],target=pickers[pickers.length-1];if(!target||isAdm()||mode!=='me'||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||e.key===' ')return;
-  const a=document.activeElement;
-  if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
-  e.preventDefault();target.open(e.key);
-});
 addEventListener('hashchange',()=>render());
 const miniEl=document.getElementById('mini'),heroEl=document.querySelector('.hero');
 miniEl.onclick=()=>scrollTo({top:0,behavior:'smooth'});
