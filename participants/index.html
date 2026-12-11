@@ -383,14 +383,14 @@ body:not(.adm) .hero img{width:min(58%,300px)}
 body:not(.adm) .rubber-segment{background:rgba(34,34,38,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 0 0 1px #464351,0 12px 28px rgba(0,0,0,.48)!important}
 body:not(.adm) .rubber-segment__thumb{background:#e9afe4!important;box-shadow:none!important}
 body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!important;box-shadow:none!important}
-body:not(.adm) .rubber-segment[data-nav] .rubber-segment__thumb{background:var(--rs-active-color,#eae4d9)!important;border:0!important;box-shadow:none!important}
+body:not(.adm) .rubber-segment[data-nav] .rubber-segment__thumb{background-color:var(--rs-active-color,#eae4d9)!important;background-image:none!important;border:0!important;box-shadow:none!important;transition:background-color .38s cubic-bezier(.2,.8,.2,1)}
 .u430[data-kind="season"] .u430-o{padding-left:16px;padding-right:14px}
 .u430[data-kind="season"] .u430-q{padding-left:4px}
 .leader-box{position:relative;isolation:isolate;overflow:hidden;min-height:60px;padding:0;background:transparent!important;border:0!important;box-shadow:none!important}
 .leader-box::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;bottom:0;background:linear-gradient(110deg,#b443dc,#f05c70)}
 .leader-box>span{position:relative;z-index:1;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 3px rgba(45,20,48,.45)}
 body:not(.adm) .sync-status{display:none!important}
-body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:0;border:0;border-radius:0;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+body:not(.adm) .personal-selectors{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:90;padding:6px;border:1px solid #464351;border-radius:18px;background:rgba(34,34,38,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 12px 28px rgba(0,0,0,.48)!important}
 body:not(.adm) .personal-selectors .selector-slot .u430{margin:0}
 /* Use the same frosted parent surface as the Guild tab bar; keep both picker labels fully clear. */
 body:not(.adm) .personal-selectors .u430-tr,body:not(.adm) .guild-season-sticky .u430-tr{
@@ -423,7 +423,7 @@ body:not(.adm) .u430[data-kind="season"] .u430-o .u430-tx b{overflow:visible!imp
 .guild-table col.stt-col{width:28px}
 .guild-table thead tr:last-child th:first-child{position:sticky;left:0;z-index:6;background:linear-gradient(180deg,#454354,#33313f)}
 .guild-season-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:90;padding:0;background:transparent}
-body:not(.adm) .guild-season-sticky .u430-w{height:56px;border:0!important;border-radius:0;background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
+body:not(.adm) .guild-season-sticky .u430-w{height:56px;border:1px solid #464351;border-radius:14px;background:rgba(34,34,38,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 12px 28px rgba(0,0,0,.48)!important}
 body:not(.adm) .guild-season-sticky .u430-tr{height:56px;border:1px solid rgba(183,164,255,.32)!important;border-radius:14px;background:#292832!important;background-image:none!important}
 .guild-scroll{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;position:relative;overscroll-behavior-x:contain}
 .leader-cell{text-align:center}
