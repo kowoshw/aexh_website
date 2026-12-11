@@ -46,9 +46,16 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 .b{font-weight:600}
 .big{text-align:center;padding:16px;border-radius:12px;color:#1d1d1b;background:#fff;border:1px solid var(--bd)}
 .big b{font-weight:900;display:block;font-size:48px;line-height:1.1}
-.warning-section{padding:0;border:0;background:none;color:var(--tx)}
+.warning-section{padding:14px;border:1px solid var(--bd);border-radius:16px;background:linear-gradient(145deg,#292832,#222226);box-shadow:0 8px 20px rgba(0,0,0,.2);color:var(--tx)}
 .warning-section-title{display:block;margin:0 0 8px;text-align:center;font-size:21px;font-weight:850;line-height:1.15}
 .warning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.personal-summary-row{margin-top:14px;gap:14px}
+.personal-summary-row+.personal-summary-row{margin-top:20px}
+.personal-verdict{display:flex;flex-direction:column;align-items:center;gap:3px;margin:12px auto 0;text-align:center}
+.personal-verdict-arrow{font-size:25px;font-weight:900;line-height:1}
+.personal-verdict-box{width:min(100%,420px);padding:11px 16px;border:1px solid transparent;border-radius:12px;text-align:center;font-size:19px;font-weight:850;line-height:1.2}
+.personal-verdict.is-ok .personal-verdict-box{background:var(--ok);border-color:color-mix(in srgb,var(--ok) 72%,white);color:#10251a}
+.personal-verdict.is-violation .personal-verdict-box{background:var(--red);border-color:color-mix(in srgb,var(--red) 72%,white);color:#fff}
 .warning-box{min-width:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .warning-box>span{font-size:14px;font-weight:700}
 .warning-box>b{font-size:42px}
@@ -720,8 +727,8 @@ function me(){
       d.append(h('b','average-dmg-heading',T('DMG trung bình','Average DMG')));
       bossRows.forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);tile.append(pic,name,value,h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
       d.append(gr);
-      r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon'),rank=h('div','b',x.v),st=h('div','b '+x.g,GL[x.g]);im.src=RANK_IMG[x.rankCode];im.alt=x.v;st.style.cssText='min-width:84px;text-align:right;font-size:14px';q.append(a,im,rank,st);d.append(q);return}const q=h('div','row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
-      d.append(h('div','b '+(r.viol?'red':'ok'),r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));
+      r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon'),rank=h('div','b',x.v),st=h('div','b '+x.g,GL[x.g]);im.src=RANK_IMG[x.rankCode];im.alt=x.v;st.style.cssText='min-width:84px;text-align:right;font-size:14px';q.append(a,im,rank,st);d.append(q);return}const q=h('div','row personal-summary-row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);d.append(q)});
+      const verdict=h('div','personal-verdict '+(r.viol?'is-violation':'is-ok'));verdict.append(h('span','personal-verdict-arrow','↓'),h('div','personal-verdict-box',r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));d.append(verdict);
     }
     d.style.setProperty('--i',0);out.append(d);
     if(warningsBlank(m,selectedSeason)){
