@@ -547,7 +547,7 @@ body:not(.adm) #app .latest-season-heading{padding:14px 12px!important;border:0!
 body:not(.adm) #app .latest-season-title{color:#fff2a0!important;text-shadow:0 1px 3px rgba(0,0,0,.9)!important}
 body:not(.adm) #app .latest-season-date{color:#f3e99b!important;text-shadow:0 1px 3px rgba(0,0,0,.85)!important}
 </style><style id="toast-heading-compact">
-body:not(.adm) .u435-rg{left:50%!important;right:auto!important;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;width:min(520px,calc(100vw - 28px))!important;height:62px!important;transform:translateX(-50%)!important}
+body:not(.adm) .u435-rg{left:50%!important;right:auto!important;top:calc(12px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:min(520px,calc(100vw - 28px))!important;height:62px!important;transform:translateX(-50%)!important}
 body:not(.adm) .u435-t{min-height:50px!important;height:50px!important;padding:6px 42px!important}
 body:not(.adm) .u435-tx{width:min(78%,620px)!important}
 body:not(.adm) .u435-tx b{font-size:13px!important;line-height:1.2!important}
@@ -1177,7 +1177,7 @@ async function refreshFromSheet(silent=false,animateButton=true){
 })();
 if(syncButton)syncButton.onclick=()=>refreshFromSheet(false,true);
 render();
-refreshFromSheet(false,false);
+refreshFromSheet(false,true);
 setInterval(()=>{if(!document.hidden&&Date.now()-lastSyncAttempt>=300000)refreshFromSheet(true,false)},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSyncAttempt>=300000)refreshFromSheet(true,false)});
 (async()=>{try{const u=await window.claude.use('user');if(u&&await u.isOwner()){owner=true;render()}}catch(e){}})();
