@@ -219,7 +219,7 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 .u435,.u435 *,.u435 *::before,.u435 *::after,.u438,.u438 *,.u438 *::before,.u438 *::after,.u448,.u448 *,.u448 *::before,.u448 *::after{box-sizing:border-box}
 .u435{--ux-surface:var(--card);--ux-surface-2:color-mix(in srgb,var(--card) 82%,white 18%);--ux-surface-3:color-mix(in srgb,var(--card) 70%,white 30%);--ux-ink:var(--tx);--ux-ink-2:var(--mu);--ux-ink-3:var(--mu);--ux-line:var(--bd);--ux-line-2:var(--bd);--ux-accent:var(--ac);--ux-accent-ink:#fff;--ux-mint:var(--ok);--ux-shadow:rgba(0,0,0,.42);--ux-shadow-strong:rgba(0,0,0,.7)}
 .u435-rg{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;width:min(380px,calc(100vw - 28px));height:76px;margin:0;pointer-events:none;transform:translateX(-50%)}
-.u435-t{position:absolute;left:0;right:0;bottom:0;min-height:56px;display:flex;align-items:center;gap:11px;padding:0 10px 0 14px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 30px -12px var(--ux-shadow-strong),0 2px 8px -3px var(--ux-shadow);transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--s,1));opacity:var(--o,1);transition:transform .62s cubic-bezier(.3,1.42,.52,1),opacity .3s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;pointer-events:auto}
+.u435-t{position:absolute;left:0;right:0;bottom:0;min-height:64px;display:flex;align-items:center;gap:11px;padding:8px 10px 8px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 30px -12px var(--ux-shadow-strong),0 2px 8px -3px var(--ux-shadow);transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--s,1));opacity:var(--o,1);transition:transform .62s cubic-bezier(.3,1.42,.52,1),opacity .3s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;pointer-events:auto}
 .u435-t.is-drag{transition:opacity .3s cubic-bezier(.2,.8,.2,1);cursor:grabbing}
 .u435-ic{position:relative;flex:none;width:22px;height:22px}
 .u435-ic>span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center}
@@ -230,7 +230,7 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 .u435-t.is-in .u435-ic .ok{animation:u435-pop .5s cubic-bezier(.34,1.7,.5,1) .08s both}
 @keyframes u435-pop{from{transform:scale(.3)}}
 .u435-tx{flex:1;min-width:0}
-.u435-tx b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u435-tx b{display:block;font-size:13.5px;font-weight:600;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
 .u435-x{flex:none;width:28px;height:28px;padding:0!important;border:0!important;border-radius:8px!important;display:grid;place-items:center;background:transparent!important;color:var(--mu)!important}
 .u435-x:hover{background:var(--ux-surface-2)!important;color:var(--tx)!important}
 .u435-x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -1044,7 +1044,7 @@ async function refreshFromSheet(silent=false){
 /* Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 */
 (function initSyncFeedback(){
  const rg=document.querySelector('.u435-rg'),button=syncButton,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,items=[];let expanded=false,paused=false;
- const H=56,GAP=8,LIFE=4500,MAX=3;
+ const H=64,GAP=8,LIFE=4500,MAX=3;
  function layout(){const live=items.filter(t=>!t.gone),n=live.length;live.forEach((t,k)=>{const i=n-1-k,y=expanded?-i*(H+GAP):-i*11,s=expanded?1:1-i*.055;t.el.style.setProperty('--y',y+'px');t.el.style.setProperty('--s',s.toFixed(3));t.el.style.setProperty('--o',i<MAX?1:0);t.el.style.zIndex=String(20-i)});rg.style.height=(expanded&&n>1?n*H+(n-1)*GAP:H+20)+'px'}
  function remove(t,dir){if(t.gone)return;t.gone=true;clearTimeout(t.timer);const el=t.el;if(el.contains(document.activeElement))(items.filter(x=>!x.gone).pop()?.el.querySelector('.u435-x')||button).focus({preventScroll:true});el.style.pointerEvents='none';const done=()=>{el.remove();const i=items.indexOf(t);if(i>=0)items.splice(i,1);layout()};layout();if(rm||!el.animate){done();return}const y=el.style.getPropertyValue('--y')||'0px',s=el.style.getPropertyValue('--s')||'1';if(dir){const dist=380,dur=Math.max(160,Math.min(320,dist/Math.max(1.2,Math.abs(t.v||0))));el.classList.add('is-drag');el.animate([{transform:'translate3d('+(t.dx||0)+'px,'+y+',0) scale('+s+')',opacity:1},{transform:'translate3d('+(dir*dist)+'px,'+y+',0) scale('+s+') rotate('+(dir*6)+'deg)',opacity:0}],{duration:dur,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=done}else el.animate([{opacity:1},{transform:'translate3d(0,calc('+y+' + 14px),0) scale('+(s*.94)+')',opacity:0}],{duration:260,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).onfinish=done}
  function runTimer(t){clearTimeout(t.timer);t.started=Date.now();if(!paused)t.timer=setTimeout(()=>{if(rg.isConnected)remove(t)},t.left)}
