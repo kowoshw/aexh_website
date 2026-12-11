@@ -210,7 +210,8 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 .tile[data-boss="la"] .pic{background:linear-gradient(180deg,#36c8f0 0%,#329bd7 50%,#304c96 100%)}
 .tile[data-boss="rvd"]{border-color:var(--bd);background:var(--card)}
 .tile[data-boss="rvd"] .pic{background:linear-gradient(160deg,#a8a8ad,#777980)}
-.average-dmg-heading{display:block;margin:4px 0 10px;text-align:center;font-size:16px}
+.average-dmg-heading{display:block;margin:4px 0 10px;text-align:center;font-size:21px;font-weight:850;line-height:1.15}
+.personal-reveal .row .grow>div:first-child{font-size:18px;font-weight:800;line-height:1.15}
 .season-notes .row{align-items:flex-start}
 .season-notes .row b{flex:none;min-width:140px}
 .season-notes .row .grow{overflow-wrap:anywhere}
@@ -712,8 +713,7 @@ function me(){
   pk.push(memberPick);nameSlot.append(memberPick.el);selectors.append(nameSlot,seasonSlot);app.append(selectors,out);
   function fill(){
     out.textContent='';const m=members.find(x=>x.n===sel);if(!m)return;
-    const r=evalS(selectedSeason,m.n),d=h('div','card personal-reveal'),t=h('div','row');
-    t.append(h('b','grow',seasonName(selectedSeason)));d.append(t);
+    const r=evalS(selectedSeason,m.n),d=h('div','card personal-reveal');
     if(!r||!r.rows.length)d.append(h('div','mu',T('Chưa có dữ liệu mùa này.','No data for this season.')));
     else{
       const bossRows=r.rows.filter(x=>x.k),gr=h('div','grid');
