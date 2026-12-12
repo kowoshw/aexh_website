@@ -703,6 +703,24 @@ body:not(.adm) .warning-section-title{font-size:23px!important;text-shadow:0 2px
 body:not(.adm) .personal-verdict-box{border-width:3px!important;border-radius:16px!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.24),inset 0 -5px 0 rgba(0,0,0,.1),0 3px 0 rgba(12,17,38,.28)!important}
 body:not(.adm) .rubber-segment[data-nav]{--rs-track:#252d52!important;border:3px solid var(--cr-frame-edge)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.1),0 5px 0 rgba(8,12,30,.42)!important}
 body:not(.adm) .rubber-segment[data-nav] .rubber-segment__item[aria-checked="true"]{box-shadow:inset 0 3px 0 rgba(255,255,255,.42),inset 0 -5px 0 rgba(72,55,66,.16),0 2px 0 rgba(8,12,30,.28)!important}
+/* Keep the navy dialog frame, with clearly readable light inner panels. */
+body:not(.adm) .tile[data-boss]{background:var(--cr-cream)!important;color:var(--cr-ink)!important}
+body:not(.adm) .tile[data-boss] .boss-name,body:not(.adm) .tile[data-boss] .v{color:var(--cr-ink)!important;text-shadow:none!important}
+body:not(.adm) .tile[data-boss] .mu{color:var(--cr-muted)!important}
+body:not(.adm) .tile[data-boss] .st{font-weight:850;text-shadow:none}
+body:not(.adm) .guild-table tbody tr:nth-child(even) td{background-color:#eee5dd!important}
+body:not(.adm) .guild-table tbody tr.hl td{background-color:#f7e39a!important}
+body:not(.adm) .rules-section-heading{display:block;margin:0 0 12px;font-size:22px;font-weight:900;color:#fff4ad;text-shadow:0 2px 0 rgba(20,23,46,.55)}
+body:not(.adm) .warning-colors-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body:not(.adm) .warning-colors-title{margin:0;font-size:22px;font-weight:900;color:#fff4ad;text-shadow:0 2px 0 rgba(20,23,46,.55)}
+body:not(.adm) .warning-color-chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+body:not(.adm) .warning-color-chips .chip{min-width:36px;padding:7px 11px;border:2px solid rgba(35,33,50,.28);border-radius:10px;font-weight:900;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 rgba(16,20,42,.3)}
+body:not(.adm) .announcement-head{margin:-3px -3px 13px;padding:10px 13px;border-radius:15px;background:linear-gradient(180deg,#d7c0a8,#c5a98f);color:var(--cr-ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),0 3px 0 rgba(29,27,43,.22)}
+body:not(.adm) .announcement-date{color:#6d5848!important}
+body:not(.adm) .announcement-body{padding:12px 14px;border:2px solid var(--cr-cell-line);border-radius:15px;background:var(--cr-cream);color:var(--cr-ink);box-shadow:inset 0 -4px 0 rgba(91,61,43,.06)}
+body:not(.adm) .announcement-body .announcement-lead,body:not(.adm) .announcement-body .announcement-foot,body:not(.adm) .announcement-body .announcement-list{color:var(--cr-ink)}
+body:not(.adm) .announcement-body .announcement-list{padding-left:22px}
+@media(max-width:560px){body:not(.adm) .announcement-head{margin:-2px -2px 10px;padding:9px 10px}body:not(.adm) .announcement-body{padding:10px}}
 </style></head>
 </style></head>
 <body>
@@ -1066,25 +1084,24 @@ function all(){
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
   date.dateTime='2026-09-01';head.append(title,date);c.append(head);
   const lead=T('Cuối tháng 1/2027 tui sẽ update DMG nhen:','I’ll update the DMG at the end of January 2027!');
-  c.append(h('p','announcement-lead',lead));
+  const body=h('div','announcement-body');body.append(h('p','announcement-lead',lead));
   const list=h('ul','announcement-list');
   [T('AoD: 20B','AoD: 20B'),T('Máy: 23B','Machine: 23B'),T('LV: 25B','LV: 25B')].forEach(x=>list.append(h('li','',x)));
-  c.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')));
+  body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')));c.append(body);
   app.append(c);
 }function rules(){
   let c=h('div','card');c.append(h('b','',T('Luật','Rules')));
   [T('Đánh '+S.tickets+' vé/mùa.','Use '+S.tickets+' tickets per season.'),T('Alliance rank ít nhất Elite.','Alliance rank must be at least Elite.'),T('Vi phạm bị +1 cảnh cáo.','A violation adds 1 warning.'),T(S.kick+' cảnh cáo bị kick.',S.kick+' warnings result in a kick.')].forEach(x=>c.append(h('div','','• '+x)));
   c.append(h('div','endseason-note',T('* Cảnh cáo chỉ có hiệu lực vào cuối mùa.','* Warnings take effect at the end of the season.')));
   app.append(c);
-  c=h('div','card');c.append(h('b','',T('DMG cần đạt (trung bình)','Required average DMG')));
+  c=h('div','card');c.append(h('b','rules-section-heading',T('DMG cần đạt (trung bình)','Required average DMG')));
   const grid=h('div','dmg-grid');
   const addDmgBox=(label,icon,from,to)=>{const box=h('div','dmg-box'),title=h('div','dmg-title');if(icon){const im=h('img','mini');im.src=icon;im.alt='';title.append(im)}title.append(h('span','',label));const values=h('div','dmg-values');[[T('Từ','From'),from],[T('Tới','To'),to]].forEach(([name,value])=>{const v=h('div','dmg-value');v.append(h('small','',name),h('b','',value+'b'));values.append(v)});box.append(title,values);grid.append(box)};
   Object.keys(M).forEach(k=>addDmgBox(M[k],IMG[k],S.req[k][0],S.req[k][1]));
   S.tot.forEach(x=>addDmgBox(T('Tổng ','Total ')+x.m.map(k=>M[k]).join('+'),null,x.f,x.t));
   c.append(grid,h('div','mu',T('Dưới mức "Từ": đỏ, vi phạm. Từ "Từ" đến "Tới": vàng, cần nâng DMG. Từ "Tới" trở lên: đạt.','Below "From": red, violation. From "From" to "To": yellow, improve DMG. At or above "To": met.')));
   app.append(c);
-  c=h('div','card');c.append(h('b','',T('Màu cảnh cáo','Warning colors')));
-  const r=h('div','row');[1,2,3,4].forEach(n=>{r.append(h('span','chip w'+n,n===4?'4 (kick)':String(n)))});c.append(r);
+  c=h('div','card');const warningHead=h('div','warning-colors-head'),warningTitle=h('b','warning-colors-title',T('Màu cảnh cáo','Warning colors')),r=h('div','warning-color-chips');[1,2,3,4].forEach(n=>{r.append(h('span','chip w'+n,n===4?'4 (kick)':String(n)))});warningHead.append(warningTitle,r);c.append(warningHead);
   app.append(c);
 }
 function admin(){
