@@ -577,7 +577,11 @@ body:not(.adm) .personal-selectors .u430-q:not(:focus)::placeholder,body:not(.ad
 .u430-ph.is-overflow .u430-ph-inner{animation:u430-search-pan var(--u430-scroll-duration,4s) ease-in-out .35s infinite alternate}
 @keyframes u430-search-pan{from{transform:translateX(0)}to{transform:translateX(var(--u430-scroll-distance,0px))}}
 @media(prefers-reduced-motion:reduce){.u430-ph.is-overflow .u430-ph-inner{animation:none!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
-</style><style id="selectors-sticky-offset">@media(min-width:900px){body:not(.adm):not(.guild-wide) .personal-selectors{top:8px!important}}</style><style id="language-picker-colors">
+</style><style id="selectors-sticky-offset">
+body:not(.adm):not(.guild-wide) .personal-selectors{top:calc(env(safe-area-inset-top,0px) + 10px)!important}
+.guild-season-sticky{top:calc(env(safe-area-inset-top,0px) + 80px)!important}
+.personal-selectors.has-season .selector-slot .u430,.personal-selectors.has-season .selector-slot .u430-tr{height:64px!important;min-height:64px!important}
+</style><style id="language-picker-colors">
 body:not(.adm) .u448 .u448-p{background:#2c3653!important}
 body:not(.adm) .u448 .u448-o[aria-selected="true"]{background:#fff!important;color:#2c3653!important}
 body:not(.adm) .u448 .u448-o[aria-selected="true"] em{color:#65708a!important}
@@ -625,8 +629,7 @@ body:not(.adm) .u448 .u448-o svg{stroke:#2c3653!important}
 @media(min-width:900px){body:not(.adm):not(.guild-wide) #mini{display:flex!important}}
 #mini{overflow:visible}
 body.adm .mini-game-menu{display:none!important}
-.mini-game-menu{left:calc(16px + env(safe-area-inset-left,0px));right:auto}
-.mini-game-menu.in-aexh-strip{left:calc(16px + env(safe-area-inset-left,0px));right:auto}
+ .mini-game-menu,.mini-game-menu.in-aexh-strip{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));right:auto;transform:none;z-index:1000}
 .mini-game-item{left:0;right:auto;transform-origin:left center}
 .mini-game-menu.is-open .mini-game-item{transform:translateX(var(--offset,51px)) scale(1)}
 .mini-game-menu.is-open .mini-game-item:active{transform:translateX(var(--offset,51px)) translateY(2px) scale(.96)}
@@ -894,7 +897,7 @@ if(syncControl){syncControl.setAttribute('role','status');syncControl.setAttribu
 oldLanguageBar?.remove();
 let miniMenuOpen=false;
 function setMiniMenu(open,focusBack){miniMenuOpen=open;miniMenu.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Đóng menu':'Mở menu');miniMenu.querySelectorAll('.mini-game-item button').forEach(button=>button.tabIndex=open?0:-1);if(focusBack)menuToggle.focus({preventScroll:true})}
-function setMiniMenuMode(inStrip){if(inStrip){miniEl.append(miniMenu);miniMenu.classList.add('in-aexh-strip')}else{document.body.append(miniMenu);miniMenu.classList.remove('in-aexh-strip')}}
+function setMiniMenuMode(){if(miniMenu.parentElement!==document.body)document.body.append(miniMenu);miniMenu.classList.remove('in-aexh-strip')}
 function positionMenuItems(){let offset=menuToggle.offsetWidth+12;[menuRefresh,menuLanguage].forEach(item=>{item.style.setProperty('--offset',offset+'px');offset+=item.offsetWidth+12})}
 positionMenuItems();if(window.ResizeObserver){const menuResizeObserver=new ResizeObserver(positionMenuItems);menuResizeObserver.observe(menuRefresh);menuResizeObserver.observe(menuLanguage)}window.addEventListener('resize',positionMenuItems);if(document.fonts?.ready)document.fonts.ready.then(positionMenuItems);
 setMiniMenu(false);
