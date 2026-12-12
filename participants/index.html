@@ -765,6 +765,17 @@ body:not(.adm) .warning-box:not(.w1):not(.w2):not(.w3):not(.w4){background:#fff!
 #app.tab-slide-next,#app.tab-slide-prev,body.guild-wide #app{animation:none!important;transition:none!important;will-change:auto!important}
 #app.tab-slide-next *,#app.tab-slide-prev *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 #nav .rubber-segment[data-nav] .rubber-segment__item,#nav .rubber-segment[data-nav] .rubber-segment__thumb{animation:none!important;transition:none!important}
+/* Flat lavender dashboard frame for the personal average-DMG panel. */
+body:not(.adm) .dmg-personal-panel{position:relative;padding:0 0 14px!important;border:3px solid;border-color:#e6dff9 #a094d2 #a094d2 #e6dff9!important;border-radius:0!important;background:linear-gradient(to bottom right,#ddd5f5 49.5%,transparent 50%) 0 0/200px 100px no-repeat,linear-gradient(to top right,#a89bd6 49.5%,transparent 50%) 0 100%/200px 84px no-repeat,#c8bce8!important;box-shadow:none!important;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% calc(100% - 66px),calc(100% - 10px) calc(100% - 57px),100% calc(100% - 48px),100% 100%,0 100%,0 88px,11px 76px,0 64px)}
+body:not(.adm) .dmg-personal-panel::before{content:"";position:absolute;left:16px;right:48px;top:12px;height:9px;background:linear-gradient(#27235f,#27235f) 0 0/100% 2px no-repeat,linear-gradient(#27235f,#27235f) 0 100%/100% 4px no-repeat;pointer-events:none}
+body:not(.adm) .dmg-personal-panel::after{content:"";position:absolute;right:0;top:0;width:40px;height:40px;background:linear-gradient(to bottom left,transparent 50%,#a597d8 50%);pointer-events:none}
+body:not(.adm) .dmg-personal-panel>.average-dmg-heading{position:relative;margin:28px 16px 0!important;padding:10px 0 19px!important;background:linear-gradient(#27235f,#27235f) 0 calc(100% - 7px)/100% 2px no-repeat,linear-gradient(#27235f,#27235f) 0 100%/100% 4px no-repeat;color:#1d1a55!important;-webkit-text-stroke:0!important;text-shadow:none!important;font-size:clamp(24px,5vw,32px)!important}
+body:not(.adm) .dmg-personal-panel>.cr-card-body{position:relative;background:transparent!important;color:#241f58!important;box-shadow:none!important;border-radius:0!important;padding:14px 16px!important}
+body:not(.adm) .dmg-personal-panel .grid{padding-bottom:14px;border-bottom:3px solid #27235f;margin-bottom:4px}
+body:not(.adm) .dmg-personal-panel .tile[data-boss]{border:3px solid #2a2660!important;border-radius:0!important;box-shadow:none!important}
+body:not(.adm) .dmg-personal-panel .tile[data-boss] .pic{border-radius:0!important}
+body:not(.adm) .dmg-personal-panel .personal-summary-row .mu{color:#4b4482!important}
+body:not(.adm) .dmg-personal-panel .personal-verdict-box{border-radius:0!important;box-shadow:none!important}
 @media(max-width:560px){body:not(.adm) .announcement-head{margin:-2px -2px 10px;padding:9px 10px}body:not(.adm) .announcement-body{padding:10px}}
 </style></head>
 </style></head>
@@ -1051,7 +1062,7 @@ function me(){
   pk.push(memberPick);nameSlot.append(memberPick.el);selectors.append(nameSlot,seasonSlot);app.append(selectors,out);
   function fill(){
     out.textContent='';const m=members.find(x=>x.n===sel);if(!m)return;
-    const r=evalS(selectedSeason,m.n),d=h('div','card personal-reveal cr-panel'),inner=h('div','cr-card-body');
+    const r=evalS(selectedSeason,m.n),d=h('div','card personal-reveal cr-panel dmg-personal-panel'),inner=h('div','cr-card-body');
     if(!r||!r.rows.length)inner.append(h('div','mu',T('Chưa có dữ liệu mùa này.','No data for this season.')));
     else{
       const bossRows=r.rows.filter(x=>x.k),gr=h('div','grid');
