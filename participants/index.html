@@ -738,7 +738,9 @@ body:not(.adm) .cr-panel,body:not(.adm) .announcement-card,body:not(.adm) .guild
 body:not(.adm) .cr-panel>.average-dmg-heading,body:not(.adm) .cr-panel>.warning-section-title,body:not(.adm) .cr-panel>.rules-section-heading{display:block;margin:0!important;padding:12px 16px!important;text-align:center}
 body:not(.adm) .cr-panel>.cr-card-body,body:not(.adm) .announcement-card>.announcement-body{width:100%;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .warning-section.cr-panel>.cr-card-body{padding:12px 16px!important}
-body:not(.adm) .announcement-card>.announcement-head{margin:0!important;padding:12px 16px!important;border-radius:0!important;background:var(--cr-frame)!important;color:#fff!important}
+body:not(.adm) .announcement-card>.announcement-head{margin:0!important;padding:12px 16px!important;border-radius:0!important;background:var(--cr-frame)!important;color:#fff!important;justify-content:center}
+body:not(.adm) .announcement-card .announcement-title{display:block;width:100%;text-align:center!important}
+body:not(.adm) .announcement-card .announcement-date{margin:12px 0 0!important;padding-top:9px;border-top:2px solid var(--cr-cell-line);text-align:right;color:var(--cr-muted)!important}
 body:not(.adm) .guild-panel .tbl-wrap{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .guild-panel .guild-scroll{background:var(--cr-cream)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .guild-panel .guild-table{background:var(--cr-cream)!important;border-color:var(--cr-cell-line)!important}
@@ -1071,7 +1073,7 @@ function tbl(heads,rows){
   sc.append(t);return sc;
 }
 function guildTbl(rows,active,hasRank,hasNotes){
-  const sc=h('div','scroll guild-scroll'),t=h('table','t guild-table'),thead=document.createElement('thead'),top=h('tr'),mid=h('tr'),low=h('tr');
+  const sc=h('div','scroll guild-scroll'),t=h('table','t guild-table'),thead=document.createElement('thead'),tbody=document.createElement('tbody'),top=h('tr'),mid=h('tr'),low=h('tr');
   const th=(row,label,rs=1,cs=1)=>{const x=h('th','',label);if(rs>1)x.rowSpan=rs;if(cs>1)x.colSpan=cs;row.append(x);return x};
   th(top,T('S\nT\nT','N\no.'),3);th(top,'Name',2,3);th(top,T('Tình trạng cảnh cáo','Warning Status'),1,2);
   th(top,T('Hoạt động','Activity'),1,(hasRank?1:0)+1+active.length+1+(hasNotes?1:0));
@@ -1083,7 +1085,7 @@ function guildTbl(rows,active,hasRank,hasNotes){
   ['Ingame','Facebook','Discord'].forEach(x=>th(low,x));
   active.forEach(k=>th(low,M[k]));th(low,T('Tổng','Total'));
   const colgroup=document.createElement('colgroup'),sttCol=document.createElement('col');sttCol.className='stt-col';colgroup.append(sttCol);t.append(colgroup);thead.append(top,mid,low);t.append(thead);
-  rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===0?'stt ':'')+(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});t.append(tr)});
+  rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===0?'stt ':'')+(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});tbody.append(tr)});t.append(tbody);
   sc.append(t);return sc;
 }
 function all(){
@@ -1112,10 +1114,10 @@ function all(){
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
   date.dateTime='2026-09-01';head.append(title);c.append(head);
   const lead=T('Cuối tháng 1/2027 tui sẽ update DMG nhen:','I’ll update the DMG at the end of January 2027!');
-  const body=h('div','announcement-body');body.append(date,h('p','announcement-lead',lead));
+  const body=h('div','announcement-body');body.append(h('p','announcement-lead',lead));
   const list=h('ul','announcement-list');
   [T('AoD: 20B','AoD: 20B'),T('Máy: 23B','Machine: 23B'),T('LV: 25B','LV: 25B')].forEach(x=>list.append(h('li','',x)));
-  body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')));c.append(body);
+  body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')),date);c.append(body);
   app.append(c);
 }function rules(){
   let c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
