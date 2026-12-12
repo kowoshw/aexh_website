@@ -620,6 +620,8 @@ body:not(.adm) .u448 .u448-o svg{stroke:#2c3653!important}
 @media(prefers-reduced-motion:reduce){.mini-game-toggle,.mini-game-bars i,.mini-game-item,.mini-game-menu.is-open .mini-game-item,.mini-game-status{transition:none!important}}
 @media(min-width:900px){body:not(.adm):not(.guild-wide) #mini{display:flex!important}}
 #mini{overflow:visible}
+#mini:not(.on) .mini-game-menu{visibility:hidden}
+#mini.on .mini-game-menu{visibility:visible}
 </style>
 <style>
 .personal-selectors.has-season .selector-name{flex:0 0 calc(70% - 7px)!important;max-width:calc(70% - 7px)!important}
