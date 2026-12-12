@@ -695,7 +695,8 @@ body:not(.adm) .tbl-wrap{border:3px solid var(--cr-frame-edge)!important;border-
 body:not(.adm) .guild-table thead th{border-color:#252c51!important;background:var(--cr-frame)!important;color:#fff3d9!important}
 body:not(.adm) .guild-table tbody td{border-bottom-color:var(--cr-cell-line)!important;background-color:var(--cr-cream)!important;color:var(--cr-ink)!important}
 body:not(.adm) .guild-table tbody tr.hl td{background-color:#f7e39a!important;color:var(--cr-ink)!important}
-body:not(.adm) .guild-table tbody td.w1,body:not(.adm) .guild-table tbody td.w2{background-color:var(--w1)!important;color:#1d1d1b!important}
+body:not(.adm) .guild-table tbody td.w1{background-color:var(--w1)!important;color:#1d1d1b!important}
+body:not(.adm) .guild-table tbody td.w2{background-color:var(--w2)!important;color:#1d1d1b!important}
 body:not(.adm) .guild-table tbody td.w3{background-color:var(--w3)!important;color:#fff!important}
 body:not(.adm) .guild-table tbody td.w4{background-color:#17151d!important;color:#fff!important}
 body:not(.adm) .guild-table tbody td.cy{background-image:linear-gradient(rgba(246,213,68,.68),rgba(246,213,68,.68))!important}
@@ -749,6 +750,15 @@ body:not(.adm) .guild-table tbody td{background-color:var(--cr-cream)!important}
 body:not(.adm) .guild-table tbody tr:nth-child(even) td{background-color:var(--cr-cream-2)!important}
 body:not(.adm) .guild-table tbody tr.hl td{background-color:#f7e39a!important}
 body:not(.adm) .guild-table tbody tr.hl td,body:not(.adm) .guild-table tbody tr.hl td.w1,body:not(.adm) .guild-table tbody tr.hl td.w2,body:not(.adm) .guild-table tbody tr.hl td.w3,body:not(.adm) .guild-table tbody tr.hl td.w4{background-color:#f7e39a!important;background-image:none!important;color:var(--cr-ink)!important}
+body:not(.adm) .guild-table tbody tr.warning-level-1 td{background-color:#f7e39a!important;color:var(--cr-ink)!important}
+body:not(.adm) .guild-table tbody tr.warning-level-2 td{background-color:#f2c67a!important;color:var(--cr-ink)!important}
+body:not(.adm) .guild-table tbody tr.warning-level-3 td{background-color:#ed9a86!important;color:#3a211e!important}
+body:not(.adm) .guild-table tbody tr.warning-level-4 td{background-color:#b94444!important;color:#fff!important}
+body:not(.adm) .guild-table tbody tr.warning-level-1 td.w1{background-color:var(--w1)!important;color:#1d1d1b!important}
+body:not(.adm) .guild-table tbody tr.warning-level-2 td.w2{background-color:var(--w2)!important;color:#1d1d1b!important}
+body:not(.adm) .guild-table tbody tr.warning-level-3 td.w3{background-color:var(--w3)!important;color:#fff!important}
+body:not(.adm) .guild-table tbody tr.warning-level-4 td.w4{background:#17151d!important;color:#fff!important}
+body:not(.adm) .warning-box.previous:not(.w1):not(.w2):not(.w3):not(.w4){background:#fff!important;color:var(--cr-ink)!important;border-color:var(--cr-cell-line)!important}
 @media(max-width:560px){body:not(.adm) .announcement-head{margin:-2px -2px 10px;padding:9px 10px}body:not(.adm) .announcement-body{padding:10px}}
 </style></head>
 </style></head>
@@ -1085,7 +1095,7 @@ function guildTbl(rows,active,hasRank,hasNotes){
   ['Ingame','Facebook','Discord'].forEach(x=>th(low,x));
   active.forEach(k=>th(low,M[k]));th(low,T('Tổng','Total'));
   const colgroup=document.createElement('colgroup'),sttCol=document.createElement('col');sttCol.className='stt-col';colgroup.append(sttCol);t.append(colgroup);thead.append(top,mid,low);t.append(thead);
-  rows.forEach(r=>{const tr=h('tr',r.hl?'hl':'');r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===0?'stt ':'')+(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});tbody.append(tr)});t.append(tbody);
+  rows.forEach(r=>{const rowClasses=[r.hl?'hl':'',r.level?'warning-level-'+r.level:''].filter(Boolean).join(' '),tr=h('tr',rowClasses);r.c.forEach((x,i)=>{if(typeof x!=='object')x={t:x};const td=h('td',(i===0?'stt ':'')+(i===1?'s ':'')+(x.c||''),x.n?null:x.t);if(x.cs)td.colSpan=x.cs;if(x.n)td.append(x.n);tr.append(td)});tbody.append(tr)});t.append(tbody);
   sc.append(t);return sc;
 }
 function all(){
@@ -1105,7 +1115,7 @@ function all(){
     s.active.forEach(k=>c.push(cell(r&&r.rows.find(x=>x.k===k))));
     c.push(cell(r&&r.rows.find(x=>x.l===T('Tổng','Total')||x.l===T('Tổng DMG','Total DMG'))));
     if(hasNotes)c.push(String(s.d[m.n]&&s.d[m.n].note||'').trim());
-    return{c,hl:w>=1};
+    return{c,hl:w>=1,level:k};
   });
   const d=h('div','card guild-panel');d.append(guildTbl(rows,s.active,hasRank,hasNotes));
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
