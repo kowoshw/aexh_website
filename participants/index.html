@@ -603,21 +603,23 @@ body:not(.adm) .u448 .u448-o svg{stroke:#2c3653!important}
 .mini-game-item{z-index:1;overflow:visible;opacity:0;pointer-events:none;transform:translateX(0) scale(.6);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .15s}
 .mini-game-menu.is-open .mini-game-item{opacity:1;pointer-events:auto;transform:translateX(calc(-1 * (var(--i) + 1) * 76px)) scale(1);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(120ms + var(--i)*70ms),opacity .25s cubic-bezier(.2,.8,.2,1) calc(120ms + var(--i)*70ms)}
 .mini-game-menu.is-open .mini-game-item:active{transform:translateX(calc(-1 * (var(--i) + 1) * 76px)) translateY(3px) scale(.94)}
-.mini-game-item .u448{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0}
-.mini-game-item .u448-w{width:100%;height:100%}
-.mini-game-item .u448-b{width:100%;height:100%;padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;display:grid;place-items:center}
-.mini-game-item .u448-g,.mini-game-item .u448-g svg{width:30px;height:30px;color:#fff;stroke:#fff}
-.mini-game-item .u448-lb,.mini-game-item .u448-b>svg:last-child{display:none!important}
-.mini-game-item .u448-p{top:70px;left:auto;right:-76px;width:190px}
-.mini-game-item .u438-b{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;display:grid!important;place-items:center!important}
-.mini-game-item .u438-l,.mini-game-item .u438-ring{display:none}
-.mini-game-item .u438-sp{width:30px;height:30px;margin:-15px 0 0 -15px;border-width:3px}
-.mini-game-item #sync-now::after{content:'↻';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;line-height:1;font-weight:700}
-.mini-game-item #sync-now[data-s="busy"]::after{content:''}
-.mini-game-item #sync-now[data-s="ok"]::after{content:'✓';color:#83ef9e}
-.mini-game-item #sync-now[data-s="error"]::after{content:'!';color:#ffe27a}
+.mini-game-menu{width:56px;height:56px}
+.mini-game-menu.in-aexh-strip{width:56px;height:56px}
+.mini-game-toggle{width:56px;height:56px;border-width:3px;border-radius:16px}
+.mini-game-toggle:active{transform:translateY(2px) scale(.94)}
+.mini-game-bars{transform:scale(.88)}
+.mini-game-item{z-index:1;width:max-content;height:auto;min-height:44px;display:block;overflow:visible;border:0;background:transparent;box-shadow:none;color:inherit;transform-origin:right center;transform:translateX(0) scale(.6)}
+.mini-game-menu.is-open .mini-game-item{opacity:1;pointer-events:auto;transform:translateX(calc(-1 * var(--offset,76px))) scale(1);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(120ms + var(--i)*70ms),opacity .25s cubic-bezier(.2,.8,.2,1) calc(120ms + var(--i)*70ms)}
+.mini-game-menu.is-open .mini-game-item:active{transform:translateX(calc(-1 * var(--offset,76px))) translateY(2px) scale(.96)}
+.mini-game-item .u448{position:relative;inset:auto;width:max-content!important;min-width:0}
+.mini-game-item #sync-now:hover{--k:1.02}
+.mini-game-item #sync-now.is-down{--k:.93;transition:width .46s cubic-bezier(.65,0,.35,1),background-color .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1),transform .12s cubic-bezier(.2,.8,.2,1)}
+.mini-game-item #sync-now.is-grow{transition:width .62s cubic-bezier(.34,1.32,.5,1),background-color .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.34,1.7,.5,1)}
+.mini-game-item #sync-now:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .mini-game-status{position:absolute;right:-78px;top:68px;width:max-content;max-width:min(70vw,260px);padding:5px 8px;border-radius:9px;background:rgba(27,39,60,.96);color:#fff;font-size:11px;line-height:1.3;white-space:normal;opacity:0;pointer-events:none;transition:opacity .18s}
 .mini-game-menu.is-open .mini-game-status{opacity:1}
+@media(orientation:landscape){.mini-game-menu,.mini-game-menu.in-aexh-strip{left:calc(16px + env(safe-area-inset-left,0px));right:auto}}
+@media(prefers-reduced-motion:reduce){.mini-game-toggle,.mini-game-bars i,.mini-game-item,.mini-game-menu.is-open .mini-game-item,.mini-game-status{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.mini-game-toggle,.mini-game-bars i,.mini-game-item,.mini-game-menu.is-open .mini-game-item,.mini-game-status{transition:none!important}}
 @media(min-width:900px){body:not(.adm):not(.guild-wide) #mini{display:flex!important}}
 #mini{overflow:visible}
@@ -852,7 +854,7 @@ function picker(list,cur,onPick,opt={}){
 addEventListener('hashchange',()=>render());
 const miniEl=document.getElementById('mini'),heroEl=document.querySelector('.hero');
 const oldLanguageBar=document.querySelector('.language-bar'),languageControl=oldLanguageBar&&oldLanguageBar.querySelector('.ux.u448'),syncControl=document.getElementById('sync-status'),refreshControl=document.getElementById('sync-now');
-const miniMenu=document.createElement('div');miniMenu.className='mini-game-menu';miniMenu.id='mini-game-menu';miniMenu.innerHTML='<div class="mini-game-item" id="mini-language" style="--i:0"></div><div class="mini-game-item" id="mini-refresh" style="--i:1"></div><button class="mini-game-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mini-language mini-refresh"><span class="mini-game-bars"><i></i><i></i><i></i></span></button>';
+const miniMenu=document.createElement('div');miniMenu.className='mini-game-menu';miniMenu.id='mini-game-menu';miniMenu.innerHTML='<div class="mini-game-item" id="mini-language" style="--i:1"></div><div class="mini-game-item" id="mini-refresh" style="--i:0"></div><button class="mini-game-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mini-language mini-refresh"><span class="mini-game-bars"><i></i><i></i><i></i></span></button>';
 document.body.append(miniMenu);
 const menuLanguage=miniMenu.querySelector('#mini-language'),menuRefresh=miniMenu.querySelector('#mini-refresh'),menuToggle=miniMenu.querySelector('.mini-game-toggle');
 if(languageControl)menuLanguage.append(languageControl);
@@ -862,6 +864,8 @@ oldLanguageBar?.remove();
 let miniMenuOpen=false;
 function setMiniMenu(open,focusBack){miniMenuOpen=open;miniMenu.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Đóng menu':'Mở menu');miniMenu.querySelectorAll('.mini-game-item button').forEach(button=>button.tabIndex=open?0:-1);if(focusBack)menuToggle.focus({preventScroll:true})}
 function setMiniMenuMode(inStrip){if(inStrip){miniEl.append(miniMenu);miniMenu.classList.add('in-aexh-strip')}else{document.body.append(miniMenu);miniMenu.classList.remove('in-aexh-strip')}}
+function positionMenuItems(){let offset=menuToggle.offsetWidth+12;[menuRefresh,menuLanguage].forEach(item=>{item.style.setProperty('--offset',offset+'px');offset+=item.offsetWidth+12})}
+positionMenuItems();if(window.ResizeObserver){const menuResizeObserver=new ResizeObserver(positionMenuItems);menuResizeObserver.observe(menuRefresh);menuResizeObserver.observe(menuLanguage)}window.addEventListener('resize',positionMenuItems);if(document.fonts?.ready)document.fonts.ready.then(positionMenuItems);
 setMiniMenu(false);
 menuToggle.addEventListener('click',e=>{e.stopPropagation();setMiniMenu(!miniMenuOpen)});
 miniMenu.addEventListener('click',e=>e.stopPropagation());
