@@ -711,15 +711,19 @@ body:not(.adm) .tile[data-boss]{background:var(--cr-cream)!important;color:var(-
 body:not(.adm) .tile[data-boss] .boss-name,body:not(.adm) .tile[data-boss] .v{color:var(--cr-ink)!important;text-shadow:none!important}
 body:not(.adm) .tile[data-boss] .mu{color:var(--cr-muted)!important}
 body:not(.adm) .tile[data-boss] .st{font-weight:850;text-shadow:none}
+body:not(.adm) .tile[data-boss="aod"]{border-color:#b5a9d7!important;background:linear-gradient(160deg,#51465f 0%,#554873 52%,#403655 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .tile[data-boss="la"]{border-color:#47bfea!important;background:linear-gradient(160deg,#214a69 0%,#294b71 54%,#263956 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .tile[data-boss="aod"] .boss-name,body:not(.adm) .tile[data-boss="aod"] .v,body:not(.adm) .tile[data-boss="la"] .boss-name,body:not(.adm) .tile[data-boss="la"] .v{color:#fff!important;text-shadow:0 2px 0 rgba(15,18,37,.45)!important}
+body:not(.adm) .tile[data-boss="aod"] .mu,body:not(.adm) .tile[data-boss="la"] .mu{color:#d4d1df!important}
 body:not(.adm) .guild-table tbody tr:nth-child(even) td{background-color:#eee5dd!important}
 body:not(.adm) .guild-table tbody tr.hl td{background-color:#f7e39a!important}
-body:not(.adm) .rules-section-heading{display:block;margin:0 0 12px;font-size:22px;font-weight:900;color:#fff4ad;text-shadow:0 2px 0 rgba(20,23,46,.55)}
+body:not(.adm) .rules-section-heading{display:block;margin:0 0 12px;font-size:22px;font-weight:900;color:#fff!important;text-shadow:0 2px 0 rgba(20,23,46,.55)}
 body:not(.adm) .warning-colors-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-body:not(.adm) .warning-colors-title{margin:0;font-size:22px;font-weight:900;color:#fff4ad;text-shadow:0 2px 0 rgba(20,23,46,.55)}
+body:not(.adm) .warning-colors-title{margin:0;font-size:22px;font-weight:900;color:#fff!important;text-shadow:0 2px 0 rgba(20,23,46,.55)}
 body:not(.adm) .warning-color-chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 body:not(.adm) .warning-color-chips .chip{min-width:36px;padding:7px 11px;border:2px solid rgba(35,33,50,.28);border-radius:10px;font-weight:900;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 rgba(16,20,42,.3)}
-body:not(.adm) .announcement-head{margin:-3px -3px 13px;padding:10px 13px;border-radius:15px;background:linear-gradient(180deg,#d7c0a8,#c5a98f);color:var(--cr-ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),0 3px 0 rgba(29,27,43,.22)}
-body:not(.adm) .announcement-date{color:#6d5848!important}
+body:not(.adm) .announcement-head{margin:-3px -3px 13px;padding:10px 13px;border-radius:15px;background:var(--cr-frame);color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.14)}
+body:not(.adm) .announcement-date{display:block;margin:0 0 8px;text-align:right;color:var(--cr-muted)!important}
 body:not(.adm) .announcement-body{padding:12px 14px;border:2px solid var(--cr-cell-line);border-radius:15px;background:var(--cr-cream);color:var(--cr-ink);box-shadow:inset 0 -4px 0 rgba(91,61,43,.06)}
 body:not(.adm) .announcement-body .announcement-lead,body:not(.adm) .announcement-body .announcement-foot,body:not(.adm) .announcement-body .announcement-list{color:var(--cr-ink)}
 body:not(.adm) .announcement-body .announcement-list{padding-left:22px}
@@ -734,11 +738,11 @@ body:not(.adm) .cr-panel,body:not(.adm) .announcement-card,body:not(.adm) .guild
 body:not(.adm) .cr-panel>.average-dmg-heading,body:not(.adm) .cr-panel>.warning-section-title,body:not(.adm) .cr-panel>.rules-section-heading{display:block;margin:0!important;padding:12px 16px!important;text-align:center}
 body:not(.adm) .cr-panel>.cr-card-body,body:not(.adm) .announcement-card>.announcement-body{width:100%;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .warning-section.cr-panel>.cr-card-body{padding:12px 16px!important}
-body:not(.adm) .announcement-card>.announcement-head{margin:0!important;padding:12px 16px!important;border-radius:0!important}
+body:not(.adm) .announcement-card>.announcement-head{margin:0!important;padding:12px 16px!important;border-radius:0!important;background:var(--cr-frame)!important;color:#fff!important}
 body:not(.adm) .guild-panel .tbl-wrap{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .guild-panel .guild-scroll{background:var(--cr-cream)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .guild-panel .guild-table{background:var(--cr-cream)!important;border-color:var(--cr-cell-line)!important}
-body:not(.adm) .guild-panel>.mu{margin:0;padding:10px 16px 14px;background:var(--cr-cream);color:var(--cr-muted)!important}
+body:not(.adm) .guild-panel>.mu{margin:0;padding:10px 16px 14px;border-top:2px solid var(--cr-band-edge);background:var(--cr-frame);color:#c8cce5!important}
 body:not(.adm) .guild-table tbody td{background-color:var(--cr-cream)!important}
 body:not(.adm) .guild-table tbody tr:nth-child(even) td{background-color:var(--cr-cream-2)!important}
 body:not(.adm) .guild-table tbody tr.hl td{background-color:#f7e39a!important}
@@ -1106,9 +1110,9 @@ function all(){
   app.append(d);appendSeasonSummaryDate(s);
 }function notice(){
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
-  date.dateTime='2026-09-01';head.append(title,date);c.append(head);
+  date.dateTime='2026-09-01';head.append(title);c.append(head);
   const lead=T('Cuối tháng 1/2027 tui sẽ update DMG nhen:','I’ll update the DMG at the end of January 2027!');
-  const body=h('div','announcement-body');body.append(h('p','announcement-lead',lead));
+  const body=h('div','announcement-body');body.append(date,h('p','announcement-lead',lead));
   const list=h('ul','announcement-list');
   [T('AoD: 20B','AoD: 20B'),T('Máy: 23B','Machine: 23B'),T('LV: 25B','LV: 25B')].forEach(x=>list.append(h('li','',x)));
   body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')));c.append(body);
