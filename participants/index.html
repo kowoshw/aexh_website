@@ -730,6 +730,13 @@ body:not(.adm) .u435-tx b{color:#fff1a0!important;font-weight:850!important;lett
 body:not(.adm) .cr-card-body{margin:0;padding:14px;border-radius:23px;background:var(--cr-cream);color:var(--cr-ink);box-shadow:inset 0 -4px 0 rgba(91,61,43,.07)}
 body:not(.adm) .cr-card-body .mu{color:var(--cr-muted)!important}
 body:not(.adm) .warning-section .cr-card-body{padding:12px;border-radius:18px}
+body:not(.adm) .cr-panel,body:not(.adm) .announcement-card,body:not(.adm) .guild-panel{padding:0!important;overflow:hidden}
+body:not(.adm) .cr-panel>.average-dmg-heading,body:not(.adm) .cr-panel>.warning-section-title,body:not(.adm) .cr-panel>.rules-section-heading{display:block;margin:0!important;padding:12px 16px!important;text-align:center}
+body:not(.adm) .cr-panel>.cr-card-body,body:not(.adm) .announcement-card>.announcement-body{width:100%;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body:not(.adm) .warning-section.cr-panel>.cr-card-body{padding:12px 16px!important}
+body:not(.adm) .announcement-card>.announcement-head{margin:0!important;padding:12px 16px!important;border-radius:0!important}
+body:not(.adm) .guild-panel .tbl-wrap{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body:not(.adm) .guild-panel>.mu{margin:0;padding:10px 16px 14px;background:var(--cr-cream);color:var(--cr-muted)!important}
 body:not(.adm) .guild-table tbody td{background-color:var(--cr-cream)!important}
 body:not(.adm) .guild-table tbody tr:nth-child(even) td{background-color:var(--cr-cream-2)!important}
 body:not(.adm) .guild-table tbody tr.hl td{background-color:#f7e39a!important}
@@ -1019,7 +1026,7 @@ function me(){
   pk.push(memberPick);nameSlot.append(memberPick.el);selectors.append(nameSlot,seasonSlot);app.append(selectors,out);
   function fill(){
     out.textContent='';const m=members.find(x=>x.n===sel);if(!m)return;
-    const r=evalS(selectedSeason,m.n),d=h('div','card personal-reveal'),inner=h('div','cr-card-body');
+    const r=evalS(selectedSeason,m.n),d=h('div','card personal-reveal cr-panel'),inner=h('div','cr-card-body');
     if(!r||!r.rows.length)inner.append(h('div','mu',T('Chưa có dữ liệu mùa này.','No data for this season.')));
     else{
       const bossRows=r.rows.filter(x=>x.k),gr=h('div','grid');
@@ -1034,7 +1041,7 @@ function me(){
     if(warningsBlank(m,selectedSeason)){
       const leader=h('div','big warning-box leader-box personal-reveal');leader.append(h('span','','Leader'));leader.style.setProperty('--i',1);out.append(leader);
     }else{
-      const w=warn(m,selectedSeason),prev=previous(m,selectedSeason),k=Math.min(Math.max(w,0),4),pk=Math.min(Math.max(prev,0),4),warnings=h('section','warning-section personal-reveal'),warningGrid=h('div','warning-grid');
+      const w=warn(m,selectedSeason),prev=previous(m,selectedSeason),k=Math.min(Math.max(w,0),4),pk=Math.min(Math.max(prev,0),4),warnings=h('section','warning-section personal-reveal cr-panel'),warningGrid=h('div','warning-grid');
       warnings.append(h('b','warning-section-title',T('Cảnh cáo','Warnings')));
       const previousBox=h('div','big warning-box previous'+(pk?' w'+pk:'')),currentBox=h('div','big warning-box'+(k?' w'+k:''));
       previousBox.append(h('span','',T('Trước đó','Previous')),h('b','',prev));
@@ -1091,7 +1098,7 @@ function all(){
     if(hasNotes)c.push(String(s.d[m.n]&&s.d[m.n].note||'').trim());
     return{c,hl:w>=1};
   });
-  const d=h('div','card');d.append(guildTbl(rows,s.active,hasRank,hasNotes));
+  const d=h('div','card guild-panel');d.append(guildTbl(rows,s.active,hasRank,hasNotes));
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
   app.append(d);appendSeasonSummaryDate(s);
 }function notice(){
@@ -1104,11 +1111,11 @@ function all(){
   body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')));c.append(body);
   app.append(c);
 }function rules(){
-  let c=h('div','card');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
+  let c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
   [T('Đánh '+S.tickets+' vé/mùa.','Use '+S.tickets+' tickets per season.'),T('Alliance rank ít nhất Elite.','Alliance rank must be at least Elite.'),T('Vi phạm bị +1 cảnh cáo.','A violation adds 1 warning.'),T(S.kick+' cảnh cáo bị kick.',S.kick+' warnings result in a kick.')].forEach(x=>lawBody.append(h('div','','• '+x)));
   lawBody.append(h('div','endseason-note',T('* Cảnh cáo chỉ có hiệu lực vào cuối mùa.','* Warnings take effect at the end of the season.')));c.append(lawBody);
   app.append(c);
-  c=h('div','card');c.append(h('b','rules-section-heading',T('DMG cần đạt (trung bình)','Required average DMG')));const dmgBody=h('div','cr-card-body');
+  c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('DMG cần đạt (trung bình)','Required average DMG')));const dmgBody=h('div','cr-card-body');
   const grid=h('div','dmg-grid');
   const addDmgBox=(label,icon,from,to)=>{const box=h('div','dmg-box'),title=h('div','dmg-title');if(icon){const im=h('img','mini');im.src=icon;im.alt='';title.append(im)}title.append(h('span','',label));const values=h('div','dmg-values');[[T('Từ','From'),from],[T('Tới','To'),to]].forEach(([name,value])=>{const v=h('div','dmg-value');v.append(h('small','',name),h('b','',value+'b'));values.append(v)});box.append(title,values);grid.append(box)};
   Object.keys(M).forEach(k=>addDmgBox(M[k],IMG[k],S.req[k][0],S.req[k][1]));
