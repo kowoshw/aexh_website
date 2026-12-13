@@ -1051,7 +1051,7 @@ function picker(list,cur,onPick,opt={}){
 addEventListener('hashchange',()=>render());
 const miniEl=document.getElementById('mini'),heroEl=document.querySelector('.hero');
 const fixedHeroBg=document.createElement('div'),scrollingHeroBlend=document.createElement('div');fixedHeroBg.id='hero-background-fixed';scrollingHeroBlend.id='hero-blend-scroll';fixedHeroBg.setAttribute('aria-hidden','true');scrollingHeroBlend.setAttribute('aria-hidden','true');
-if(heroEl){const heroStyle=heroEl.getAttribute('style')||'';if(heroStyle.includes('background-image')){fixedHeroBg.setAttribute('style',heroStyle);document.body.prepend(fixedHeroBg,scrollingHeroBlend)}}
+if(heroEl){const heroStyle=heroEl.getAttribute('style')||'';if(heroStyle.includes('background-image')){fixedHeroBg.setAttribute('style',heroStyle);if(fixedHeroBg.style.backgroundImage&&fixedHeroBg.style.backgroundImage!=='none'){heroEl.style.backgroundImage='none';document.body.prepend(fixedHeroBg,scrollingHeroBlend)}}}
 const oldLanguageBar=document.querySelector('.language-bar'),languageControl=oldLanguageBar&&oldLanguageBar.querySelector('.ux.u448'),syncControl=document.getElementById('sync-status'),refreshControl=document.getElementById('sync-now');
 const miniMenu=document.createElement('div');miniMenu.className='mini-game-menu';miniMenu.id='mini-game-menu';miniMenu.innerHTML='<div class="mini-game-item" id="mini-language" style="--i:1"></div><div class="mini-game-item" id="mini-refresh" style="--i:0"></div><button class="mini-game-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mini-language mini-refresh"><span class="mini-game-bars"><i></i><i></i><i></i></span></button>';
 document.body.append(miniMenu);
