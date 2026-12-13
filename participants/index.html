@@ -811,7 +811,7 @@ body.language-refresh .panel.active>*,body.language-refresh .personal-item-revea
 body:not(.adm){position:relative}
 body:not(.adm) #hero-background-fixed{display:block;height:clamp(190px,34vw,320px);background-position:center}
 body:not(.adm) #hero-blend-scroll{display:block;position:absolute;top:0;left:0;right:0;height:clamp(190px,34vw,320px);z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent 8%,rgba(19,27,42,.24) 35%,rgba(19,27,42,.76) 65%,var(--bg-top) 100%)}
-body:not(.adm) .hero{position:relative;z-index:2;background-image:none!important;background-attachment:scroll!important;overflow:visible!important}
+body:not(.adm) .hero{position:relative;z-index:2;background-attachment:scroll!important;overflow:visible!important}
 body:not(.adm) .hero::before,body:not(.adm) .hero::after{content:none!important}
 body:not(.adm) .hero img{z-index:2}
 body:not(.adm) main{position:relative;z-index:2}
@@ -820,7 +820,7 @@ body:not(.adm) main{position:relative;z-index:2}
 body:not(.adm).guild-wide{position:relative}
 body:not(.adm).guild-wide #hero-background-fixed{display:block;height:clamp(115px,16vw,185px);background-position:center 82%}
 body:not(.adm).guild-wide #hero-blend-scroll{display:block;position:absolute;top:0;left:0;right:0;height:clamp(115px,16vw,185px);z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent 8%,rgba(19,27,42,.2) 38%,rgba(19,27,42,.72) 72%,var(--bg-top) 100%)}
-body:not(.adm).guild-wide .hero{position:relative;z-index:2;background-image:none!important;background-attachment:scroll!important;overflow:visible!important}
+body:not(.adm).guild-wide .hero{position:relative;z-index:2;background-attachment:scroll!important;overflow:visible!important}
 body:not(.adm).guild-wide .hero::before,body:not(.adm).guild-wide .hero::after{content:none!important}
 body:not(.adm).guild-wide .hero img{z-index:2}
 body:not(.adm).guild-wide main{position:relative;z-index:2}
@@ -1051,7 +1051,7 @@ function picker(list,cur,onPick,opt={}){
 addEventListener('hashchange',()=>render());
 const miniEl=document.getElementById('mini'),heroEl=document.querySelector('.hero');
 const fixedHeroBg=document.createElement('div'),scrollingHeroBlend=document.createElement('div');fixedHeroBg.id='hero-background-fixed';scrollingHeroBlend.id='hero-blend-scroll';fixedHeroBg.setAttribute('aria-hidden','true');scrollingHeroBlend.setAttribute('aria-hidden','true');
-if(heroEl){const heroImage=heroEl.style.backgroundImage;if(heroImage&&heroImage!=='none'){fixedHeroBg.style.backgroundImage=heroImage;document.body.prepend(fixedHeroBg,scrollingHeroBlend)}}
+if(heroEl){const heroStyle=heroEl.getAttribute('style')||'';if(heroStyle.includes('background-image')){fixedHeroBg.setAttribute('style',heroStyle);document.body.prepend(fixedHeroBg,scrollingHeroBlend)}}
 const oldLanguageBar=document.querySelector('.language-bar'),languageControl=oldLanguageBar&&oldLanguageBar.querySelector('.ux.u448'),syncControl=document.getElementById('sync-status'),refreshControl=document.getElementById('sync-now');
 const miniMenu=document.createElement('div');miniMenu.className='mini-game-menu';miniMenu.id='mini-game-menu';miniMenu.innerHTML='<div class="mini-game-item" id="mini-language" style="--i:1"></div><div class="mini-game-item" id="mini-refresh" style="--i:0"></div><button class="mini-game-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mini-language mini-refresh"><span class="mini-game-bars"><i></i><i></i><i></i></span></button>';
 document.body.append(miniMenu);
