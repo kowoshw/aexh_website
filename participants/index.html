@@ -879,11 +879,11 @@ function num(v,fn){const i=h('input');i.type='number';i.step='any';i.inputMode='
 
 function evalS(s,n){
   const e=s.d[n];if(!e)return null;
-  const rows=[];let viol=false,sum=0,complete=true;
-  s.active.forEach(m=>{if(e[m]==null||e[m]===''){complete=false;return}const v=Number(e[m])||0;sum+=v;const g=grade(v,S.req[m]||[0,0]);rows.push({k:m,l:T('DMG TB ','Average DMG ')+M[m],v:f1(v),r:f1((S.req[m]||[0,0])[0])+' – '+f1((S.req[m]||[0,0])[1]),g})});
-  if(s.active.length===2){const c=S.tot.find(x=>x.m.length===2&&x.m.every(m=>s.active.includes(m))),value=e.total!=null?e.total:(complete?sum:null);if(value!=null){const g=c?grade(value,[c.f,c.t]):'';if(c&&g==='red')viol=true;rows.push({l:T('Tổng','Total'),v:f1(value),r:c?f1(c.f)+' – '+f1(c.t):'',g})}}else if(e.total!=null){rows.push({l:T('Tổng DMG','Total DMG'),v:f1(e.total)})}
-  if(e.t!=null){const g=e.t<S.tickets?'red':'ok';if(g==='red')viol=true;rows.push({l:T('Vé','Tickets'),v:String(e.t),r:T('đủ ','target ')+S.tickets,g})}const rk=rankInfo(e.rank);if(rk){const rankLow=!['challenger','grandmaster','elite'].includes(rk.code);if(rankLow)viol=true;rows.push({l:T('Rank Alliance*','Alliance Rank*'),v:rk.name,r: T('Tối thiểu Elite','Minimum Elite'),g:rankLow?'red':'ok',rankCode:rk.code})}
-  return{rows,viol};
+  const rows=[];let sum=0,complete=true;
+  s.active.forEach(m=>{if(e[m]==null||e[m]===''){complete=false;return}const v=Number(e[m])||0,range=S.req[m],hasRange=!!(range&&range[0]!=null&&range[1]!=null&&range[0]!==''&&range[1]!==''&&Number.isFinite(Number(range[0]))&&Number.isFinite(Number(range[1]))),g=hasRange?grade(v,range):'';sum+=v;rows.push({k:m,l:T('DMG TB ','Average DMG ')+M[m],v:f1(v),r:hasRange?f1(range[0])+' – '+f1(range[1]):'',g})});
+  if(s.active.length===2){const c=S.tot.find(x=>x.m.length===2&&x.m.every(m=>s.active.includes(m))),hasRange=!!(c&&c.f!=null&&c.t!=null&&c.f!==''&&c.t!==''&&Number.isFinite(Number(c.f))&&Number.isFinite(Number(c.t))),value=e.total!=null?e.total:(complete?sum:null);if(value!=null){const g=hasRange?grade(value,[Number(c.f),Number(c.t)]):'';rows.push({l:T('Tổng','Total'),v:f1(value),r:hasRange?f1(c.f)+' – '+f1(c.t):'',g})}}else if(e.total!=null){rows.push({l:T('Tổng DMG','Total DMG'),v:f1(e.total),r:''})}
+  if(e.t!=null){const g=e.t<S.tickets?'red':'ok';rows.push({l:T('Vé','Tickets'),v:String(e.t),r:T('đủ ','target ')+S.tickets,g})}const rk=rankInfo(e.rank);if(rk){const rankLow=!['challenger','grandmaster','elite'].includes(rk.code);rows.push({l:T('Rank Alliance*','Alliance Rank*'),v:rk.name,r: T('Tối thiểu Elite','Minimum Elite'),g:rankLow?'red':'ok',rankCode:rk.code})}
+  return{rows};
 }
 function warn(m,s){const q=s||S.seasons[0],e=q&&q.d[m.n];return e&&e.w!=null?Number(e.w):Number(m.p)||0}
 function previous(m,s){const q=s||S.seasons[0],e=q&&q.d[m.n];return e&&e.p!=null?Number(e.p):Number(m.p)||0}
@@ -1145,10 +1145,11 @@ function me(){
     else{
       const bossRows=r.rows.filter(x=>x.k),gr=h('div','grid');
       d.append(h('b','average-dmg-heading',T('DMG trung bình','Average DMG')));
-      bossRows.forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);tile.append(pic,name,value,h('div','mu',T('Yêu cầu: ','Required: ')+x.r),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
+      bossRows.forEach(x=>{const tile=h('div','tile');tile.dataset.boss=x.k;const pic=h('div','pic'),im=h('img');im.src=IMG[x.k];im.alt=M[x.k];pic.append(im);const name=h('div','b boss-name',M[x.k]),value=h('div','v '+x.g,x.v);tile.append(pic,name,value,h('div','mu',x.r?T('Yêu cầu: ','Required: ')+x.r:T('Yêu cầu chưa xác định','Requirement unknown')),h('div','st '+x.g,GL[x.g]));gr.append(tile)});
       inner.append(gr);
-      r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon'),rank=h('div','b',x.v),st=h('div','b '+x.g,GL[x.g]);im.src=RANK_IMG[x.rankCode];im.alt=x.v;st.style.cssText='min-width:84px;text-align:right;font-size:14px';q.append(a,im,rank,st);inner.append(q);return}const q=h('div','row personal-summary-row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',T('Yêu cầu: ','Required: ')+x.r));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);inner.append(q)});
-      const verdict=h('div','personal-verdict '+(r.viol?'is-violation':'is-ok'));verdict.append(h('span','personal-verdict-arrow','↓'),h('div','personal-verdict-box',r.viol?T('Vi phạm (+1 cảnh cáo)','Violation (+1 warning)'):T('Không vi phạm','No violations')));inner.append(verdict);
+      r.rows.filter(x=>!x.k).forEach(x=>{if(x.rankCode){const q=h('div','row rank-row'),a=h('div','grow',x.l),im=h('img','rank-icon'),rank=h('div','b',x.v),st=h('div','b '+x.g,GL[x.g]);im.src=RANK_IMG[x.rankCode];im.alt=x.v;st.style.cssText='min-width:84px;text-align:right;font-size:14px';q.append(a,im,rank,st);inner.append(q);return}const q=h('div','row personal-summary-row'),a=h('div','grow');a.append(h('div','',x.l),h('div','mu',x.r?T('Yêu cầu: ','Required: ')+x.r:T('Yêu cầu chưa xác định','Requirement unknown')));q.append(a,h('div','b',x.v));const st=h('div','b '+x.g,GL[x.g]);st.style.cssText='width:110px;text-align:right;font-size:14px';q.append(st);inner.append(q)});
+      const warningChange=warn(m,selectedSeason)-previous(m,selectedSeason),warningCount=warn(m,selectedSeason),verdictText=warningChange===0?T('Không vi phạm','No violations'):warningChange>0?T('Vi phạm (+'+warningChange+' cảnh cáo)','Violation (+'+warningChange+' warnings)'):T('Đã trừ '+Math.abs(warningChange)+' cảnh cáo (còn '+warningCount+')','Removed '+Math.abs(warningChange)+' warnings ('+warningCount+' remaining)');
+      const verdict=h('div','personal-verdict '+(warningChange>0?'is-violation':'is-ok'));verdict.append(h('span','personal-verdict-arrow','↓'),h('div','personal-verdict-box',verdictText));inner.append(verdict);
     }
     d.append(inner);
     out.append(d);
