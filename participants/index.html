@@ -154,7 +154,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .u430[data-kind="season"] .u430-o[aria-disabled="true"]{color:var(--ux-ink-3);opacity:.48;cursor:not-allowed;pointer-events:none;background:transparent}
 .u430-o .u430-tx b{font-size:13.5px;font-weight:600}
 .u430-o mark{background:none;color:var(--ux-accent);font-weight:900}
-.u430-ck{flex:none;width:18px;height:18px;fill:none;stroke:var(--ux-accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.2) rotate(-30deg);transition:opacity .15s,transform .2s var(--ux-ease)}
+.u430-ck{display:block;flex:none;width:22px;height:22px;object-fit:contain;opacity:0;transform:scale(.2) rotate(-30deg);transition:opacity .15s,transform .2s var(--ux-ease)}
 .u430-o[aria-selected="true"] .u430-ck{opacity:1;transform:none;transition:opacity .15s,transform .55s cubic-bezier(.3,1.9,.5,1)}
 .u430-no{padding:12px 10px;font-size:13px;color:var(--ux-ink-3)}
 .u430-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
@@ -399,7 +399,7 @@ body:not(.adm)::before{display:none!important}
 body:not(.adm) main{background:transparent!important;box-shadow:none!important}
 body:not(.adm) .hero::after{background:linear-gradient(to bottom,transparent 8%,color-mix(in srgb,var(--bg) 24%,transparent) 35%,color-mix(in srgb,var(--bg) 76%,transparent) 65%,var(--bg) 92%)}
 body:not(.adm) .hero img{width:min(58%,300px)}
-body:not(.adm) .rubber-segment{background:rgba(34,34,38,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 0 0 1px #464351,0 12px 28px rgba(0,0,0,.48)!important}
+body:not(.adm) .rubber-segment{background:rgba(34,34,38,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:0!important;box-shadow:0 12px 28px rgba(0,0,0,.48)!important}
 body:not(.adm) .rubber-segment__thumb{background:#e9afe4!important;box-shadow:none!important}
 body:not(.adm) .rubber-segment__item{background:transparent!important;border:0!important;box-shadow:none!important}
 body:not(.adm) .rubber-segment[data-nav] .rubber-segment__thumb{background-color:var(--rs-active-color,#eae4d9)!important;background-image:none!important;border:0!important;box-shadow:none!important;transition:background-color .38s cubic-bezier(.2,.8,.2,1)}
@@ -1012,7 +1012,7 @@ function picker(list,cur,onPick,opt={}){
   function render(stagger){
     const t=input.value.trim(),nt=nm(t);let n=0;
     const hl=x=>{x=String(x);const nx=nm(x),i=nt?nx.indexOf(nt):-1;return i>=0&&nx.length===x.length?esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+nt.length))+'</mark>'+esc(x.slice(i+nt.length)):esc(x)};
-    const optionHtml=(m,k)=>{const d=Math.min(n++,8),disabled=isSeason&&m.disabled;return '<div class="u430-o" role="option" id="'+uid+k+'" data-k="'+k+'" aria-selected="'+(k===sel)+'"'+(disabled?' aria-disabled="true"':'')+' style="--i:'+d+(stagger?'':';animation:none')+'"><span class="u430-tx"><b>'+hl(m.n)+'</b><small>'+(sub(m).map(hl).join(' · ')||'&nbsp;')+'</small></span><svg class="u430-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>'};
+    const optionHtml=(m,k)=>{const d=Math.min(n++,8),disabled=isSeason&&m.disabled;return '<div class="u430-o" role="option" id="'+uid+k+'" data-k="'+k+'" aria-selected="'+(k===sel)+'"'+(disabled?' aria-disabled="true"':'')+' style="--i:'+d+(stagger?'':';animation:none')+'"><span class="u430-tx"><b>'+hl(m.n)+'</b><small>'+(sub(m).map(hl).join(' · ')||'&nbsp;')+'</small></span><img class="u430-ck" src="/participants/player-check.png" alt="" aria-hidden="true"></div>'};
     if(isSeason&&!compactSeason){const groups=new Map(),loose=[];list.forEach((m,k)=>{const z=String(m.n).match(/^(\d+)-(\d+)$/);if(!z){if(!nt||nm(m.n).includes(nt))loose.push({m,k});return}const base=Number(z[1]),slot=Number(z[2]);if(!groups.has(base))groups.set(base,new Map());groups.get(base).set(slot,{m,k})});const out=[];Array.from(groups.keys()).sort((a,b)=>b-a).forEach(base=>{const slots=groups.get(base),visible=[1,2,3,4].map(i=>slots.get(i)).filter(x=>x&&(!nt||nm(x.m.n).includes(nt)));if(!visible.length)return;for(let i=1;i<=4;i++){const item=slots.get(i);out.push(item&&(!nt||nm(item.m.n).includes(nt))?optionHtml(item.m,item.k):'<span class="u430-empty" aria-hidden="true"></span>')}});loose.forEach(x=>out.push(optionHtml(x.m,x.k)));lb.innerHTML=out.join('')||'<div class="u430-no">'+T('Không tìm thấy kết quả','No matching results')+'</div>'}
     else{const ordered=isSeason?list.map((m,k)=>({m,k})).sort((a,b)=>{const x=String(a.m.n).match(/^(\d+)-(\d+)$/),y=String(b.m.n).match(/^(\d+)-(\d+)$/);return x&&y?(Number(y[1])-Number(x[1])||Number(y[2])-Number(x[2])):String(b.m.n).localeCompare(String(a.m.n))}):list.map((m,k)=>({m,k}));lb.innerHTML=ordered.map(({m,k})=>{if(nt&&![m.n,cl(m.fb),cl(m.dc)].some(x=>nm(x).includes(nt)))return '';return optionHtml(m,k)}).join('')||'<div class="u430-no">'+T('Không tìm thấy kết quả','No matching results')+'</div>'}
     const os=lb.querySelectorAll('.u430-o');
@@ -1084,9 +1084,10 @@ function render(options){
   document.body.classList.toggle('landscape-guild-transition',moving&&(mode==='all'||previousMode==='all'));
   document.body.classList.toggle('language-refresh',suppressAnimation);
   updateHeroFade();
-  app.textContent='';pk=[];app.className=(adm||mode==='all'?'':'col')+(mode==='notice'?' tab-notice':'')+(moving&&['me','all'].includes(mode)&&['me','all'].includes(previousMode)?' keep-season-heading':'');
+  if(!suppressAnimation)app.style.removeProperty('animation');app.textContent='';pk=[];app.className=(adm||mode==='all'?'':'col')+(mode==='notice'?' tab-notice':'')+(moving&&['me','all'].includes(mode)&&['me','all'].includes(previousMode)?' keep-season-heading':'');
   if(!adm)syncNav();
   (adm?admin:({me,all,rules,notice})[mode]||me)();
+  if(suppressAnimation){app.style.animation='none';app.querySelectorAll('*').forEach(el=>{el.style.animation='none'})}
   if(moving){lastRenderedMode=mode;Array.from(app.children).forEach((el,i)=>el.style.setProperty('--tab-index',i));requestAnimationFrame(()=>window.scrollTo(0,keepY));tabTransitionTimer=setTimeout(()=>document.body.classList.remove('tab-transition-active','tab-move-prev','landscape-guild-transition'),460)}
   else if(suppressAnimation){requestAnimationFrame(()=>{if(Math.abs(window.scrollY-keepY)>1)window.scrollTo(window.scrollX,keepY);requestAnimationFrame(()=>document.body.classList.remove('language-refresh'))})}
   else document.body.classList.remove('tab-move-prev','landscape-guild-transition');
