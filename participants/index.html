@@ -809,7 +809,7 @@ body.language-refresh main{overflow-anchor:none}
 body.language-refresh .panel.active>*,body.language-refresh .personal-item-reveal{animation:none!important}
 @media(orientation:portrait){
 body:not(.adm){position:relative}
-body:not(.adm) #hero-background-fixed{display:block;height:clamp(190px,34vw,320px);background-position:center;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.28) 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.28) 88%,transparent 100%)}
+body:not(.adm) #hero-background-fixed{display:block;height:clamp(190px,34vw,320px);background-position:center;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(48% - var(--hero-fade-shift,0px)),rgba(0,0,0,.78) calc(68% - var(--hero-fade-shift,0px)),rgba(0,0,0,.28) calc(88% - var(--hero-fade-shift,0px)),transparent calc(100% - var(--hero-fade-shift,0px)));mask-image:linear-gradient(to bottom,#000 0%,#000 calc(48% - var(--hero-fade-shift,0px)),rgba(0,0,0,.78) calc(68% - var(--hero-fade-shift,0px)),rgba(0,0,0,.28) calc(88% - var(--hero-fade-shift,0px)),transparent calc(100% - var(--hero-fade-shift,0px)))}
 body:not(.adm) .hero{position:relative;z-index:2;background-attachment:scroll!important;overflow:visible!important}
 body:not(.adm) .hero::before,body:not(.adm) .hero::after{content:none!important}
 body:not(.adm) .hero img{z-index:2}
@@ -817,13 +817,15 @@ body:not(.adm) main{position:relative;z-index:2}
 }
 @media(min-width:900px) and (orientation:landscape){
 body:not(.adm).guild-wide{position:relative}
-body:not(.adm).guild-wide #hero-background-fixed{display:block;height:clamp(115px,16vw,185px);background-position:center 82%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,rgba(0,0,0,.74) 68%,rgba(0,0,0,.24) 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,rgba(0,0,0,.74) 68%,rgba(0,0,0,.24) 88%,transparent 100%)}
+body:not(.adm).guild-wide #hero-background-fixed{display:block;height:clamp(115px,16vw,185px);background-position:center 82%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(45% - var(--hero-fade-shift,0px)),rgba(0,0,0,.74) calc(68% - var(--hero-fade-shift,0px)),rgba(0,0,0,.24) calc(88% - var(--hero-fade-shift,0px)),transparent calc(100% - var(--hero-fade-shift,0px)));mask-image:linear-gradient(to bottom,#000 0%,#000 calc(45% - var(--hero-fade-shift,0px)),rgba(0,0,0,.74) calc(68% - var(--hero-fade-shift,0px)),rgba(0,0,0,.24) calc(88% - var(--hero-fade-shift,0px)),transparent calc(100% - var(--hero-fade-shift,0px)))}
 body:not(.adm).guild-wide .hero{position:relative;z-index:2;background-attachment:scroll!important;overflow:visible!important}
 body:not(.adm).guild-wide .hero::before,body:not(.adm).guild-wide .hero::after{content:none!important}
 body:not(.adm).guild-wide .hero img{z-index:2}
 body:not(.adm).guild-wide main{position:relative;z-index:2}
 }
-#hero-background-fixed{display:none;position:fixed;inset:0 0 auto;height:clamp(190px,34vw,320px);z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.28) 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.28) 88%,transparent 100%)}
+#hero-background-fixed{display:none;position:fixed;inset:0 0 auto;height:clamp(190px,34vw,320px);z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat}
+@media(min-width:900px) and (orientation:landscape){body:not(.adm):not(.guild-wide) #hero-background-fixed{display:block;inset:0 auto 0 0;width:42vw;height:100vh;background-position:25% center;-webkit-mask-image:linear-gradient(to right,#000 0%,#000 52%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.24) 88%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 52%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.24) 88%,transparent 100%)}}
+@media(max-width:899px) and (orientation:landscape){body:not(.adm) #hero-background-fixed{display:block;height:clamp(130px,32vw,220px);background-position:center;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,rgba(0,0,0,.72) 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,rgba(0,0,0,.72) 70%,transparent 100%)}}
 </style></head>
 <body>
 <div id="mini"><img alt="AnhEmXã Hội" src="/participants/logo-mini.png"></div>
@@ -1049,6 +1051,8 @@ addEventListener('hashchange',()=>render());
 const miniEl=document.getElementById('mini'),heroEl=document.querySelector('.hero');
 const fixedHeroBg=document.createElement('div');fixedHeroBg.id='hero-background-fixed';fixedHeroBg.setAttribute('aria-hidden','true');
 if(heroEl){const heroStyle=heroEl.getAttribute('style')||'';if(heroStyle.includes('background-image')){fixedHeroBg.setAttribute('style',heroStyle);if(fixedHeroBg.style.backgroundImage&&fixedHeroBg.style.backgroundImage!=='none'){heroEl.style.backgroundImage='none';document.body.prepend(fixedHeroBg)}}}
+function updateHeroFade(){if(!heroEl||!fixedHeroBg.isConnected)return;const followsScroll=matchMedia('(orientation:portrait)').matches||document.body.classList.contains('guild-wide');const height=fixedHeroBg.getBoundingClientRect().height||0;const shift=followsScroll?Math.min(Math.max(0,window.scrollY)*.38,height*.42):0;fixedHeroBg.style.setProperty('--hero-fade-shift',shift+'px')}
+let heroFadeFrame=0;addEventListener('scroll',()=>{if(!heroFadeFrame)heroFadeFrame=requestAnimationFrame(()=>{heroFadeFrame=0;updateHeroFade()})},{passive:true});addEventListener('resize',updateHeroFade,{passive:true});updateHeroFade();
 const oldLanguageBar=document.querySelector('.language-bar'),languageControl=oldLanguageBar&&oldLanguageBar.querySelector('.ux.u448'),syncControl=document.getElementById('sync-status'),refreshControl=document.getElementById('sync-now');
 const miniMenu=document.createElement('div');miniMenu.className='mini-game-menu';miniMenu.id='mini-game-menu';miniMenu.innerHTML='<div class="mini-game-item" id="mini-language" style="--i:1"></div><div class="mini-game-item" id="mini-refresh" style="--i:0"></div><button class="mini-game-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mini-language mini-refresh"><span class="mini-game-bars"><i></i><i></i><i></i></span></button>';
 document.body.append(miniMenu);
@@ -1079,6 +1083,7 @@ function render(options){
   document.body.classList.toggle('tab-move-prev',moving&&navDir<0);
   document.body.classList.toggle('landscape-guild-transition',moving&&(mode==='all'||previousMode==='all'));
   document.body.classList.toggle('language-refresh',suppressAnimation);
+  updateHeroFade();
   app.textContent='';pk=[];app.className=(adm||mode==='all'?'':'col')+(mode==='notice'?' tab-notice':'')+(moving&&['me','all'].includes(mode)&&['me','all'].includes(previousMode)?' keep-season-heading':'');
   if(!adm)syncNav();
   (adm?admin:({me,all,rules,notice})[mode]||me)();
