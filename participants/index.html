@@ -66,6 +66,7 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 .warning-box.previous.w4{background:#000;color:#fff}
 .latest-season-heading{margin:0 0 12px;padding:16px 16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 24%,var(--card)),var(--card));text-align:center}
 .latest-season-title{font-size:clamp(24px,4vw,32px);font-weight:850;line-height:1.2}
+.latest-season-title .season-name-value{display:inline-block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none}
 .latest-season-date{margin-top:6px;color:var(--mu);font-size:clamp(15px,2.4vw,18px);font-weight:650}
 .latest-season-footer{margin:16px 0 5px;padding:10px 8px;border-top:1px solid var(--bd);text-align:center}
 .w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3);color:#fff}.w4{background:#000;color:#fff}
@@ -502,6 +503,7 @@ body:not(.adm) .language-bar .u448-b:hover,body:not(.adm) .personal-selectors .u
 body:not(.adm) .personal-selectors{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body:not(.adm) .personal-selectors.has-season .selector-name{flex-basis:60%;max-width:60%}
 body:not(.adm) .personal-selectors.has-season .selector-season{flex-basis:40%;max-width:40%}
+body:not(.adm) .selector-season .u430-tr .u430-tx b,body:not(.adm) .guild-season-sticky .u430-tr .u430-tx b{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;hyphens:none!important}
 body:not(.adm) #sync-now.u438-b[data-s="idle"]{display:grid!important;place-items:center!important;box-sizing:border-box;height:48px!important;min-height:48px!important;padding:0!important;border:2px solid #243b58!important;border-radius:16px!important;background:#344e70!important;background-image:none!important;box-shadow:inset 0 -5px 0 rgba(8,18,32,.3),0 2px 0 rgba(8,18,32,.4)!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.24)}
 body:not(.adm) #sync-now.u438-b[data-s="idle"]:hover{background:#3e5b7e!important}
 body:not(.adm) #sync-now.u438-b .u438-l{padding:0 20px!important;text-align:center;line-height:1}
@@ -1098,7 +1100,7 @@ function latestSeasonWithData(){
 }
 function appendLatestSeasonHeading(){
   const s=latestSeasonWithData();if(!s)return;
-  const box=h('div','latest-season-heading');box.append(h('div','latest-season-title',T('Mùa có dữ liệu mới nhất: ','Latest season with data: ')+seasonName(s)));
+  const box=h('div','latest-season-heading'),title=h('div','latest-season-title');title.append(document.createTextNode(T('Mùa có dữ liệu mới nhất: ','Latest season with data: ')+' '));title.append(h('span','season-name-value',seasonName(s)));box.append(title);
   if(s.date)box.append(h('div','latest-season-date',T('Ngày tổng kết: ','Summary date: ')+s.date));app.append(box);
 }
 function appendSeasonSummaryDate(s){
