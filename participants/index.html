@@ -187,10 +187,10 @@ body.guild-wide #nav{left:0;right:0;width:100%}
 #app.tab-slide-next{animation:tabSlideNext .34s cubic-bezier(.22,.75,.25,1) both}
 #app.tab-slide-prev{animation:tabSlidePrev .34s cubic-bezier(.22,.75,.25,1) both}
 body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) both}
-.panel.active>*{animation:fadeUp .4s both}
-.panel.active>:nth-child(2){animation-delay:.07s}
-.panel.active>:nth-child(3){animation-delay:.14s}
-.panel.active .personal-item-reveal{animation:fadeUp .4s both;animation-delay:calc(var(--item-index,0)*.07s)}
+.panel.active.personal-enter-animation>*{animation:fadeUp .4s both}
+.panel.active.personal-enter-animation>:nth-child(2){animation-delay:.07s}
+.panel.active.personal-enter-animation>:nth-child(3){animation-delay:.14s}
+.panel.active.personal-enter-animation .personal-item-reveal{animation:fadeUp .4s both;animation-delay:calc(var(--item-index,0)*.07s)}
 }.personal-season-wrap{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .personal-season{min-width:210px;max-width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:700}.language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px;color:var(--mu);font-size:13px}.language-bar select{width:auto;min-width:120px;padding:7px 10px}.sync-status{font-size:12px;white-space:nowrap}.language-bar button{padding:6px 10px}.personal-season-wrap{margin-bottom:8px}@media(max-width:560px){.language-bar{flex-wrap:wrap}.sync-status{flex-basis:100%;text-align:right}}.u430[data-kind="season"] .u430-tx small{display:none}.u430[data-kind="season"] .u430-tx b{white-space:nowrap}.u430[data-kind="season"] .u430-o{min-height:42px}.u430[data-kind="season"] .u430-lb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:6px;max-height:min(46vh,330px);overflow-x:hidden;overflow-y:auto;padding:2px;overscroll-behavior:contain;scrollbar-width:thin}.u430[data-kind="season"] .u430-o{min-width:0;min-height:42px;justify-content:center;white-space:nowrap;padding:4px 7px}.u430[data-kind="season"] .u430-o .u430-tx{flex:0 1 auto;min-width:0}.u430[data-kind="season"] .u430-o .u430-tx b{overflow:hidden;text-overflow:ellipsis}.u430[data-kind="season"] .u430-ck{width:16px}.u430[data-kind="season"] .u430-empty{min-height:42px}.u430[data-kind="season"][data-layout="vertical"] .u430-lb{display:block;max-height:min(46vh,330px);overflow-x:hidden;overflow-y:auto}.u430[data-kind="season"][data-layout="vertical"] .u430-o{width:100%;justify-content:flex-start;white-space:normal}.u430[data-kind="season"][data-layout="vertical"] .u430-empty{display:none}.u430-tx b{line-height:1.25}.personal-selectors{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .personal-selectors .selector-slot{min-width:0}
@@ -889,7 +889,7 @@ function warn(m,s){const q=s||S.seasons[0],e=q&&q.d[m.n];return e&&e.w!=null?Num
 function previous(m,s){const q=s||S.seasons[0],e=q&&q.d[m.n];return e&&e.p!=null?Number(e.p):Number(m.p)||0}
 function warningsBlank(m,s){const e=s&&s.d&&s.d[m.n];return !!e&&e.p==null&&e.w==null}
 
-let seg=null,segKey='',navDir=0,lastRenderedMode='me',tabTransitionTimer=0;
+let seg=null,segKey='',navDir=0,lastRenderedMode='me',tabTransitionTimer=0,personalRevealPlayed=false;
 function syncNav(){
   const tabs=[['me',T('Cá nhân','Personal')],['all','Guild'],['rules',T('Luật & DMG','Rules & DMG')],['notice',T('Thông báo','Noti')]];
   const key=tabs.map(x=>x[0]).join()+lang;
@@ -1135,7 +1135,7 @@ function me(){
   const nameSlot=h('div','selector-slot selector-name'),seasonSlot=h('div','selector-slot selector-season');
   seasonSlot.append(seasonPick.el);
   if(!selectedSeason){selectors.append(seasonSlot);app.append(selectors,h('p','mu',T('Chọn trước để hiện tên ingame.','Choose first to show ingame names.')));return}
-  const members=Object.keys(selectedSeason.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean),out=h('div','panel active');
+  const members=Object.keys(selectedSeason.d).map(n=>S.members.find(m=>m.n===n)).filter(Boolean),animatePersonalInfo=!personalRevealPlayed,out=h('div','panel active'+(animatePersonalInfo?' personal-enter-animation':''));personalRevealPlayed=true;
   const memberPick=picker(members,sel,n=>{sel=n;fill()});memberPick.el.style.viewTransitionName='name-picker';
   pk.push(memberPick);nameSlot.append(memberPick.el);selectors.append(nameSlot,seasonSlot);app.append(selectors,out);
   function fill(){
