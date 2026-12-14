@@ -747,6 +747,8 @@ body:not(.adm) .cr-card-body .mu{color:var(--cr-muted)!important}
 body:not(.adm) .warning-section .cr-card-body{padding:12px;border-radius:18px}
 body:not(.adm) .cr-panel,body:not(.adm) .announcement-card,body:not(.adm) .guild-panel{padding:0!important;overflow:hidden}
 body:not(.adm) .cr-panel>.average-dmg-heading,body:not(.adm) .cr-panel>.warning-section-title,body:not(.adm) .cr-panel>.rules-section-heading{display:block;margin:0!important;padding:12px 16px!important;text-align:center}
+body:not(.adm) .cr-panel>.rules-section-heading.rules-heading-with-icon{display:flex!important;align-items:center;justify-content:center;gap:8px}
+body:not(.adm) .law-heading-icon{display:block;width:28px;height:28px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 body:not(.adm) .cr-panel>.cr-card-body,body:not(.adm) .announcement-card>.announcement-body{width:100%;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .warning-section.cr-panel>.cr-card-body{padding:12px 16px!important}
 body:not(.adm) .announcement-card>.announcement-head{margin:0!important;padding:12px 16px!important;border-radius:0!important;background:var(--cr-frame)!important;color:#fff!important;justify-content:center}
@@ -1233,7 +1235,7 @@ function all(){
   body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')),date);c.append(body);
   app.append(c);
 }function rules(){
-  let c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
+  let c=h('div','card cr-panel'),lawHeading=h('b','rules-section-heading rules-heading-with-icon'),lawIcon=h('img','law-heading-icon');lawIcon.src='/participants/law-emblem.webp';lawIcon.alt='';lawIcon.setAttribute('aria-hidden','true');lawHeading.append(lawIcon,h('span','',T('Luật','Rules')));c.append(lawHeading);const lawBody=h('div','cr-card-body');
   [T('Đánh '+S.tickets+' vé/mùa.','Use '+S.tickets+' tickets per season.'),T('Alliance rank ít nhất Elite.','Alliance rank must be at least Elite.'),T('Vi phạm bị +1 cảnh cáo.','A violation adds 1 warning.'),T(S.kick+' cảnh cáo bị kick.',S.kick+' warnings result in a kick.')].forEach(x=>lawBody.append(h('div','','• '+x)));
   lawBody.append(h('div','endseason-note',T('* Cảnh cáo chỉ có hiệu lực vào cuối mùa.','* Warnings take effect at the end of the season.')));c.append(lawBody);
   app.append(c);
