@@ -204,7 +204,7 @@ body.guild-wide #app{animation:guildFullEnter .48s cubic-bezier(.2,.75,.25,1) bo
 @keyframes seasonCompact{from{transform:scaleX(2)}to{transform:scaleX(1)}}
 @keyframes nameEnterLeft{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 ::view-transition-new(name-picker){animation:nameEnterLeft .38s cubic-bezier(.2,.8,.2,1) both}
-}.personal-selectors{position:relative;z-index:20}.personal-selectors .selector-slot{position:relative}.u430.is-open{z-index:100}.u430.is-open .u430-pop{z-index:101}.rank-icon{width:30px;height:30px;object-fit:contain;flex:none}.rank-row{gap:8px}.rank-cell{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}</style>
+}.personal-selectors{position:relative;z-index:20}.personal-selectors .selector-slot{position:relative}.u430.is-open{z-index:100}.u430.is-open .u430-pop{z-index:101}.rank-icon{width:30px;height:30px;object-fit:contain;flex:none}.rank-row{gap:8px}.rank-cell{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.alliance-rank-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 12px}.alliance-rank-box{min-width:0;padding:9px;border:2px solid #c6ac95;border-radius:13px;background:#f2e9df;box-shadow:0 3px 0 rgba(82,59,47,.18)}.alliance-rank-title{display:block;margin-bottom:7px;text-align:center;font-size:14px}.alliance-rank-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.alliance-rank-item{position:relative;display:grid;place-items:center;width:35px;height:35px;border-radius:9px;background:rgba(255,255,255,.65)}.alliance-rank-icon{width:29px;height:29px;object-fit:contain}.alliance-rank-mark{position:absolute;right:-3px;bottom:-4px;display:grid;place-items:center;width:16px;height:16px;border:1px solid #fff;border-radius:50%;background:#d93642;color:#fff;font-size:13px;font-weight:1000;line-height:1}.alliance-rank-box:last-child .alliance-rank-mark{background:#35a96d}@media(max-width:420px){.alliance-rank-groups{gap:6px}.alliance-rank-box{padding:7px}.alliance-rank-item{width:31px;height:31px}.alliance-rank-icon{width:26px;height:26px}}</style>
 <!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
 <style>
 .tile[data-boss]{position:relative;min-height:0;overflow:visible;padding:0 10px 10px;border-width:2px;border-radius:12px;background:var(--card)}
@@ -1234,7 +1234,24 @@ function all(){
   app.append(c);
 }function rules(){
   let c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
-  [T('Đánh '+S.tickets+' vé/mùa.','Use '+S.tickets+' tickets per season.'),T('Alliance rank ít nhất Elite.','Alliance rank must be at least Elite.'),T('Vi phạm bị +1 cảnh cáo.','A violation adds 1 warning.'),T(S.kick+' cảnh cáo bị kick.',S.kick+' warnings result in a kick.')].forEach(x=>lawBody.append(h('div','','• '+x)));
+  lawBody.append(h('div','','• '+T('Alliance rank:','Alliance rank:')));
+  const rankGroups=[
+    {title:T('Chưa đạt','Not met'),mark:'×',codes:['chocolate','bronze','silver','gold','crystal','diamond','master','challenger']},
+    {title:T('Đạt','Met'),mark:'✓',codes:['elite','grandmaster','challenge']}
+  ];
+  const rankCards=h('div','alliance-rank-groups');
+  rankGroups.forEach(group=>{
+    const box=h('div','alliance-rank-box'),title=h('b','alliance-rank-title',group.title),icons=h('div','alliance-rank-icons');
+    group.codes.forEach(code=>{
+      const info=code==='challenge'?['challenge',T('Challenge','Challenge')]:Object.values(RANKS).find(rank=>rank[0]===code);
+      if(!info)return;
+      const item=h('div','alliance-rank-item'),icon=h('img','alliance-rank-icon'),mark=h('span','alliance-rank-mark',group.mark);
+      icon.src=RANK_IMG[code];icon.alt=info[1];item.title=info[1];item.append(icon,mark);icons.append(item);
+    });
+    box.append(title,icons);rankCards.append(box);
+  });
+  lawBody.append(rankCards);
+  [T('Đánh '+S.tickets+' vé/mùa.','Use '+S.tickets+' tickets per season.'),T('Vi phạm bị +1 cảnh cáo.','A violation adds 1 warning.'),T(S.kick+' cảnh cáo bị kick.',S.kick+' warnings result in a kick.')].forEach(x=>lawBody.append(h('div','','• '+x)));
   lawBody.append(h('div','endseason-note',T('* Cảnh cáo chỉ có hiệu lực vào cuối mùa.','* Warnings take effect at the end of the season.')));c.append(lawBody);
   app.append(c);
   c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('DMG cần đạt (trung bình)','Required average DMG')));const dmgBody=h('div','cr-card-body');
