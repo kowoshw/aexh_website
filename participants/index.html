@@ -1252,8 +1252,9 @@ function all(){
     box.append(titleRow,icons);rankCards.append(box);
   });
   lawBody.append(rankCards);
+  lawBody.append(h('div','endseason-note',T('* Cảnh cáo chỉ có hiệu lực vào cuối mùa.','* Warnings take effect at the end of the season.')));
   [T('Đánh '+S.tickets+' vé/mùa.','Use '+S.tickets+' tickets per season.'),T('Vi phạm bị +1 cảnh cáo.','A violation adds 1 warning.'),T(S.kick+' cảnh cáo bị kick.',S.kick+' warnings result in a kick.')].forEach(x=>lawBody.append(h('div','','• '+x)));
-  lawBody.append(h('div','endseason-note',T('* Cảnh cáo chỉ có hiệu lực vào cuối mùa.','* Warnings take effect at the end of the season.')));c.append(lawBody);
+  c.append(lawBody);
   app.append(c);
   c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('DMG cần đạt (trung bình)','Required average DMG')));const dmgBody=h('div','cr-card-body');
   const grid=h('div','dmg-grid');
