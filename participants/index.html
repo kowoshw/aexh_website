@@ -724,6 +724,12 @@ body:not(.adm) .tile[data-boss="aod"]{border-color:#b5a9d7!important;background:
 body:not(.adm) .tile[data-boss="la"]{border-color:#47bfea!important;background:linear-gradient(160deg,#214a69 0%,#294b71 54%,#263956 100%)!important;color:#f7f4ee!important}
 body:not(.adm) .tile[data-boss="mg"]{border-color:#d6bb46!important;background:linear-gradient(160deg,#5b4d27 0%,#51452b 54%,#3b3540 100%)!important;color:#f7f4ee!important}
 body:not(.adm) .tile[data-boss="rvd"]{border-color:#9aa5b7!important;background:linear-gradient(160deg,#455061 0%,#394456 54%,#293448 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .dmg-requirement-box[data-boss="aod"]{border-color:#b5a9d7!important;background:linear-gradient(160deg,#51465f 0%,#554873 52%,#403655 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .dmg-requirement-box[data-boss="la"]{border-color:#47bfea!important;background:linear-gradient(160deg,#214a69 0%,#294b71 54%,#263956 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .dmg-requirement-box[data-boss="mg"]{border-color:#d6bb46!important;background:linear-gradient(160deg,#5b4d27 0%,#51452b 54%,#3b3540 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .dmg-requirement-box[data-boss="rvd"]{border-color:#9aa5b7!important;background:linear-gradient(160deg,#455061 0%,#394456 54%,#293448 100%)!important;color:#f7f4ee!important}
+body:not(.adm) .dmg-requirement-box .dmg-value{border:1px solid rgba(255,255,255,.16)!important;background:rgba(255,255,255,.09)!important;color:#f7f4ee!important}
+body:not(.adm) .dmg-requirement-box .dmg-value small{color:rgba(247,244,238,.72)!important}
 body:not(.adm) .tile[data-boss="aod"] .boss-name,body:not(.adm) .tile[data-boss="aod"] .v,body:not(.adm) .tile[data-boss="la"] .boss-name,body:not(.adm) .tile[data-boss="la"] .v{color:#fff!important;text-shadow:0 2px 0 rgba(15,18,37,.45)!important}
 body:not(.adm) .tile[data-boss="aod"] .mu,body:not(.adm) .tile[data-boss="la"] .mu{color:#d4d1df!important}
 body:not(.adm) .guild-table tbody tr:nth-child(even) td{background-color:#eee5dd!important}
@@ -1258,8 +1264,8 @@ function all(){
   app.append(c);
   c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('DMG cần đạt (trung bình)','Required average DMG')));const dmgBody=h('div','cr-card-body');
   const grid=h('div','dmg-grid');
-  const addDmgBox=(label,icon,from,to)=>{const box=h('div','dmg-box'),title=h('div','dmg-title');if(icon){const im=h('img','mini');im.src=icon;im.alt='';title.append(im)}title.append(h('span','',label));const values=h('div','dmg-values');[[T('Từ','From'),from],[T('Tới','To'),to]].forEach(([name,value])=>{const v=h('div','dmg-value');v.append(h('small','',name),h('b','',value+'b'));values.append(v)});box.append(title,values);grid.append(box)};
-  Object.keys(M).forEach(k=>addDmgBox(M[k],IMG[k],S.req[k][0],S.req[k][1]));
+  const addDmgBox=(label,icon,from,to,bossKey)=>{const box=h('div','dmg-box'+(bossKey?' dmg-requirement-box':'')),title=h('div','dmg-title');if(bossKey)box.dataset.boss=bossKey;if(icon){const im=h('img','mini');im.src=icon;im.alt='';title.append(im)}title.append(h('span','',label));const values=h('div','dmg-values');[[T('Từ','From'),from],[T('Tới','To'),to]].forEach(([name,value])=>{const v=h('div','dmg-value');v.append(h('small','',name),h('b','',value+'b'));values.append(v)});box.append(title,values);grid.append(box)};
+  Object.keys(M).forEach(k=>addDmgBox(M[k],IMG[k],S.req[k][0],S.req[k][1],k));
   S.tot.forEach(x=>addDmgBox(T('Tổng ','Total ')+x.m.map(k=>M[k]).join('+'),null,x.f,x.t));
   dmgBody.append(grid,h('div','mu',T('Dưới mức "Từ": đỏ, vi phạm. Từ "Từ" đến "Tới": vàng, cần nâng DMG. Từ "Tới" trở lên: đạt.','Below "From": red, violation. From "From" to "To": yellow, improve DMG. At or above "To": met.')));c.append(dmgBody);
   app.append(c);
