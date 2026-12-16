@@ -1409,7 +1409,8 @@ function liveBoss(v){
 function liveNumber(v){
  if(v==null||String(v).trim()===''||/^[\s\-–—]+$/.test(String(v)))return null;
  if(typeof v==='number')return Number.isFinite(v)?v:null;
- const x=Number(String(v).replace(/[^\d,.-]/g,'').replace(',','.'));return Number.isFinite(x)?x:null;
+ const normalized=String(v).replace(/[^\d,.-]/g,'').replace(',','.');if(!normalized)return null;
+ const x=Number(normalized);return Number.isFinite(x)?x:null;
 }
 function liveText(v){const x=String(v==null?'':v).trim();return /^[-–—]+$/.test(x)?'':x}
 function parseLiveTabs(grids){
