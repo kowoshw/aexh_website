@@ -1387,7 +1387,8 @@ async function loadLiveSheetMeta(tab){
   for(let i=headerRow+1;i<rows.length;i++){const name=liveText(rows[i][nameCol]),note=liveText(rows[i][noteCol]);if(name)notes.set(nm(name),note)}
   const summary=rows.flat().map(liveText).find(v=>/tổng kết vào|summary as of/i.test(v))||'',dateMatch=summary.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/),date=dateMatch?dateMatch[0]:'';
   let dateValue=0;if(dateMatch){let year=Number(dateMatch[3]);if(year<100)year+=2000;dateValue=Date.UTC(year,Number(dateMatch[2])-1,Number(dateMatch[1]))}
-  return{e1:rows[0]&&rows[0][4]||'',notes,date,dateValue};
+  const grid=rows.slice(0,120).map(r=>r.slice(0,17));
+  return{grid,e1:rows[0]&&rows[0][4]||'',notes,date,dateValue};
  }catch(_){return null}
 }
 function loadLiveTab(tab,range='A1:Q120'){
@@ -1425,7 +1426,7 @@ function parseLiveTabs(grids){
    const missingBosses=knownActive.filter(code=>![...bossMap.values()].includes(code));
    const emptyLabels=[8,9,10].filter(col=>!labelByCol.has(col));
    missingBosses.forEach((code,i)=>{if(emptyLabels[i]!=null)bossMap.set(emptyLabels[i],code)});
-  }else bossCols.forEach(([col,code])=>bossMap.set(col,code));
+  }else bossCols.forEach(([col,code])=>{const hasData=grid.slice(headerRow+1).some(r=>liveText(r[cols.name])&&liveNumber(r[col])!=null);if(hasData)bossMap.set(col,code)});
   const players=[];
   for(let row=headerRow+1;row<grid.length;row++){
    const r=grid[row]||[],name=liveText(r[cols.name]);if(!name)continue;
@@ -1459,7 +1460,7 @@ async function refreshFromSheet(silent=false,animateButton=true){
   lastSyncAttempt=Date.now();
   const tabs=liveTabPlan(),grids=[];
   for(let i=0;i<tabs.length;i+=5){
-   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{const [grid,meta]=await Promise.all([loadLiveTab(tab),loadLiveSheetMeta(tab)]),marker=meta?null:await loadLiveTab(tab,'E1');return{tab,grid,e1:meta?meta.e1:marker&&marker[0]&&marker[0][0]||'',notes:meta&&meta.notes,date:meta&&meta.date,dateValue:meta&&meta.dateValue}}catch(e){failedTabs.push(tab.label);return null}}));
+   const batch=await Promise.all(tabs.slice(i,i+5).map(async tab=>{try{const meta=await loadLiveSheetMeta(tab),grid=meta&&meta.grid?meta.grid:await loadLiveTab(tab),marker=meta?null:await loadLiveTab(tab,'E1');return{tab,grid,e1:meta?meta.e1:marker&&marker[0]&&marker[0][0]||'',notes:meta&&meta.notes,date:meta&&meta.date,dateValue:meta&&meta.dateValue}}catch(e){failedTabs.push(tab.label);return null}}));
    grids.push(...batch.filter(x=>x&&x.grid));
   }
   const next=parseLiveTabs(grids);if(!next.members.length)throw Error('No rows');
