@@ -1233,19 +1233,19 @@ function all(){
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
   app.append(d);appendSeasonSummaryDate(s);
 }function notice(){
-  const addNotice=(heading,dateLabel,dateIso,content)=>{
-    const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title',heading),date=h('time','mu announcement-date',dateLabel);
-    const avatar=h('img','announcement-avatar');avatar.src='notice-avatar.png';avatar.alt='';date.dateTime=dateIso;head.append(avatar,title);c.append(head);
-    const body=h('div','announcement-body');body.append(h('p','announcement-lead',content),date);c.append(body);app.append(c);
+  const addNotice=(heading,dateLabel,dateIso)=>{
+    const entry=h('div','announcement-entry'),meta=h('div','announcement-meta'),avatar=h('img','announcement-avatar'),profile=h('div','announcement-profile'),rankLine=h('div','announcement-rankline'),details=h('div','announcement-details'),date=h('time','announcement-date',dateLabel),card=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title',heading),body=h('div','announcement-body');
+    avatar.src='notice-avatar.png';avatar.alt='';date.dateTime=dateIso;
+    rankLine.append(h('span','announcement-hammer','⚒'),h('b','','Master Artisan'));
+    details.append(h('span','announcement-author-name','ks'),h('b','announcement-role','Leader'),date);profile.append(rankLine,details);meta.append(avatar,profile);
+    head.append(title);card.append(head,body);entry.append(meta,card);app.append(entry);return body;
   };
-  addNotice(T('HOẠT ĐỘNG MÙA 38','SEASON 38 ACTIVITIES'),'17/12/26','2026-12-17',T('Từ mùa 38-1 đến 38-4 ai bận ôn thi cuối kì thì có thể hong đánh nha tui kco cảnh cáo ạ, ai đánh dc thì tốt. Tui cảm ơn','From Season 38-1 to 38-4, if anyone is busy studying for final exams, it’s totally okay to skip the battles! I won’t give any warnings or penalties. Of course, if you can participate, that would be great. Thank you, everyone!'));
-  const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026'),avatar=h('img','announcement-avatar');
-  avatar.src='notice-avatar.png';avatar.alt='';date.dateTime='2026-09-01';head.append(avatar,title);c.append(head);
-  const lead=T('Cuối tháng 1/2027 tui sẽ update DMG nhen:','I’ll update the DMG at the end of January 2027!');
-  const body=h('div','announcement-body');body.append(h('p','announcement-lead',lead));
-  const list=h('ul','announcement-list');
-  [T('AoD: 20B','AoD: 20B'),T('Máy: 23B','Machine: 23B'),T('LV: 25B','LV: 25B')].forEach(x=>list.append(h('li','',x)));
-  body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')),date);c.append(body);app.append(c);
+  const season38=addNotice(T('HOẠT ĐỘNG MÙA 38','SEASON 38 ACTIVITIES'),'17/12/26','2026-12-17');
+  season38.append(h('p','announcement-lead',T('Từ mùa 38-1 đến 38-4 ai bận ôn thi cuối kì thì có thể hong đánh nha tui kco cảnh cáo ạ, ai đánh dc thì tốt. Tui cảm ơn','From Season 38-1 to 38-4, if anyone is busy studying for final exams, it’s totally okay to skip the battles! I won’t give any warnings or penalties. Of course, if you can participate, that would be great. Thank you, everyone!')));
+  const oldNotice=addNotice('UPDATE DMG!!','1/9/2026','2026-09-01');
+  oldNotice.append(h('p','announcement-lead',T('Cuối tháng 1/2027 tui sẽ update DMG nhen:','I’ll update the DMG at the end of January 2027!')));
+  const list=h('ul','announcement-list');[T('AoD: 20B','AoD: 20B'),T('Máy: 23B','Machine: 23B'),T('LV: 25B','LV: 25B')].forEach(x=>list.append(h('li','',x)));
+  oldNotice.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')));
 }function rules(){
   let c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
   lawBody.append(h('div','','• '+T('Alliance rank:','Alliance rank:')));
@@ -1564,7 +1564,25 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
  scan(document);new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node)}))).observe(document.body,{childList:true,subtree:true});
  window.addEventListener('resize',()=>document.querySelectorAll('.u430-s').forEach(label=>label.__u430MarqueeUpdate&&label.__u430MarqueeUpdate()),{passive:true});
 })();
-</script></body>
+</script><style id="notice-header-layout-final">
+body:not(.adm) .announcement-entry{position:relative;display:block;max-width:760px;margin:16px auto 26px;padding-top:68px}
+body:not(.adm) .announcement-entry .announcement-meta{position:absolute;z-index:3;top:0;left:8px;right:8px;height:102px;display:flex;align-items:flex-start;padding-left:102px;pointer-events:none}
+body:not(.adm) .announcement-entry .announcement-avatar{position:absolute;left:0;top:0;width:96px;height:96px;transform:none;object-fit:contain}
+body:not(.adm) .announcement-entry .announcement-profile{display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:10px}
+body:not(.adm) .announcement-entry .announcement-rankline{display:flex;align-items:center;gap:8px;color:#f7f4ee;font-size:21px;font-weight:900;-webkit-text-stroke:1px #17192c;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.32)}
+body:not(.adm) .announcement-entry .announcement-hammer{font-size:24px;line-height:1}
+body:not(.adm) .announcement-entry .announcement-details{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:19px;font-weight:850;line-height:1.15}
+body:not(.adm) .announcement-entry .announcement-author-name{color:#c6c8d6;text-shadow:0 1px 2px #17192c}
+body:not(.adm) .announcement-entry .announcement-role{color:#ff4e8a;text-shadow:0 1px 2px #17192c}
+body:not(.adm) .announcement-entry .announcement-date{display:inline-block!important;margin:0!important;padding:0!important;border:0!important;text-align:left!important;color:#d7d9e7!important;white-space:nowrap}
+body:not(.adm) .announcement-entry .announcement-card{max-width:none;margin:0!important;padding:0!important;overflow:hidden}
+body:not(.adm) .announcement-entry .announcement-card>.announcement-head{min-height:74px;margin:0!important;padding:14px 14px 12px 105px!important;display:flex;align-items:center;justify-content:center!important;border-radius:0!important;background:var(--cr-frame)!important;color:#fff!important}
+body:not(.adm) .announcement-entry .announcement-title{display:block;width:100%;margin:0;text-align:center!important;font-size:clamp(20px,4vw,28px)}
+body:not(.adm) .announcement-entry .announcement-card>.announcement-body{width:100%;margin:0!important;padding:16px 18px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body:not(.adm) .announcement-entry .announcement-card .announcement-body .announcement-date{display:none!important}
+@media(max-width:560px){body:not(.adm) .announcement-entry{margin:12px 0 22px;padding-top:58px}body:not(.adm) .announcement-entry .announcement-meta{left:5px;right:5px;height:83px;padding-left:76px}body:not(.adm) .announcement-entry .announcement-avatar{width:72px;height:72px}body:not(.adm) .announcement-entry .announcement-profile{padding-top:7px;gap:1px}body:not(.adm) .announcement-entry .announcement-rankline{gap:5px;font-size:16px;-webkit-text-stroke:.7px #17192c}body:not(.adm) .announcement-entry .announcement-hammer{font-size:20px}body:not(.adm) .announcement-entry .announcement-details{gap:7px;font-size:15px}body:not(.adm) .announcement-entry .announcement-card>.announcement-head{min-height:62px;padding:10px 8px 9px 72px!important}body:not(.adm) .announcement-entry .announcement-card>.announcement-body{padding:12px 13px!important}}
+</style>
+</body>
 </html>
 
 
