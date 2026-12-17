@@ -1233,14 +1233,19 @@ function all(){
   d.append(h('div','mu',T('Đỏ ở boss lẻ: không đủ DMG · Tổng DMG đỏ: +1 cảnh cáo · Vàng: cần nâng DMG','Red on an individual boss: insufficient DMG · Red total DMG: +1 warning · Yellow: DMG needs improvement')));
   app.append(d);appendSeasonSummaryDate(s);
 }function notice(){
+  const addNotice=(heading,dateLabel,dateIso,content)=>{
+    const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title',heading),date=h('time','mu announcement-date',dateLabel);
+    date.dateTime=dateIso;head.append(title);c.append(head);
+    const body=h('div','announcement-body');body.append(h('p','announcement-lead',content),date);c.append(body);app.append(c);
+  };
+  addNotice(T('HOẠT ĐỘNG MÙA 38','SEASON 38 ACTIVITIES'),'17/12/26','2026-12-17',T('Từ mùa 38-1 đến 38-4 ai bận ôn thi cuối kì thì có thể hong đánh nha tui kco cảnh cáo ạ, ai đánh dc thì tốt. Tui cảm ơn','From Season 38-1 to 38-4, if anyone is busy studying for final exams, it’s totally okay to skip the battles! I won’t give any warnings or penalties. Of course, if you can participate, that would be great. Thank you, everyone!'));
   const c=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title','UPDATE DMG!!'),date=h('time','mu announcement-date','1/9/2026');
   date.dateTime='2026-09-01';head.append(title);c.append(head);
   const lead=T('Cuối tháng 1/2027 tui sẽ update DMG nhen:','I’ll update the DMG at the end of January 2027!');
   const body=h('div','announcement-body');body.append(h('p','announcement-lead',lead));
   const list=h('ul','announcement-list');
   [T('AoD: 20B','AoD: 20B'),T('Máy: 23B','Machine: 23B'),T('LV: 25B','LV: 25B')].forEach(x=>list.append(h('li','',x)));
-  body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')),date);c.append(body);
-  app.append(c);
+  body.append(list,h('p','announcement-foot',T('H nâng từ từ đi hen, ngay đợt update sinh nhật để cho có nhiều đồ build.','For now, take your time upgrading them! It’ll be around the birthday update, so there should be plenty of new items to build with.')),date);c.append(body);app.append(c);
 }function rules(){
   let c=h('div','card cr-panel');c.append(h('b','rules-section-heading',T('Luật','Rules')));const lawBody=h('div','cr-card-body');
   lawBody.append(h('div','','• '+T('Alliance rank:','Alliance rank:')));
