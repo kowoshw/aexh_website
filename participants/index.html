@@ -1236,7 +1236,7 @@ function all(){
   const addNotice=(heading,dateLabel,dateIso)=>{
     const entry=h('div','announcement-entry'),meta=h('div','announcement-meta'),avatar=h('img','announcement-avatar'),profile=h('div','announcement-profile'),rankLine=h('div','announcement-rankline'),details=h('div','announcement-details'),date=h('time','announcement-date',dateLabel),card=h('section','card announcement-card'),head=h('div','row announcement-head'),title=h('b','grow announcement-title',heading),body=h('div','announcement-body');
     avatar.src='notice-avatar.png';avatar.alt='';date.dateTime=dateIso;
-    rankLine.append(h('span','announcement-hammer','⚒'),h('b','','Master Artisan'));
+    const hammer=h('img','announcement-hammer');hammer.src='notice-hammer.svg';hammer.alt='';rankLine.append(hammer,h('b','','Master Artisan'));
     details.append(h('span','announcement-author-name','ks'),h('b','announcement-role','Leader'),date);profile.append(rankLine,details);meta.append(avatar,profile);
     head.append(title);card.append(head,body);entry.append(meta,card);app.append(entry);return body;
   };
@@ -1570,7 +1570,7 @@ body:not(.adm) .announcement-entry .announcement-meta{position:absolute;z-index:
 body:not(.adm) .announcement-entry .announcement-avatar{position:absolute;left:0;top:0;width:72px;height:72px;transform:none;object-fit:contain}
 body:not(.adm) .announcement-entry .announcement-profile{display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:6px}
 body:not(.adm) .announcement-entry .announcement-rankline{display:flex;align-items:center;gap:6px;color:#f7f4ee;font-size:16px;font-weight:700}
-body:not(.adm) .announcement-entry .announcement-hammer{font-size:18px;line-height:1}
+body:not(.adm) .announcement-entry .announcement-hammer{display:block;width:20px;height:22px;flex:none;object-fit:contain}
 body:not(.adm) .announcement-entry .announcement-details{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:700;line-height:1.15}
 body:not(.adm) .announcement-entry .announcement-author-name{color:#c6c8d6}
 body:not(.adm) .announcement-entry .announcement-role{color:#ff4e8a}
@@ -1580,7 +1580,7 @@ body:not(.adm) .announcement-entry .announcement-card>.announcement-head{min-hei
 body:not(.adm) .announcement-entry .announcement-title{display:block;width:100%;margin:0;text-align:center!important;font-size:clamp(17px,3vw,22px);font-weight:900!important;color:#111!important;-webkit-text-stroke:0!important;text-shadow:none!important}
 body:not(.adm) .announcement-entry .announcement-card>.announcement-body{width:100%;margin:0!important;padding:16px 18px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body:not(.adm) .announcement-entry .announcement-card .announcement-body .announcement-date{display:none!important}
-@media(max-width:560px){body:not(.adm) .announcement-entry{margin:12px 0 22px;padding-top:45px}body:not(.adm) .announcement-entry .announcement-meta{left:5px;right:5px;height:62px;padding-left:61px}body:not(.adm) .announcement-entry .announcement-avatar{width:55px;height:55px}body:not(.adm) .announcement-entry .announcement-profile{padding-top:4px;gap:1px}body:not(.adm) .announcement-entry .announcement-rankline{gap:4px;font-size:14px}body:not(.adm) .announcement-entry .announcement-hammer{font-size:16px}body:not(.adm) .announcement-entry .announcement-details{gap:5px;font-size:12px}body:not(.adm) .announcement-entry .announcement-card>.announcement-head{min-height:52px;padding:8px 8px!important}body:not(.adm) .announcement-entry .announcement-card>.announcement-body{padding:12px 13px!important}}
+@media(max-width:560px){body:not(.adm) .announcement-entry{margin:12px 0 22px;padding-top:45px}body:not(.adm) .announcement-entry .announcement-meta{left:5px;right:5px;height:62px;padding-left:61px}body:not(.adm) .announcement-entry .announcement-avatar{width:55px;height:55px}body:not(.adm) .announcement-entry .announcement-profile{padding-top:4px;gap:1px}body:not(.adm) .announcement-entry .announcement-rankline{gap:4px;font-size:14px}body:not(.adm) .announcement-entry .announcement-hammer{width:16px;height:18px}body:not(.adm) .announcement-entry .announcement-details{gap:5px;font-size:12px}body:not(.adm) .announcement-entry .announcement-card>.announcement-head{min-height:52px;padding:8px 8px!important}body:not(.adm) .announcement-entry .announcement-card>.announcement-body{padding:12px 13px!important}}
 </style>
 </body>
 </html>
